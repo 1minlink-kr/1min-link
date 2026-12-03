@@ -9,13 +9,15 @@
 
 | 편 | 도구 | 주소 | 소스 |
 |---|---|---|---|
+| EP.02 | 내 놓친 지원금 10초 체크 (혜택알리미 + 12월 31일 마감) | [`/ep02/`](https://1minlink-kr.github.io/1min-link/ep02/) | `ep02/index.html` |
 | EP.01 | 실손 빼고 내 실제 의료비 공제액 10초 계산기 | [`/ep01/`](https://1minlink-kr.github.io/1min-link/ep01/) | `ep01/index.html` |
 
 ## 구조
 
 ```
 index.html    # 채널 랜딩 (도구 목록 · 네이비+골드)
-ep01/index.html  # EP.01 계산기 (단일 HTML, 오프라인 동작)
+ep01/index.html  # EP.01 실손 의료비 계산기 (단일 HTML, 오프라인 동작)
+ep02/index.html  # EP.02 지원금 체크리스트 (단일 HTML, 오프라인 동작)
 ```
 
 ## 새 도구 추가하기
