@@ -3,13 +3,13 @@
 **1분 링크(@1min_link)** 채널의 영상에서 소개한 무료 도구를 모아두는 곳입니다.
 설치도 회원가입도 없이 링크만 열면 바로 쓸 수 있고, 입력한 값은 서버로 전송되지 않습니다.
 
-- 공개 주소: <https://1019mykim-oss.github.io/1min-link/>
+- 공개 주소: <https://1minlink-kr.github.io/1min-link/>
 
 ## 공개 중인 도구
 
 | 편 | 도구 | 주소 | 소스 |
 |---|---|---|---|
-| EP.01 | 실손 빼고 내 실제 의료비 공제액 10초 계산기 | [`/ep01/`](https://1019mykim-oss.github.io/1min-link/ep01/) | `ep01/index.html` |
+| EP.01 | 실손 빼고 내 실제 의료비 공제액 10초 계산기 | [`/ep01/`](https://1minlink-kr.github.io/1min-link/ep01/) | `ep01/index.html` |
 
 ## 구조
 
