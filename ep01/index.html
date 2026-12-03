@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실손 빼고 내 실제 의료비 공제액 · 10초 계산기 (2026년 귀속)</title>
+<style>
+:root{
+  --ink:#0F1B2D; --ink2:#2A3B52; --muted:#6E7C90; --line:#E4DFD5;
+  --paper:#F5F2EB; --card:#FFFFFF;
+  --navy:#0E1F38; --navy2:#16314F;
+  --blue:#2C5BE0; --blue-soft:#EAF0FE;
+  --gold:#B8892B; --gold-soft:#FBF3E0;
+  --green:#0B7A5A; --green-soft:#E6F4EF;
+  --red:#C8322C; --red-soft:#FBEAE7;
+  --r:16px;
+  --shadow:0 1px 2px rgba(15,27,45,.06), 0 10px 28px rgba(15,27,45,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+  background:var(--paper); color:var(--ink); font-size:15px; line-height:1.55;
+  letter-spacing:-.01em; word-break:keep-all;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+
+/* header */
+header{
+  background:
+    radial-gradient(700px 220px at 88% -40%, rgba(44,91,224,.45), transparent 62%),
+    radial-gradient(500px 200px at 6% -30%, rgba(201,162,39,.22), transparent 62%),
+    linear-gradient(180deg,#0B1A2F 0%, #0E1F38 100%);
+  color:#fff; padding:26px 0 22px; position:relative; overflow:hidden;
+}
+header:after{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.14;
+  background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 75%);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 75%);
+}
+.hd{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#A9BCD6;letter-spacing:.02em}
+.logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(145deg,#F3E2B4,#C9A227);color:#0E1F38;font-weight:900;display:grid;place-items:center;font-size:13px}
+h1{font-size:26px;font-weight:850;letter-spacing:-.03em;line-height:1.28;margin-top:14px}
+h1 em{font-style:normal;color:#F3D98B}
+.sub{color:#B8C8DD;font-size:13.5px;margin-top:8px;line-height:1.6}
+.dday{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 13px;font-size:12.5px;color:#E7EEF8}
+.dday b{color:#F3D98B;font-weight:800}
+
+/* layout */
+main{padding:20px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.pad{padding:18px 18px 20px}
+.sec-title{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.sec-title .n{width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px;letter-spacing:0}
+
+/* form */
+.field{margin-bottom:15px}
+.field label{display:block;font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.field .hint{font-size:11.5px;color:var(--muted);font-weight:500;margin-left:4px}
+.ib{display:flex;align-items:center;border:1px solid var(--line);border-radius:11px;background:#FCFBF8;overflow:hidden;transition:.15s}
+.ib:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(44,91,224,.10);background:#fff}
+.ib input{flex:1;border:0;background:transparent;padding:13px 14px;font:inherit;font-size:17px;font-weight:800;color:var(--ink);text-align:right;min-width:0}
+.ib input:focus{outline:none}
+.ib .unit{padding:0 14px 0 6px;color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{
+  appearance:none;font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  border:1px solid var(--line);background:#FCFBF8;color:var(--ink2);
+  border-radius:11px;padding:11px 12px;text-align:left;line-height:1.35;transition:.15s;
+}
+.seg button small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
+.seg button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.seg button.on small{color:#B8C8DD}
+.seg button:focus-visible{outline:3px solid rgba(44,91,224,.35);outline-offset:2px}
+
+/* results */
+.result{margin-top:6px}
+.rhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
+.rhead h2{font-size:16px;font-weight:850;letter-spacing:-.02em}
+.rhead span{font-size:11.5px;color:var(--muted);font-weight:600}
+.verdict{
+  border-radius:13px;padding:14px 15px;margin:12px 0 14px;
+  display:flex;gap:12px;align-items:flex-start;border:1px solid;
+}
+.verdict .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex:none;font-weight:810}
+.verdict .tx b{display:block;font-size:15px;font-weight:850;letter-spacing:-.02em;margin-bottom:3px}
+.verdict .tx p{font-size:12.5px;line-height:1.55;color:var(--ink2)}
+.verdict.good{background:var(--green-soft);border-color:#BFE3D5}
+.verdict.good .ico{background:#0B7A5A;color:#fff}
+.verdict.warn{background:var(--red-soft);border-color:#F1CDC8}
+.verdict.warn .ico{background:#C8322C;color:#fff}
+.verdict.flat{background:var(--gold-soft);border-color:#EBD9AF}
+.verdict.flat .ico{background:#B8892B;color:#fff}
+
+table.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
+table.cmp th,table.cmp td{padding:10px 6px;text-align:right;border-bottom:1px solid var(--line)}
+table.cmp th:first-child,table.cmp td:first-child{text-align:left;color:var(--muted);font-weight:600;font-size:12.5px;width:38%}
+table.cmp thead th{font-size:12px;color:var(--muted);font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--line)}
+table.cmp thead th.hl{color:var(--blue)}
+table.cmp td b{font-weight:800;color:var(--ink)}
+table.cmp tr.tot td{border-bottom:0;background:#FAF8F3}
+table.cmp tr.tot td b{color:var(--blue);font-size:15px}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 4px}
+.kpi .box{background:#FAF8F3;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.kpi .box span{display:block;font-size:11.5px;color:var(--muted);font-weight:650;margin-bottom:3px}
+.kpi .box b{font-size:18px;font-weight:850;letter-spacing:-.02em}
+.kpi .box.profit b{color:var(--green)}
+.kpi .box.loss b{color:var(--red)}
+
+.steps{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.steps summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--ink2);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.steps summary::-webkit-details-marker{display:none}
+.steps summary:after{content:"＋";color:var(--muted);font-weight:700}
+.steps[open] summary:after{content:"－"}
+.steps ol{margin:12px 0 0 18px;font-size:12.5px;color:var(--ink2);line-height:1.9}
+.steps ol b{color:var(--navy)}
+.steps .fml{font-family:"Noto Sans Mono CJK KR",ui-monospace,monospace;background:#F3F0E8;border-radius:8px;padding:9px 11px;font-size:11.5px;margin-top:9px;color:#3A4A62;line-height:1.7;white-space:pre-wrap}
+
+/* notes */
+.notes{margin-top:16px}
+.note{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:#FFFDF7;border:1px solid #EFE6CE;margin-bottom:9px;font-size:12.5px;line-height:1.6;color:#4A4335}
+.note .k{flex:none;font-weight:900;color:var(--gold)}
+.note b{color:#2A2418}
+.cal{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  appearance:none;font:inherit;font-size:13px;font-weight:800;cursor:pointer;border-radius:10px;
+  padding:11px 16px;border:1px solid var(--navy);background:var(--navy);color:#fff;transition:.15s;
+}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn:hover{transform:translateY(-1px)}
+footer{padding:0 0 40px;color:var(--muted);font-size:11.5px;line-height:1.8}
+footer b{color:var(--ink2)}
+.disc{background:#F1EEE6;border-radius:12px;padding:13px 15px;margin-top:14px}
+@media (max-width:520px){
+  h1{font-size:22px}
+  .seg{grid-template-columns:1fr}
+  .kpi{grid-template-columns:1fr}
+  table.cmp{font-size:12.5px}
+  table.cmp th:first-child,table.cmp td:first-child{width:34%}
+}
+@media print{
+  header{background:#0E1F38 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cal,.dday{display:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <div class="brand"><span class="logo">1+1</span> 예랑이의 1+1 · 연말정산 편</div>
+    <h1>실손 빼고 <em>내 실제 의료비 공제액</em><br>10초 계산기</h1>
+    <p class="sub">병원비·실손보험금·총급여, 세 칸만 넣으면 끝.<br>실손을 청구할 때 세금이 얼마나 줄어드는지까지 같이 보여드려요.</p>
+    <div class="dday" id="dday">2026년 귀속 연말정산 미리보기 · 12월 18일 마감</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card pad" style="margin-bottom:14px">
+    <div class="sec-title"><span class="n">1</span> 내 숫자 넣기</div>
+
+    <div class="field">
+      <label for="salary">올해 총급여 <span class="hint">연봉이 아니라 비과세를 뺀 총급여</span></label>
+      <div class="ib"><input id="salary" class="num" type="text" inputmode="numeric" value="4,000" aria-describedby="salaryHelp"><span class="unit">만원</span></div>
+      <div class="hint" id="salaryHelp" style="margin:6px 0 0 2px">모르면 원천징수영수증의 ‘총급여’를 보세요. 4,000만원이면 3% 문턱은 120만원입니다.</div>
+    </div>
+
+    <div class="field">
+      <label for="medical">올해 병원비·약값 합계 <span class="hint">실손 청구 전, 내가 낸 금액</span></label>
+      <div class="ib"><input id="medical" class="num" type="text" inputmode="numeric" value="300" aria-describedby="medHelp"><span class="unit">만원</span></div>
+      <div class="hint" id="medHelp" style="margin:6px 0 0 2px">안경·렌즈(1인 50만원), 산후조리원(200만원)도 포함됩니다. 미용·성형은 제외.</div>
+    </div>
+
+    <div class="field">
+      <label for="insurance">실손보험금 <span class="hint">받았거나, 받을 예정인 금액</span></label>
+      <div class="ib"><input id="insurance" class="num" type="text" inputmode="numeric" value="100" aria-describedby="insHelp"><span class="unit">만원</span></div>
+      <div class="hint" id="insHelp" style="margin:6px 0 0 2px">아직 청구 전이면 ‘청구하면 받을 금액’을 넣어보세요. 0원이면 실손 없이 계산합니다.</div>
+    </div>
+
+    <div class="field" style="margin-bottom:4px">
+      <label>누구 병원비인가요? <span class="hint">한도·공제율이 달라집니다</span></label>
+      <div class="seg" role="group" aria-label="의료비 구분">
+        <button type="button" data-type="self" class="on">본인·6세 이하·65세 이상·장애인<small>한도 없음 · 공제율 15%</small></button>
+        <button type="button" data-type="family">일반 부양가족<small>연 700만원 한도 · 15%</small></button>
+        <button type="button" data-type="preterm">미숙아·선천성이상아<small>한도 없음 · 20%</small></button>
+        <button type="button" data-type="infert">난임시술비<small>한도 없음 · 30%</small></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card pad result" aria-live="polite">
+    <div class="sec-title"><span class="n">2</span> 결과</div>
+    <div class="rhead">
+      <h2>실손 청구 vs 포기, 숫자로 비교</h2>
+      <span id="rateTag">공제율 15%</span>
+    </div>
+
+    <div class="verdict good" id="verdict">
+      <div class="ico" id="vIco">✓</div>
+      <div class="tx"><b id="vTitle">계산 중…</b><p id="vBody"></p></div>
+    </div>
+
+    <table class="cmp">
+      <thead>
+        <tr><th>항목</th><th class="hl">실손 청구할 때</th><th>실손 포기할 때</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>실제 부담 의료비</td><td><b id="a1" class="num">-</b></td><td><b id="b1" class="num">-</b></td></tr>
+        <tr><td>총급여 3% 문턱</td><td class="num" id="th1">-</td><td class="num" id="th2">-</td></tr>
+        <tr><td>공제대상 금액</td><td><b id="a2" class="num">-</b></td><td><b id="b2" class="num">-</b></td></tr>
+        <tr class="tot"><td>의료비 세액공제</td><td><b id="a3" class="num">-</b></td><td><b id="b3" class="num">-</b></td></tr>
+      </tbody>
+    </table>
+
+    <div class="kpi">
+      <div class="box profit"><span>실손 청구로 받는 돈</span><b id="k1" class="num">-</b></div>
+      <div class="box loss"><span>줄어드는 세액공제</span><b id="k2" class="num">-</b></div>
+    </div>
+    <div class="kpi" style="margin-top:0">
+      <div class="box profit" style="grid-column:1/-1"><span>그래서 순이익은</span><b id="k3" class="num">-</b></div>
+    </div>
+
+    <details class="steps">
+      <summary>계산 과정 보기 (국세청 방식 그대로)</summary>
+      <ol>
+        <li>병원비에서 <b>실손보험금</b>을 뺍니다. (돌려받은 돈은 내가 낸 의료비가 아니니까요)</li>
+        <li>총급여의 <b>3%</b>를 넘는 금액만 공제 대상입니다.</li>
+        <li>부양가족 의료비는 <b>연 700만원</b>까지, 본인·6세 이하·65세 이상·장애인은 한도가 없습니다.</li>
+        <li>공제 대상 금액의 <b>15%</b>(미숙아 20%, 난임 30%)가 세금에서 빠집니다.</li>
+      </ol>
+      <div class="fml" id="fml"></div>
+    </details>
+
+    <div class="cal">
+      <button class="btn ghost" id="printBtn" type="button">결과 저장·인쇄</button>
+      <button class="btn ghost" id="resetBtn" type="button">초기화</button>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div class="note"><span class="k">!</span><div><b>실손은 ‘받은 해’가 아니라 ‘병원비 낸 해’에서 빼요.</b> 12월에 진료받고 내년 1월에 보험금을 받아도, 빼는 곳은 <b>2026년 의료비</b>입니다. 연말정산 전에 받았으면 회사에 반영하고, 이미 정산이 끝났으면 수정신고하세요.</div></div>
+    <div class="note"><span class="k">!</span><div><b>수정신고 가산세가 면제되는 기한</b>이 있습니다. 보험금을 받은 해의 다음 해 5월 31일까지(예: 2027년 수령 → 2028년 5월 31일) 고치면 가산세는 없고, 늘어난 세금만 냅니다. 국세기본법 시행령 제28조 제1항 제3호.</div></div>
+    <div class="note"><span class="k">!</span><div><b>연말정산 간소화 자료에 실손보험금이 보여도 자동으로 빠지지 않습니다.</b> 공제신고서에서 직접 빼야 해요. 본인부담상한제 사후환급금도 같은 방식으로 제외합니다.</div></div>
+  </section>
+
+  <footer>
+    <div class="disc">
+      <b>이 계산기는 일반적인 세법 정보를 바탕으로 한 참고용 도구입니다.</b> 세무 대리·자문이 아니며, 실제 공제액은 다른 의료비·소득공제·세액공제·기납부세액에 따라 달라집니다. 결정세액이 0원이면 세액공제 효과도 0원입니다. 정확한 금액은 홈택스 연말정산 미리보기(2026.10.28~12.18)와 2027년 1월 간소화 서비스, 또는 국세상담센터(☎126)에서 확인하세요.<br>
+      기준: 소득세법 제59조의4, 소득세법 시행령 제118조의5, 국세기본법 시행령 제28조, 국세청 연말정산 안내(2026년 12월 확인). 입력한 값은 어디로도 전송되지 않고 이 브라우저에만 남습니다.
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var RATE = {self:0.15, family:0.15, preterm:0.20, infert:0.30};
+  var CAP  = {self:Infinity, family:700, preterm:Infinity, infert:Infinity};
+  var LABEL= {self:"본인·6세 이하·65세 이상·장애인", family:"일반 부양가족", preterm:"미숙아·선천성이상아", infert:"난임시술비"};
+  var type = "self";
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function parseMoney(s){
+    var n = String(s==null?"":s).replace(/[^0-9.]/g,"");
+    if(n==="") return 0;
+    var v = parseFloat(n);
+    return isFinite(v) ? v : 0;
+  }
+  function fmtWon(manwon){
+    // 만원 단위 입력 → 원 단위 표기
+    var won = Math.round(manwon * 10000);
+    return won.toLocaleString("ko-KR") + "원";
+  }
+  function fmtMan(manwon){
+    if(!manwon) return "0원";
+    var v = Math.round(manwon*10)/10;
+    return (Number.isInteger(v) ? v.toLocaleString("ko-KR") : v.toLocaleString("ko-KR",{minimumFractionDigits:1,maximumFractionDigits:1})) + "만원";
+  }
+  function commaOnly(el){
+    var v = parseMoney(el.value);
+    if(document.activeElement === el){
+      var raw = el.value.replace(/[^0-9.]/g,"");
+      el.value = raw;
+    } else {
+      el.value = v ? v.toLocaleString("ko-KR") : "";
+    }
+  }
+
+  function numberInput(el, onChange){
+    el.addEventListener("input", function(){
+      var raw = el.value.replace(/[^0-9.]/g,"");
+      var parts = raw.split(".");
+      if(parts.length > 2) raw = parts[0] + "." + parts.slice(1).join("");
+      el.value = raw;
+      onChange();
+    });
+    el.addEventListener("blur", function(){
+      var v = parseMoney(el.value);
+      el.value = v ? v.toLocaleString("ko-KR") : "";
+      onChange();
+      save();
+    });
+    el.addEventListener("focus", function(){
+      el.select();
+    });
+  }
+
+  function calc(){
+    var salary = parseMoney($("salary").value);
+    var medical = parseMoney($("medical").value);
+    var ins = parseMoney($("insurance").value);
+    var rate = RATE[type], cap = CAP[type];
+    var threshold = salary * 0.03;
+
+    // 실손 청구 시
+    var realA = Math.max(0, medical - ins);
+    var baseA = Math.min(Math.max(0, realA - threshold), cap);
+    var creditA = baseA * rate;
+    // 실손 포기 시
+    var realB = medical;
+    var baseB = Math.min(Math.max(0, medical - threshold), cap);
+    var creditB = baseB * rate;
+
+    var lost = creditB - creditA;          // 줄어드는 세액공제
+    var profit = ins - lost;               // 순이익(현금 - 세금효과)
+
+    $("rateTag").textContent = "공제율 " + Math.round(rate*100) + "%" + (cap===Infinity ? " · 한도 없음" : " · 한도 " + cap + "만원");
+    $("a1").textContent = fmtMan(realA); $("b1").textContent = fmtMan(realB);
+    $("th1").textContent = fmtMan(threshold); $("th2").textContent = fmtMan(threshold);
+    $("a2").textContent = fmtMan(baseA);  $("b2").textContent = fmtMan(baseB);
+    $("a3").textContent = fmtWon(creditA); $("b3").textContent = fmtWon(creditB);
+
+    $("k1").textContent = fmtWon(ins);
+    $("k2").textContent = fmtWon(lost);
+    $("k3").textContent = (profit>=0?"+":"") + fmtWon(profit);
+
+    var box = $("verdict"), ico=$("vIco"), t=$("vTitle"), b=$("vBody");
+    box.className = "verdict";
+    if(medical<=0){
+      box.classList.add("flat"); ico.textContent="i";
+      t.textContent = "병원비를 먼저 넣어주세요";
+      b.textContent = "올해 병원·약국에 낸 금액을 넣으면 공제액과 실손 손익이 바로 계산됩니다.";
+    } else if(ins<=0){
+      box.classList.add("flat"); ico.textContent="i";
+      t.textContent = "실손 없이 계산했어요";
+      b.textContent = "공제대상 " + fmtMan(baseA) + " × " + Math.round(rate*100) + "% = 세액공제 " + fmtWon(creditA) + ". 실손보험금을 받았다면 그 금액을 넣어 다시 계산해 보세요.";
+    } else if(lost<=0.0001){
+      box.classList.add("good"); ico.textContent="✓";
+      t.textContent = "실손을 받아도 세금은 그대로예요";
+      b.textContent = "실손을 빼면 총급여 3% 문턱(" + fmtMan(threshold) + ")을 넘지 않아, 원래도 공제가 0원이었습니다. " + fmtWon(ins) + " 청구하세요.";
+    } else {
+      box.classList.add("good"); ico.textContent="✓";
+      t.textContent = "실손 청구하세요. 세금보다 많이 돌아옵니다";
+      b.textContent = "실손 " + fmtWon(ins) + "을 받는 대신 세액공제가 " + fmtWon(lost) + " 줄어듭니다. 줍는 돈이 " + fmtWon(profit) + " 더 큽니다.";
+    }
+
+    $("fml").textContent =
+      "실제 부담 = 병원비 " + fmtMan(medical) + " − 실손 " + fmtMan(ins) + " = " + fmtMan(realA) + "\n" +
+      "문턱 = 총급여 " + fmtMan(salary) + " × 3% = " + fmtMan(threshold) + "\n" +
+      "공제대상 = (" + fmtMan(realA) + " − " + fmtMan(threshold) + ")" + (cap===Infinity?"":" , 최대 " + cap + "만원") + " = " + fmtMan(baseA) + "\n" +
+      "세액공제 = " + fmtMan(baseA) + " × " + Math.round(rate*100) + "% = " + fmtWon(creditA) + "\n" +
+      "차이 = 실손 포기 " + fmtWon(creditB) + " − 청구 " + fmtWon(creditA) + " = " + fmtWon(lost);
+
+    return {salary:salary, medical:medical, ins:ins, type:type};
+  }
+
+  function save(){
+    try{
+      localStorage.setItem("silson_medical_calc_v1", JSON.stringify({
+        salary:$("salary").value, medical:$("medical").value, insurance:$("insurance").value, type:type
+      }));
+    }catch(e){}
+  }
+  function load(){
+    try{
+      var s = localStorage.getItem("silson_medical_calc_v1");
+      if(!s) return;
+      var o = JSON.parse(s);
+      if(o.salary) $("salary").value = o.salary;
+      if(o.medical) $("medical").value = o.medical;
+      if(o.insurance!=null) $("insurance").value = o.insurance;
+      if(o.type && RATE[o.type]) type = o.type;
+    }catch(e){}
+  }
+  function paintSeg(){
+    Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(btn){
+      btn.classList.toggle("on", btn.getAttribute("data-type")===type);
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-type")===type ? "true":"false");
+    });
+  }
+
+  function setDday(){
+    var el = $("dday");
+    try{
+      var now = new Date();
+      var deadline = new Date(2026,11,18,23,59,59);
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var d0 = new Date(2026,11,18);
+      var days = Math.round((d0 - today)/86400000);
+      if(now > deadline){
+        el.innerHTML = "2026년 귀속 미리보기는 <b>12월 18일 마감</b> · 1월 간소화 서비스에서 확인하세요";
+      } else if(days > 0){
+        el.innerHTML = "2026년 귀속 연말정산 미리보기 · <b>12월 18일 마감 (D-" + days + ")</b>";
+      } else {
+        el.innerHTML = "2026년 귀속 연말정산 미리보기 · <b>오늘(12월 18일) 마감</b>";
+      }
+    }catch(e){}
+  }
+
+  // init
+  load(); setDday(); paintSeg();
+  numberInput($("salary"), calc);
+  numberInput($("medical"), calc);
+  numberInput($("insurance"), calc);
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(btn){
+    btn.addEventListener("click", function(){
+      type = btn.getAttribute("data-type");
+      paintSeg(); calc(); save();
+    });
+  });
+  $("resetBtn").addEventListener("click", function(){
+    $("salary").value="4,000"; $("medical").value="300"; $("insurance").value="100";
+    type="self"; paintSeg(); calc(); save();
+  });
+  $("printBtn").addEventListener("click", function(){ window.print(); });
+
+  // 처음 방문 시 기본값이 콤마 없이 보이지 않도록
+  ["salary","medical","insurance"].forEach(function(id){
+    var v = parseMoney($(id).value);
+    $(id).value = v ? v.toLocaleString("ko-KR") : "";
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
