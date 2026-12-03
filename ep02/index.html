@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내 놓친 지원금 10초 체크 · 혜택알리미 + 12월 31일 마감 (2026년)</title>
+<meta name="description" content="정부24 혜택알리미 확인법과 2026년 12월 31일 마감 지원금을 내 조건으로 10초 만에 추려보는 체크리스트. 설치 없이, 입력한 값은 어디로도 전송되지 않습니다.">
+<meta property="og:title" content="내 놓친 지원금 10초 체크 · 혜택알리미 + 12월 31일 마감">
+<meta property="og:description" content="내 조건만 고르면 받을 수 있는 혜택만 남습니다. 2026.12.3 기준 공식 안내로 확인.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1F38'/%3E%3Ctext x='32' y='42' font-size='26' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%23F3D98B'%3E1+1%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0F1B2D; --ink2:#2A3B52; --muted:#6E7C90; --line:#E4DFD5;
+  --paper:#F5F2EB; --card:#FFFFFF;
+  --navy:#0E1F38; --navy2:#16314F;
+  --blue:#2C5BE0; --blue-soft:#EAF0FE;
+  --gold:#B8892B; --gold-soft:#FBF3E0;
+  --green:#0B7A5A; --green-soft:#E6F4EF;
+  --red:#C8322C; --red-soft:#FBEAE7;
+  --r:16px;
+  --shadow:0 1px 2px rgba(15,27,45,.06), 0 10px 28px rgba(15,27,45,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+  background:var(--paper); color:var(--ink); font-size:15px; line-height:1.55;
+  letter-spacing:-.01em; word-break:keep-all;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+
+/* header */
+header{
+  background:
+    radial-gradient(700px 220px at 88% -40%, rgba(44,91,224,.45), transparent 62%),
+    radial-gradient(500px 200px at 6% -30%, rgba(201,162,39,.22), transparent 62%),
+    linear-gradient(180deg,#0B1A2F 0%, #0E1F38 100%);
+  color:#fff; padding:26px 0 24px; position:relative; overflow:hidden;
+}
+header:after{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.14;
+  background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 75%);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 75%);
+}
+.hd{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#A9BCD6;letter-spacing:.02em}
+.logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(145deg,#F3E2B4,#C9A227);color:#0E1F38;font-weight:900;display:grid;place-items:center;font-size:13px}
+h1{font-size:27px;font-weight:850;letter-spacing:-.03em;line-height:1.28;margin-top:14px}
+h1 em{font-style:normal;color:#F3D98B}
+.sub{color:#B8C8DD;font-size:13.5px;margin-top:8px;line-height:1.6}
+.dday{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 13px;font-size:12.5px;color:#E7EEF8}
+.dday b{color:#F3D98B;font-weight:800}
+
+/* layout */
+main{padding:20px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.pad{padding:18px 18px 20px}
+.sec-title{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.sec-title .n{width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px;letter-spacing:0}
+
+/* steps */
+.steps{list-style:none;counter-reset:s}
+.steps li{position:relative;padding:0 0 13px 34px;counter-increment:s;font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--gold-soft);color:var(--gold);font-size:11.5px;font-weight:900;display:grid;place-items:center}
+.steps li:last-child{padding-bottom:2px}
+.steps b{color:var(--ink);font-weight:800}
+.steps .small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.btn{
+  appearance:none;font:inherit;font-size:14px;font-weight:800;cursor:pointer;border-radius:11px;
+  padding:13px 18px;border:1px solid var(--navy);background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  transition:background .15s ease, transform .15s ease; width:100%; margin-top:14px;
+}
+.btn:hover{background:var(--navy2);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.ghost:hover{background:#FAF8F3}
+.btn .arw{font-size:15px}
+
+/* chips */
+.hint{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  appearance:none;font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  border:1px solid var(--line);background:#FCFBF8;color:var(--ink2);
+  border-radius:999px;padding:9px 14px;line-height:1.3;transition:.14s;text-align:left;
+}
+.chip:hover{border-color:#CFC7B6;background:#fff}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip:focus-visible{outline:3px solid rgba(44,91,224,.35);outline-offset:2px}
+.filters-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.count{font-size:12.5px;color:var(--ink2);font-weight:700}
+.count b{color:var(--blue);font-weight:850}
+.linkbtn{appearance:none;font:inherit;background:none;border:0;color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:underline;padding:4px 0}
+
+/* result list */
+.results{margin-top:14px}
+.empty{background:#FFFDF7;border:1px dashed #E3D8BE;border-radius:12px;padding:16px;font-size:13px;color:#5A5346;line-height:1.65}
+.bcard{border:1px solid var(--line);border-radius:14px;padding:15px 16px;background:#fff;margin-bottom:10px}
+.bcard:last-child{margin-bottom:0}
+.bhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.bcard.hit{border-color:#BFE3D5;background:linear-gradient(180deg,#FFFFFF, #F7FCFA)}
+.bcard h3{font-size:16px;font-weight:850;letter-spacing:-.02em;line-height:1.35}
+.badge{flex:none;font-size:11px;font-weight:800;letter-spacing:.02em;border-radius:7px;padding:4px 8px;white-space:nowrap}
+.badge.apply{background:var(--red-soft);color:var(--red);border:1px solid #F1CDC8}
+.badge.use{background:var(--gold-soft);color:var(--gold);border:1px solid #EBD9AF}
+.badge.always{background:var(--green-soft);color:var(--green);border:1px solid #BFE3D5}
+.amt{font-size:15px;font-weight:850;color:var(--blue);margin-top:7px;letter-spacing:-.02em}
+.amt span{font-size:12px;font-weight:600;color:var(--muted);margin-left:6px;letter-spacing:0}
+.bmeta{margin-top:8px;font-size:12.5px;color:var(--ink2);line-height:1.65}
+.bmeta dt{display:inline;font-weight:800;color:var(--muted);font-size:11.5px}
+.bmeta dd{display:inline;margin:0}
+.bmeta .row{display:block}
+.bnote{margin-top:7px;font-size:11.5px;color:#8A6A1F;background:#FDF8EC;border-radius:8px;padding:6px 9px;line-height:1.55}
+.blink{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:12.5px;font-weight:800;color:var(--navy);text-decoration:none;border-bottom:1px solid #C9D4E4;padding-bottom:1px}
+.blink:hover{color:var(--blue);border-color:var(--blue)}
+
+/* checklist */
+.ck{list-style:none;margin-top:2px}
+.ck li{border-bottom:1px solid #F0ECE3;padding:0}
+.ck li:last-child{border-bottom:0}
+.ck label{display:flex;gap:11px;align-items:flex-start;padding:12px 0;cursor:pointer}
+.ck input{
+  appearance:none;flex:none;width:22px;height:22px;margin-top:2px;border:1.5px solid #C9C2B2;border-radius:7px;background:#fff;
+  cursor:pointer;position:relative;transition:.12s;
+}
+.ck input:checked{background:var(--navy);border-color:var(--navy)}
+.ck input:checked:after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
+.ck input:focus-visible{outline:3px solid rgba(44,91,224,.35);outline-offset:2px}
+.ck .t{font-size:13.5px;font-weight:750;color:var(--ink);line-height:1.4}
+.ck .t small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.ck input:checked ~ .t{color:#8A96A6;text-decoration:line-through}
+.ck input:checked ~ .t small{text-decoration:none;color:#A5AEBB}
+.progress{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.bar{flex:1;height:7px;border-radius:99px;background:#EEE9DE;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C9A227,#0B7A5A);transition:width .25s ease}
+.pcount{font-size:12px;font-weight:800;color:var(--ink2);white-space:nowrap}
+
+/* notes */
+.notes{margin-top:16px}
+.note{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:#FFFDF7;border:1px solid #EFE6CE;margin-bottom:9px;font-size:12.5px;line-height:1.65;color:#4A4335}
+.note .k{flex:none;font-weight:900;color:var(--gold)}
+.note b{color:#2A2418}
+footer{padding:0 0 40px;color:var(--muted);font-size:11.5px;line-height:1.8}
+footer b{color:var(--ink2)}
+.disc{background:#F1EEE6;border-radius:12px;padding:13px 15px;margin-top:16px}
+.src{margin-top:10px;font-size:11px;line-height:1.75;color:#8A96A6}
+.src a{color:#6E7C90}
+@media (max-width:520px){
+  h1{font-size:22px}
+  .bhead{flex-direction:column;gap:6px}
+  .badge{align-self:flex-start}
+}
+@media print{
+  header{background:#0E1F38 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .btn,.filters-foot .linkbtn,.chips{display:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <div class="brand"><span class="logo">1+1</span> 1분 링크 · EP.02 혜택알리미 편</div>
+    <h1>내가 놓친 지원금,<br><em>10초</em>면 확인돼요</h1>
+    <p class="sub">정부24 '혜택알리미' 확인법과 12월 31일 마감 지원금을<br>내 조건에 맞는 것만 골라서 보여드려요.</p>
+    <div class="dday" id="dday">2026년 12월 31일 마감 · 남은 날 계산 중</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. 혜택알리미 -->
+  <section class="card pad" style="margin-bottom:14px">
+    <div class="sec-title"><span class="n">1</span> 혜택알리미, 이렇게 확인해요</div>
+    <ol class="steps">
+      <li><b>정부24에 로그인</b><span class="small">PC는 plus.gov.kr 상단 메뉴, 휴대폰은 정부24 앱 하단 [혜택알리미]</span></li>
+      <li><b>혜택알리미 이용에 동의</b><span class="small">내가 받을 수 있는 혜택을 정부 데이터로 찾아주는 단계예요</span></li>
+      <li><b>맞춤 혜택 확인 → 자동 신청 동의</b><span class="small">2026년 12월 1일부터 시작된 시범 운영이에요 (임신·출산·육아·다자녀·전입·입영 5개 분야, 지방정부 혜택 19개)</span></li>
+    </ol>
+    <a class="btn" href="https://plus.gov.kr" target="_blank" rel="noopener">정부24 혜택알리미 열기 <span class="arw">→</span></a>
+    <div class="note" style="margin-top:12px">
+      <span class="k">!</span>
+      <div><b>'혜택알리미'라는 별도 앱은 없어요.</b> 정부24 안의 메뉴입니다. 문자·메신저로 온 링크로는 로그인하지 마세요.</div>
+    </div>
+  </section>
+
+  <!-- 2. 조건 -->
+  <section class="card pad" style="margin-bottom:14px">
+    <div class="sec-title"><span class="n">2</span> 내 조건만 골라주세요</div>
+    <p class="hint">해당되는 것만 누르면 아래 목록이 바로 줄어들어요. 아무것도 안 고르면 전체 목록을 보여드려요.</p>
+    <div class="chips" id="chips" role="group" aria-label="내 조건"></div>
+    <div class="filters-foot">
+      <span class="count" id="count" aria-live="polite">전체 7개를 보고 있어요</span>
+      <button class="linkbtn" id="resetChips" type="button">선택 초기화</button>
+    </div>
+  </section>
+
+  <!-- 3. 결과 -->
+  <section class="card pad" style="margin-bottom:14px">
+    <div class="sec-title"><span class="n">3</span> 내가 받을 수 있는 혜택</div>
+    <div class="results" id="results" aria-live="polite"></div>
+  </section>
+
+  <!-- 4. 체크리스트 -->
+  <section class="card pad">
+    <div class="sec-title"><span class="n">4</span> 12월 31일 체크리스트</div>
+    <div class="progress">
+      <span class="pcount" id="pcount">0 / 7</span>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+    <ul class="ck" id="ck"></ul>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+      <button class="btn ghost" id="printBtn" type="button" style="width:auto;flex:1">체크한 것 인쇄·저장</button>
+      <button class="btn ghost" id="clearCk" type="button" style="width:auto;flex:1">체크 초기화</button>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div class="note"><span class="k">!</span><div><b>신청 마감과 사용 마감은 달라요.</b> 에너지바우처·고효율가전은 <b>12월 31일까지 신청</b>, 문화누리카드·청년문화예술패스는 <b>12월 31일까지 사용(결제)</b>해야 남은 금액이 사라지지 않아요.</div></div>
+    <div class="note"><span class="k">!</span><div><b>마감일 당일은 접수가 몰려요.</b> 에너지바우처는 12월 말 2~3일간 신청·재신청이 일시 중단될 수 있다고 안내돼 있어요. 서류가 반려되면 보완할 시간도 없으니 며칠 여유를 두세요.</div></div>
+    <div class="note"><span class="k">!</span><div><b>자동 신청은 '아무 조건 없이 들어오는 돈'이 아니에요.</b> 내 주민등록 지역이 대상이고, 각 혜택의 지원 요건을 채우고, 내가 미리 동의해야 신청이 이루어져요.</div></div>
+  </section>
+
+  <footer>
+    <div class="disc">
+      <b>이 페이지는 일반적인 정보를 정리한 참고용 도구입니다.</b> 신청을 대신하지 않고, 대상·금액·기간은 기관 심사와 공고에 따라 달라집니다. 예산이 소진되면 마감일 전에 끝날 수 있어요. 신청 전에는 꼭 각 기관의 공식 안내를 다시 확인해 주세요.<br>
+      입력한 값은 어디로도 전송되지 않고, 이 브라우저 안에만 남습니다.
+    </div>
+    <div class="src">
+      확인 기준일 2026년 12월 3일 · 출처: 행정안전부 보도자료(2026.11.30 정부24 혜택알리미 자동 신청 시범운영), 한국에너지공단 에너지바우처 신청안내, 한국전력공사 복지할인 고효율가전 구매비용 지원, 한국도로공사 하이패스 단말기 구입비용 지원, 한국문화예술위원회 문화누리카드, 청년문화예술패스, 한국자산관리공사 새출발기금.
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var CHIPS = [
+    {id:"basic",       label:"기초생활수급·차상위"},
+    {id:"member",      label:"노인·영유아·장애인·임산부 세대원"},
+    {id:"multi",       label:"다자녀 (19세 미만 2명 이상)"},
+    {id:"birth",       label:"임신·출산 3년 이내"},
+    {id:"move",        label:"최근 이사·전입"},
+    {id:"military",    label:"자녀 입영"},
+    {id:"kepco",       label:"한전 전기요금 복지할인"},
+    {id:"biz",         label:"소상공인·자영업자"},
+    {id:"youth",       label:"2006~2007년생"},
+    {id:"welfarecard", label:"통합복지카드 (장애·유공)"},
+    {id:"culture",     label:"문화누리카드 받은 적 있음"}
+  ];
+
+  var BENEFITS = [
+    {
+      id:"energy",
+      name:"에너지바우처 (동절기 난방비)",
+      kind:"apply",
+      amount:"295,200원 ~ 701,300원",
+      amountNote:"세대원 수 기준 (1인 29만5,200 · 4인 이상 70만1,300)",
+      who:["basic","member"],
+      target:"생계·의료·주거·교육급여 중 하나를 받으면서, 세대원에 노인(65세 이상)·영유아(취학 전)·장애인·임산부·중증질환자·한부모·다자녀가 있는 세대",
+      how:"주민등록상 주소지 읍·면·동 행정복지센터 방문 또는 복지로(bokjiro.go.kr) 온라인 신청",
+      link:"https://www.energyv.or.kr/info/apl_info.do",
+      linkLabel:"에너지바우처 공식 신청안내",
+      note:"12월 말 2~3일은 전산 처리로 신청이 잠시 멈출 수 있어요."
+    },
+    {
+      id:"benefit24",
+      name:"정부24 혜택알리미 자동 신청",
+      kind:"always",
+      amount:"지방정부 혜택 19개",
+      amountNote:"2026.12.1부터 시범 운영",
+      who:["birth","multi","move","military"],
+      target:"임신, 출산·육아, 다자녀, 전입(이사), 입영 5개 분야의 시범 대상 지방정부 혜택 — 인천 임산부 교통비, 세종 출산축하금, 대전 다자녀 수도요금 감면, 강릉 전입축하금, 포천 입영지원금 등",
+      how:"정부24 로그인 → 혜택알리미 → 이용 동의 → 맞춤 혜택 확인 → 자동 신청 동의",
+      link:"https://plus.gov.kr",
+      linkLabel:"정부24 혜택알리미",
+      note:"내 지역이 시범 대상인지, 요건을 채우는지는 앱에서 직접 확인해야 해요."
+    },
+    {
+      id:"appliance",
+      name:"복지할인 고효율가전 구매비용 지원",
+      kind:"apply",
+      amount:"최대 30만원",
+      amountNote:"구매금액의 15~30% · 가구당 한도",
+      who:["kepco","basic","multi","birth"],
+      target:"한전 전기요금 복지할인 대상 가구 (기초생활수급·차상위, 장애인, 국가유공자, 3자녀 이상, 5인 이상 대가족, 출산 3년 미만 등)",
+      how:"한전 고효율가전 지원사업 누리집에서 온라인 신청 (문의 1551-1212)",
+      link:"https://support.kepco.co.kr",
+      linkLabel:"한전 고효율가전 지원사업",
+      note:"2026년 1월 1일 이후 구매분부터 소급 신청 가능. 예산 소진 시 조기 종료."
+    },
+    {
+      id:"youthpass",
+      name:"청년문화예술패스",
+      kind:"use",
+      amount:"15만원 · 20만원",
+      amountNote:"수도권 15만 · 비수도권 20만 (2006~2007년생, 생애 1회)",
+      who:["youth"],
+      target:"2006~2007년생 청년 중 발급받은 사람. 공연·전시·영화·도서 결제에 사용",
+      how:"청년문화예술패스 누리집에서 발급·잔액 확인 후 협력 예매처에서 결제",
+      link:"https://youthculturepass.or.kr",
+      linkLabel:"청년문화예술패스",
+      note:"모든 분야 결제 마감이 12월 31일이에요. 공연·전시는 2027년 2월 28일 관람분까지 예매 가능."
+    },
+    {
+      id:"culture",
+      name:"문화누리카드 잔액",
+      kind:"use",
+      amount:"연 15만원 (+1만원)",
+      amountNote:"청소년기·준고령기는 1만원 추가",
+      who:["culture","basic","member"],
+      target:"올해 카드를 발급받은 기초생활수급자·차상위계층 (6세 이상)",
+      how:"문화누리카드 누리집·앱에서 잔액 확인 후 가맹점에서 사용",
+      link:"https://www.mnuri.kr",
+      linkLabel:"문화누리카드",
+      note:"12월 31일까지 쓰지 않은 잔액은 국고로 돌아가요. 올해 신규 발급은 11월 30일에 끝났어요."
+    },
+    {
+      id:"hipass",
+      name:"하이패스 감면단말기 구입비용 지원",
+      kind:"apply",
+      amount:"4만원 · 7만원",
+      amountNote:"일반형 4만원 · 지문형 7만원 (대당)",
+      who:["welfarecard"],
+      target:"통합복지카드에 감면 차량으로 등록된 장애인·유공자 (최근 5년 내 지원받은 차량 제외)",
+      how:"단말기 제조사(온라인·유선) 또는 고속도로 영업소 단말기 특판장(전국 42곳)에서 구입",
+      link:"https://hipass.co.kr/info/OBUIntro.do",
+      linkLabel:"한국도로공사 하이패스 안내",
+      note:"유형별 보급 대수가 정해져 있어 연말에는 남은 물량을 먼저 확인하세요."
+    },
+    {
+      id:"newstart",
+      name:"새출발기금 채무조정",
+      kind:"apply",
+      amount:"원금 0~80% 조정",
+      amountNote:"취약계층은 최대 90% · 최대 15억원",
+      who:["biz"],
+      target:"2020년 4월 ~ 2025년 6월에 사업을 한(휴·폐업 포함) 개인사업자·법인 소상공인 중 3개월 이상 연체했거나 연체 위험이 큰 사람",
+      how:"새출발기금 누리집에서 본인인증 후 대상 확인·신청 (문의 1660-1378)",
+      link:"https://www.newstartfund.or.kr",
+      linkLabel:"새출발기금",
+      note:"신청하면 다음 날부터 추심이 멈춰요. 연장 여부는 아직 확정 전이라 12월 31일 기준으로 준비하세요."
+    }
+  ];
+
+  var KIND = {
+    apply:{cls:"apply", label:"12.31 신청 마감"},
+    use:{cls:"use", label:"12.31 사용 마감"},
+    always:{cls:"always", label:"상시 확인"}
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var picked = {};
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+    });
+  }
+
+  function renderChips(){
+    $("chips").innerHTML = CHIPS.map(function(c){
+      return '<button type="button" class="chip" data-id="'+c.id+'" aria-pressed="false">'+esc(c.label)+'</button>';
+    }).join("");
+  }
+
+  function selectedIds(){
+    return Object.keys(picked).filter(function(k){ return picked[k]; });
+  }
+
+  function visibleBenefits(){
+    var sel = selectedIds();
+    if(!sel.length) return BENEFITS.slice();
+    return BENEFITS.filter(function(b){
+      return b.who.some(function(w){ return sel.indexOf(w) >= 0; });
+    });
+  }
+
+  function renderResults(){
+    var sel = selectedIds();
+    var list = visibleBenefits();
+    $("count").innerHTML = sel.length
+      ? '<b>'+list.length+'개</b>가 내 조건에 걸려요 (전체 '+BENEFITS.length+'개)'
+      : '전체 <b>'+BENEFITS.length+'개</b>를 보고 있어요';
+    if(!list.length){
+      $("results").innerHTML = '<div class="empty">고른 조건에 걸리는 12월 마감 항목이 없어요.<br>그래도 1번의 <b>정부24 혜택알리미</b>에서 내 지역 혜택을 한 번 확인해 보세요. 조건을 바꾸면 목록이 다시 바뀝니다.</div>';
+      return;
+    }
+    $("results").innerHTML = list.map(function(b){
+      var k = KIND[b.kind];
+      var hit = sel.length && b.who.some(function(w){ return sel.indexOf(w) >= 0; });
+      return '<article class="bcard'+(hit?' hit':'')+'" data-bid="'+b.id+'">'
+        + '<div class="bhead"><h3>'+esc(b.name)+'</h3><span class="badge '+k.cls+'">'+k.label+'</span></div>'
+        + '<div class="amt num">'+esc(b.amount)+'<span>'+esc(b.amountNote)+'</span></div>'
+        + '<div class="bmeta">'
+        +   '<span class="row"><dt>대상 </dt><dd>'+esc(b.target)+'</dd></span>'
+        +   '<span class="row"><dt>신청 </dt><dd>'+esc(b.how)+'</dd></span>'
+        + '</div>'
+        + (b.note ? '<div class="bnote">'+esc(b.note)+'</div>' : '')
+        + '<a class="blink" href="'+b.link+'" target="_blank" rel="noopener">'+esc(b.linkLabel)+' →</a>'
+        + '</article>';
+    }).join("");
+  }
+
+  function renderChecklist(){
+    $("ck").innerHTML = BENEFITS.map(function(b){
+      return '<li><label><input type="checkbox" data-cid="'+b.id+'">'
+        + '<span class="t">'+esc(b.name)+'<small>'+esc(KIND[b.kind].label+' · '+b.amount)+'</small></span></label></li>';
+    }).join("");
+  }
+
+  function saveCk(){
+    try{
+      var o = {};
+      Array.prototype.forEach.call(document.querySelectorAll('#ck input'), function(el){
+        o[el.getAttribute("data-cid")] = el.checked;
+      });
+      localStorage.setItem("onemin_ep02_ck_v1", JSON.stringify(o));
+    }catch(e){}
+  }
+  function loadCk(){
+    try{
+      var raw = localStorage.getItem("onemin_ep02_ck_v1");
+      if(!raw) return;
+      var o = JSON.parse(raw);
+      Array.prototype.forEach.call(document.querySelectorAll('#ck input'), function(el){
+        if(o[el.getAttribute("data-cid")]) el.checked = true;
+      });
+    }catch(e){}
+  }
+  function paintProgress(){
+    var all = document.querySelectorAll('#ck input');
+    var n = 0;
+    Array.prototype.forEach.call(all, function(el){ if(el.checked) n++; });
+    $("pcount").textContent = n + " / " + all.length;
+    $("bar").style.width = (all.length ? (n / all.length * 100) : 0) + "%";
+  }
+
+  function setDday(){
+    var el = $("dday");
+    try{
+      var now = new Date();
+      var end = new Date(2026, 11, 31, 23, 59, 59);
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var days = Math.round((new Date(2026, 11, 31) - today) / 86400000);
+      if(now > end){
+        el.innerHTML = "2026년 마감은 지났어요 · <b>2027년 공고</b>를 확인해 주세요";
+      }else if(days > 0){
+        el.innerHTML = "2026년 12월 31일 마감 · <b>D-"+days+"</b>";
+      }else if(days === 0){
+        el.innerHTML = "<b>오늘(12월 31일) 마감</b> · 오전에 신청하세요";
+      }else{
+        el.innerHTML = "2026년 12월 31일 마감";
+      }
+    }catch(e){}
+  }
+
+  // init
+  renderChips();
+  renderResults();
+  renderChecklist();
+  loadCk();
+  paintProgress();
+  setDday();
+
+  $("chips").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest(".chip") : null;
+    if(!btn) return;
+    var id = btn.getAttribute("data-id");
+    picked[id] = !picked[id];
+    btn.setAttribute("aria-pressed", picked[id] ? "true" : "false");
+    renderResults();
+  });
+  $("resetChips").addEventListener("click", function(){
+    picked = {};
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(b){
+      b.setAttribute("aria-pressed", "false");
+    });
+    renderResults();
+  });
+  $("ck").addEventListener("change", function(){ saveCk(); paintProgress(); });
+  $("clearCk").addEventListener("click", function(){
+    Array.prototype.forEach.call(document.querySelectorAll('#ck input'), function(el){ el.checked = false; });
+    saveCk(); paintProgress();
+  });
+  $("printBtn").addEventListener("click", function(){ window.print(); });
+})();
+</script>
+</body>
+</html>
