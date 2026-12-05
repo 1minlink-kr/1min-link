@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내 숨은 돈 4곳 10초 체크 · 카드포인트 12/21 개편 전에 (2026년)</title>
+<meta name="description" content="카드포인트·통신 미환급금·건강보험 환급금·숨은 보험금, 내 숨은 돈 4곳을 10초 만에 체크하고 공식 조회 사이트로 바로 이동하세요. 설치 없이, 입력한 값은 어디로도 전송되지 않습니다.">
+<meta property="og:title" content="내 숨은 돈 4곳 10초 체크 · 카드포인트 12/21 개편 전에">
+<meta property="og:description" content="전 국민 숨은 돈 4곳, 공식 조회 사이트 바로가기 + 내 예상 금액 체크. 2026.12.5 기준 공식 안내로 확인.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1F38'/%3E%3Ctext x='32' y='42' font-size='26' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%23F3D98B'%3E1+1%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0F1B2D; --ink2:#2A3B52; --muted:#6E7C90; --line:#E4DFD5;
+  --paper:#F5F2EB; --card:#FFFFFF;
+  --navy:#0E1F38; --navy2:#16314F;
+  --blue:#2C5BE0; --blue-soft:#EAF0FE;
+  --gold:#B8892B; --gold-soft:#FBF3E0;
+  --green:#0B7A5A; --green-soft:#E6F4EF;
+  --red:#C8322C; --red-soft:#FBEAE7;
+  --r:16px;
+  --shadow:0 1px 2px rgba(15,27,45,.06), 0 10px 28px rgba(15,27,45,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+  background:var(--paper); color:var(--ink); font-size:15px; line-height:1.55;
+  letter-spacing:-.01em; word-break:keep-all;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+
+/* header */
+header{
+  background:
+    radial-gradient(700px 220px at 88% -40%, rgba(44,91,224,.45), transparent 62%),
+    radial-gradient(500px 200px at 6% -30%, rgba(201,162,39,.22), transparent 62%),
+    linear-gradient(180deg,#0B1A2F 0%, #0E1F38 100%);
+  color:#fff; padding:26px 0 24px; position:relative; overflow:hidden;
+}
+header:after{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.14;
+  background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 75%);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 75%);
+}
+.hd{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#A9BCD6;letter-spacing:.02em}
+.logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(145deg,#F3E2B4,#C9A227);color:#0E1F38;font-weight:900;display:grid;place-items:center;font-size:13px}
+h1{font-size:27px;font-weight:850;letter-spacing:-.03em;line-height:1.28;margin-top:14px}
+h1 em{font-style:normal;color:#F3D98B}
+.sub{color:#B8C8DD;font-size:13.5px;margin-top:8px;line-height:1.6}
+.dday{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 13px;font-size:12.5px;color:#E7EEF8}
+.dday b{color:#F3D98B;font-weight:800}
+
+/* layout */
+main{padding:20px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.pad{padding:18px 18px 20px}
+.sec-title{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.sec-title .n{width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px;letter-spacing:0}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.hint b{color:var(--ink2)}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  appearance:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink2);
+  background:#F7F5EF;border:1.5px solid #E7E1D3;border-radius:999px;padding:10px 14px;
+  cursor:pointer;transition:all .14s ease;line-height:1.3;
+}
+.chip:hover{border-color:#D6CFBE}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(14,31,56,.18)}
+.filters-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.count{font-size:12.5px;font-weight:800;color:var(--ink2)}
+.linkbtn{appearance:none;font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 2px}
+.linkbtn:hover{color:var(--ink2)}
+
+/* estimate */
+.est{margin-top:14px;border-radius:14px;background:linear-gradient(180deg,#FFFDF6,#FBF7EA);border:1px solid #EFE4C6;padding:14px 15px}
+.est .k{font-size:11.5px;font-weight:900;color:var(--gold);letter-spacing:.06em}
+.est .big{font-size:26px;font-weight:900;letter-spacing:-.03em;margin-top:4px;color:#2A2418}
+.est .big span{font-size:14px;font-weight:800;color:var(--muted);margin-left:6px;letter-spacing:0}
+.est ul{list-style:none;margin-top:10px;display:grid;gap:5px}
+.est li{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:#4A4335;padding-top:5px;border-top:1px dashed #E7DAB6}
+.est li:first-child{border-top:none;padding-top:0}
+.est li b{font-weight:800}
+.est .warn{margin-top:9px;font-size:11.5px;color:#8A7B57;line-height:1.55}
+
+/* place cards */
+.place{margin-bottom:12px;overflow:hidden;transition:border-color .18s ease,box-shadow .18s ease}
+.place.pick{border-color:#C9A227;box-shadow:0 1px 2px rgba(15,27,45,.06),0 12px 30px rgba(184,137,43,.18)}
+.place .top{display:flex;gap:12px;padding:16px 18px 0}
+.pno{flex:none;width:30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900}
+.place.pick .pno{background:var(--gold)}
+.pt{flex:1;min-width:0}
+.pt h3{font-size:17px;font-weight:850;letter-spacing:-.02em;line-height:1.35}
+.pt .who{font-size:11.5px;color:var(--muted);margin-top:2px}
+.avg{flex:none;text-align:right}
+.avg .v{font-size:15px;font-weight:900;color:var(--gold);letter-spacing:-.02em;white-space:nowrap}
+.avg .l{font-size:10.5px;color:var(--muted);margin-top:1px}
+.place .body{padding:10px 18px 16px}
+.place .body p{font-size:13px;color:var(--ink2);line-height:1.62}
+.place .body p b{color:var(--ink);font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:11px;font-weight:700;color:#4A5568;background:#F3F0E8;border-radius:7px;padding:4px 8px}
+.tag.warn{color:#9A3B33;background:#FBEDEA}
+.tag.ok{color:#0B6A50;background:#E9F5F0}
+.btn{
+  appearance:none;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;border-radius:10px;
+  padding:11px 14px;border:1px solid var(--navy);background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;
+  transition:background .15s ease; width:100%; margin-top:12px;
+}
+.btn:hover{background:var(--navy2)}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.ghost:hover{background:#F7F5EF}
+.btn.sm{margin-top:0;font-size:12.5px;padding:9px 12px;width:auto}
+
+/* steps inside card */
+.steps{list-style:none;counter-reset:s;margin-top:8px}
+.steps li{position:relative;padding:0 0 8px 26px;counter-increment:s;font-size:12.5px;color:var(--ink2);line-height:1.5}
+.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--gold-soft);color:var(--gold);font-size:10.5px;font-weight:900;display:grid;place-items:center}
+.steps li:last-child{padding-bottom:0}
+
+/* checklist */
+.progress{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pcount{font-size:12.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.bar{flex:1;height:7px;border-radius:999px;background:#EDE8DC;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C9A227,#B8892B);border-radius:999px;transition:width .25s ease}
+.ck{list-style:none}
+.ck li{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid #F0ECE2}
+.ck li:first-child{border-top:none}
+.ck input{appearance:none;flex:none;width:20px;height:20px;margin-top:1px;border:1.5px solid #CFC7B6;border-radius:6px;background:#fff;cursor:pointer;position:relative}
+.ck input:checked{background:var(--navy);border-color:var(--navy)}
+.ck input:checked:after{content:"";position:absolute;left:6px;top:2px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ck label{font-size:13.5px;line-height:1.5;color:var(--ink2);cursor:pointer}
+.ck label b{color:var(--ink);font-weight:800}
+.ck label small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.ck input:checked + label{color:#98A2B0}
+.ck input:checked + label b{color:#98A2B0}
+
+/* notes */
+.notes{display:grid;gap:10px;margin-top:14px}
+.note{display:flex;gap:10px;background:#FFFDF7;border:1px solid #EFE6CE;border-radius:12px;padding:13px 14px;font-size:12.5px;line-height:1.62;color:#4A4335}
+.note .k{flex:none;width:19px;height:19px;border-radius:50%;background:#F1E3BC;color:#8A6A15;font-size:11.5px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+.note b{color:#2A2418;font-weight:800}
+.note.red{background:#FFF8F6;border-color:#F3DCD7;color:#5A2E28}
+.note.red .k{background:#F8DAD4;color:#A23A2E}
+.note.red b{color:#7A2F26}
+
+footer{padding:22px 0 34px;font-size:11.5px;color:var(--muted);line-height:1.8}
+footer .disc{background:#F1EEE6;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+footer b{color:var(--ink2)}
+footer a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
+
+@media (max-width:420px){
+  h1{font-size:23px}
+  .wrap{padding:0 14px}
+  .pad{padding:16px 15px 18px}
+  .place .top{padding:14px 15px 0}
+  .place .body{padding:9px 15px 15px}
+  .est .big{font-size:23px}
+  .chip{font-size:13px;padding:9px 12px}
+}
+@media print{
+  header,.chips,.filters-foot,.est,.btn,footer .disc{display:none}
+  body{background:#fff}
+  .card{box-shadow:none;border-color:#ccc}
+  .place{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <div class="brand"><span class="logo">1+1</span> 1분 링크 · EP.03 숨은 돈 4곳 편</div>
+    <h1>내 숨은 돈 4곳,<br><em>10초</em>면 확인돼요</h1>
+    <p class="sub">카드포인트 · 통신 미환급금 · 건강보험 환급금 · 숨은 보험금<br>공식 사이트로 바로 가고, 내가 확인할 것만 남겨드려요.</p>
+    <div class="dday" id="dday">카드포인트 회원제 종료 · 남은 날 계산 중</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. 10초 체크 -->
+  <section class="card pad" style="margin-bottom:14px">
+    <div class="sec-title"><span class="n" style="font-size:10px;letter-spacing:-.02em">10</span> 10초 체크</div>
+    <p class="hint">해당되는 것만 눌러 보세요. <b>아래 4곳의 순서와 내 예상 금액</b>이 바로 바뀝니다.</p>
+    <div class="chips" id="chips" role="group" aria-label="내 상황"></div>
+    <div class="filters-foot">
+      <span class="count" id="count" aria-live="polite">아직 아무것도 고르지 않았어요</span>
+      <button class="linkbtn" id="resetChips" type="button">선택 초기화</button>
+    </div>
+    <div class="est" id="est" hidden aria-live="polite"></div>
+  </section>
+
+  <!-- 2~5. 4곳 -->
+  <section class="card place" id="p1" data-id="card">
+    <div class="top">
+      <div class="pno">1</div>
+      <div class="pt">
+        <h3>카드포인트 통합조회</h3>
+        <div class="who">여신금융협회 · cardpoint.or.kr</div>
+      </div>
+      <div class="avg"><div class="v">1P=1원</div><div class="l">1P부터 입금</div></div>
+    </div>
+    <div class="body">
+      <p>여러 카드에 흩어진 포인트를 한 번에 보고, <b>현금화 가능한 포인트는 계좌로 바로 입금</b>받을 수 있어요. 회원제는 <b>2026년 12월 21일 18시</b>에 끝나고, 그 뒤로는 매번 본인인증만 하면 됩니다.</p>
+      <div class="meta">
+        <span class="tag warn">12.21 18시 회원제 종료</span>
+        <span class="tag">12.23 회원 개인정보 파기</span>
+        <span class="tag ok">포인트는 그대로</span>
+        <span class="tag">조회 24시간</span>
+      </div>
+      <ol class="steps">
+        <li>기존 회원이라면 12월 21일 18시 전에 <b>한 번 로그인해 잔액·소멸예정월 확인</b></li>
+        <li>현금으로 받을 생각이면 <b>12월 20일까지 계좌입금 신청</b>(밤 11:30~12:00 점검)</li>
+        <li>21일 이후에는 휴대폰·카드·IPIN 중 하나로 본인인증 후 조회</li>
+      </ol>
+      <a class="btn" href="https://www.cardpoint.or.kr" target="_blank" rel="noopener">카드포인트 통합조회 열기 <span class="arw">→</span></a>
+    </div>
+  </section>
+
+  <section class="card place" id="p2" data-id="telecom">
+    <div class="top">
+      <div class="pno">2</div>
+      <div class="pt">
+        <h3>통신 미환급금</h3>
+        <div class="who">한국통신사업자연합회 · 스마트초이스</div>
+      </div>
+      <div class="avg"><div class="v">약 5만원</div><div class="l">건당 평균(계산상)</div></div>
+    </div>
+    <div class="body">
+      <p>휴대폰을 해지하거나 번호를 옮긴 뒤 <b>정산이 끝나지 않아 통신사에 남은 돈</b>이에요. 이통 3사에만 약 <b>30억 원·63만 건</b>이 쌓여 있는데, 대부분 문자만 받고 넘긴다고 해요.</p>
+      <div class="meta">
+        <span class="tag">회원가입 없이 조회</span>
+        <span class="tag">평일 9~20시</span>
+        <span class="tag ok">신청 후 2~7일 입금</span>
+        <span class="tag">본인 명의 계좌만</span>
+      </div>
+      <ol class="steps">
+        <li>이름·주민등록번호 입력 → 해지했던 통신사 선택(3사 모두 선택 가능)</li>
+        <li>금액이 나오면 <b>회원가입 후 환급 신청</b>(본인 계좌만)</li>
+        <li>일요일·공휴일은 조회가 닫혀요. 알뜰폰은 3사 망으로 함께 조회됩니다</li>
+      </ol>
+      <a class="btn" href="https://www.smartchoice.or.kr/smc/service/refund.do" target="_blank" rel="noopener">스마트초이스 미환급액 조회 <span class="arw">→</span></a>
+    </div>
+  </section>
+
+  <section class="card place" id="p3" data-id="nhis">
+    <div class="top">
+      <div class="pno">3</div>
+      <div class="pt">
+        <h3>건강보험 환급금</h3>
+        <div class="who">국민건강보험공단 · nhis.or.kr · 1577-1000</div>
+      </div>
+      <div class="avg"><div class="v">약 133만원</div><div class="l">1인 평균(계산상)</div></div>
+    </div>
+    <div class="body">
+      <p>1년에 낸 병원비(본인부담금)가 <b>내 소득 구간의 상한액을 넘으면 초과금을 돌려</b>받아요. 2025년 진료분만 <b>226만 명·약 3조 원</b>이 지급됐고, 아직 신청하지 않은 분도 있어요.</p>
+      <div class="meta">
+        <span class="tag">2026년 상한 90만~843만원</span>
+        <span class="tag">안내문 받은 날부터 3년</span>
+        <span class="tag warn">2026.10.8부터 체납 보험료 먼저 공제</span>
+        <span class="tag">비급여는 제외</span>
+      </div>
+      <ol class="steps">
+        <li>공단 홈페이지 → 민원여기요 → <b>환급금(지원금) 조회/신청</b>, 또는 ‘The건강보험’ 앱</li>
+        <li>안내문을 받았다면 그대로 신청, 못 받았어도 <b>1577-1000</b>으로 조회 가능</li>
+        <li>지급동의계좌를 등록해 두면 다음부터는 <b>자동 입금</b></li>
+      </ol>
+      <a class="btn" href="https://www.nhis.or.kr/nhis/minwon/wbhapa01000m01.do" target="_blank" rel="noopener">건강보험 환급금 조회·신청 <span class="arw">→</span></a>
+    </div>
+  </section>
+
+  <section class="card place" id="p4" data-id="insurance">
+    <div class="top">
+      <div class="pno">4</div>
+      <div class="pt">
+        <h3>숨은 보험금</h3>
+        <div class="who">생명·손해보험협회 · 내보험찾아줌</div>
+      </div>
+      <div class="avg"><div class="v">404만원</div><div class="l">건당 평균(2025년)</div></div>
+    </div>
+    <div class="body">
+      <p>만기·중도·휴면보험금처럼 <b>지급은 확정됐는데 아직 청구되지 않은 돈</b>이에요. 아직 <b>10조 3천억 원</b>이 잠들어 있고, 만기 후 3년이 지나면 <b>이자가 0%</b>가 됩니다.</p>
+      <div class="meta">
+        <span class="tag warn">만기 후 3년이면 이자 0%</span>
+        <span class="tag">조회 24시간</span>
+        <span class="tag ok">생존자는 바로 간편청구</span>
+        <span class="tag">휴면보험금은 이자 없음</span>
+      </div>
+      <ol class="steps">
+        <li>내보험찾아줌 접속 → 본인인증(공동인증서·휴대폰 간편인증)</li>
+        <li>가입 내역과 숨은 보험금이 <b>생명·손해보험 한 번에</b> 조회돼요</li>
+        <li>내 숨은 보험금은 사이트에서 바로 청구, 부모님 건은 상속인 조회 먼저</li>
+      </ol>
+      <a class="btn" href="https://cont.insure.or.kr" target="_blank" rel="noopener">내보험찾아줌 열기 <span class="arw">→</span></a>
+    </div>
+  </section>
+
+  <!-- 보너스 -->
+  <section class="card pad" id="bonus" style="margin-bottom:14px">
+    <div class="sec-title"><span class="n">+</span> 보너스 · 국세 환급금</div>
+    <p class="hint" style="margin-bottom:0">
+      홈택스 <b>국세 환급금 찾기</b>는 로그인 없이 주민등록번호·이름만으로 조회돼요.
+      <b>5년</b>이 지나면 국고로 넘어가고, 20만 원 이하는 1년 뒤 다음 세금에 충당될 수 있어요.
+      2026년 9월 1일부터는 <b>기한 후 환급 서비스</b>(2021~2025년분 일괄 조회)도 운영 중입니다.
+    </p>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <a class="btn ghost sm" style="flex:1;text-decoration:none" href="https://hometax.go.kr" target="_blank" rel="noopener">홈택스 열기 →</a>
+      <a class="btn ghost sm" style="flex:1;text-decoration:none" href="https://www.gov.kr" target="_blank" rel="noopener">정부24 미환급금 찾기 →</a>
+    </div>
+  </section>
+
+  <!-- 오늘 할 일 -->
+  <section class="card pad" style="margin-bottom:14px">
+    <div class="sec-title"><span class="n">✓</span> 오늘 할 일 체크리스트</div>
+    <div class="progress">
+      <span class="pcount" id="pcount">0 / 6</span>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+    <ul class="ck" id="ck">
+      <li><input type="checkbox" id="c1"><label for="c1"><b>카드포인트 통합조회 로그인</b><small>잔액·소멸예정월 확인 (회원제는 12.21 18시 종료)</small></label></li>
+      <li><input type="checkbox" id="c2"><label for="c2"><b>현금화 가능 포인트 계좌입금 신청</b><small>본인 명의 계좌 · 12월 20일까지 해두면 안전해요</small></label></li>
+      <li><input type="checkbox" id="c3"><label for="c3"><b>스마트초이스에서 통신 미환급금 조회</b><small>평일 9~20시에만 열려요</small></label></li>
+      <li><input type="checkbox" id="c4"><label for="c4"><b>건강보험 환급금 조회 (또는 1577-1000)</b><small>안내문을 못 받았어도 조회할 수 있어요</small></label></li>
+      <li><input type="checkbox" id="c5"><label for="c5"><b>내보험찾아줌에서 숨은 보험금 조회</b><small>생존자 본인 건은 그 자리에서 청구까지</small></label></li>
+      <li><input type="checkbox" id="c6"><label for="c6"><b>부모님·가족 숨은 보험금 안내</b><small>65세 이상은 우편 안내장이 오기도 해요</small></label></li>
+    </ul>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+      <button class="btn ghost" id="printBtn" type="button" style="width:auto;flex:1">체크한 것 인쇄·저장</button>
+      <button class="btn ghost" id="clearCk" type="button" style="width:auto;flex:1">체크 초기화</button>
+    </div>
+  </section>
+
+  <div class="notes">
+    <div class="note red"><span class="k">!</span><div><b>"숨은 돈 찾아준다"는 문자·전화는 먼저 의심하세요.</b> 공단·협회·통신사는 비밀번호나 계좌 비밀번호, OTP 번호를 절대 묻지 않아요. 링크는 누르지 말고 <b>주소를 직접 입력</b>해 들어가세요.</div></div>
+    <div class="note"><span class="k">!</span><div><b>공식 주소는 4곳뿐이에요.</b> cardpoint.or.kr · smartchoice.or.kr · nhis.or.kr · cont.insure.or.kr. 비슷하게 생긴 유사 사이트가 있으니 주소창을 꼭 확인하세요.</div></div>
+    <div class="note"><span class="k">!</span><div><b>금액은 조회해야 알 수 있어요.</b> 카드포인트가 12월 21일에 사라지는 건 아닙니다. 바뀌는 건 로그인 방식뿐이고, 포인트 소멸은 카드사가 정한 유효기간(보통 5년)을 따릅니다.</div></div>
+  </div>
+
+  <footer>
+    <div class="disc">
+      <b>이 페이지는 공식 안내를 정리한 참고용 도구입니다.</b> 조회·신청을 대신하지 않고, 대상·금액·기한은 기관 심사와 공고에 따라 달라집니다. 제도는 바뀔 수 있으니 신청 전에 각 기관의 공식 안내를 다시 확인해 주세요.<br>
+      입력한 값은 어디로도 전송되지 않고, 체크 표시만 이 브라우저에 저장됩니다.
+    </div>
+    <div>
+      확인 기준일 <b>2026년 12월 5일</b> · 출처: 여신금융협회 카드포인트 통합조회 공지(회원제 종료·개인정보 파기), 파이낸셜뉴스 2026.11.4, 스마트초이스 통신 미환급액 조회 안내(한국통신사업자연합회), 아이뉴스24 2026.10.25(이통 3사 미환급금 30억·63만 건), 국민건강보험공단 본인부담상한제·보험료 환급금 안내, 보건복지부·YTN 2026.9(2025년 진료분 226만 명·3조 원), 금융위원회 보도자료·FAQ 2026.7.7(숨은보험금 10조 3천억·평균 404만 원·이자 3년), 국세기본법 제54조·국세청 홈택스 안내.
+    </div>
+    <div style="margin-top:10px">1분 링크 · @1min_link — 짧게 알려주고, 챙길 것은 남겨둡니다.</div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var PLACES = {
+    card:      {el:"p1", name:"카드포인트 통합조회", avg:0,    avgText:"1P=1원"},
+    telecom:   {el:"p2", name:"통신 미환급금",       avg:48000, avgText:"약 5만원"},
+    nhis:      {el:"p3", name:"건강보험 환급금",     avg:1330000, avgText:"약 133만원"},
+    insurance: {el:"p4", name:"숨은 보험금",         avg:4040000, avgText:"건당 평균 404만원"}
+  };
+
+  // 체크 항목 → 확인할 곳
+  var CHIPS = [
+    {id:"cards2",   label:"카드 2장 이상 써요",        places:["card"]},
+    {id:"cardid",   label:"카드포인트 회원 아이디가 있어요", places:["card"]},
+    {id:"moved",    label:"번호이동·해지한 적 있어요",   places:["telecom"]},
+    {id:"hospital", label:"올해 병원비를 많이 냈어요",   places:["nhis"]},
+    {id:"oldins",   label:"3년 넘은 보험이 있어요",      places:["insurance"]},
+    {id:"family",   label:"부모님 보험도 궁금해요",      places:["insurance"]}
+  ];
+
+  var picked = {};
+  var $ = function(id){ return document.getElementById(id); };
+
+  function won(n){
+    if(n >= 100000000){
+      var eok = Math.floor(n / 100000000), man = Math.floor((n % 100000000) / 10000);
+      return eok + "억" + (man ? " " + man.toLocaleString("ko-KR") + "만원" : "원");
+    }
+    if(n >= 10000){
+      var m = Math.floor(n / 10000), r = n % 10000;
+      return m.toLocaleString("ko-KR") + "만" + (r ? " " + r.toLocaleString("ko-KR") + "원" : "원");
+    }
+    return n.toLocaleString("ko-KR") + "원";
+  }
+
+  function renderChips(){
+    $("chips").innerHTML = CHIPS.map(function(c){
+      return '<button class="chip" type="button" data-id="' + c.id + '" aria-pressed="false">' + c.label + '</button>';
+    }).join("");
+  }
+
+  function render(){
+    var hits = {};
+    var n = 0;
+    CHIPS.forEach(function(c){
+      if(picked[c.id]){
+        n++;
+        c.places.forEach(function(p){ hits[p] = (hits[p] || 0) + 1; });
+      }
+    });
+
+    // 카드 순서: 해당 항목 많은 순 → 기본 순서
+    var order = Object.keys(PLACES).sort(function(a, b){
+      return (hits[b] || 0) - (hits[a] || 0);
+    });
+    var anchor = $("bonus");      // 4곳 다음에 오는 섹션 (여기 앞으로만 재배치)
+    order.forEach(function(key){
+      var el = $(PLACES[key].el);
+      el.classList.toggle("pick", !!hits[key]);
+      anchor.parentNode.insertBefore(el, anchor);
+    });
+
+    // 개수 표시
+    $("count").textContent = n === 0
+      ? "아직 아무것도 고르지 않았어요"
+      : n + "개를 골랐어요 · 확인할 곳 " + order.filter(function(k){ return hits[k]; }).length + "곳";
+
+    // 예상 금액
+    var est = $("est");
+    var pickedKeys = order.filter(function(k){ return hits[k]; });
+    if(n === 0){
+      est.hidden = true;
+      return;
+    }
+    var sum = 0, rows = "";
+    pickedKeys.forEach(function(k){
+      var p = PLACES[k];
+      if(p.avg > 0){
+        sum += p.avg;
+        rows += '<li><span>' + p.name + '</span><b>' + won(p.avg) + '</b></li>';
+      } else {
+        rows += '<li><span>' + p.name + '</span><b>조회 필요</b></li>';
+      }
+    });
+    est.hidden = false;
+    est.innerHTML =
+      '<div class="k">평균 기준 예상</div>' +
+      '<div class="big num">약 ' + won(sum) + '<span>+ 카드포인트</span></div>' +
+      '<ul>' + rows + '</ul>' +
+      '<div class="warn">공식 통계의 평균값을 더한 참고 금액이에요. 실제로는 0원일 수도, 훨씬 클 수도 있습니다. 조회해야 내 금액을 알 수 있어요.</div>';
+  }
+
+  function saveCk(){
+    try{
+      var o = {};
+      Array.prototype.forEach.call(document.querySelectorAll("#ck input"), function(el){ o[el.id] = el.checked; });
+      localStorage.setItem("onemin_ep03_ck_v1", JSON.stringify(o));
+    }catch(e){}
+  }
+  function loadCk(){
+    try{
+      var raw = localStorage.getItem("onemin_ep03_ck_v1");
+      if(!raw) return;
+      var o = JSON.parse(raw);
+      Array.prototype.forEach.call(document.querySelectorAll("#ck input"), function(el){
+        if(o[el.id]) el.checked = true;
+      });
+    }catch(e){}
+  }
+  function paintProgress(){
+    var all = document.querySelectorAll("#ck input");
+    var n = 0;
+    Array.prototype.forEach.call(all, function(el){ if(el.checked) n++; });
+    $("pcount").textContent = n + " / " + all.length;
+    $("bar").style.width = (all.length ? (n / all.length * 100) : 0) + "%";
+  }
+
+  function setDday(){
+    var el = $("dday");
+    try{
+      var now = new Date();
+      var end = new Date(2026, 11, 21, 18, 0, 0);
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var days = Math.round((new Date(2026, 11, 21) - today) / 86400000);
+      if(now > end){
+        el.innerHTML = "카드포인트 <b>회원제 종료</b> · 지금은 본인인증으로 조회해요";
+      }else if(days > 0){
+        el.innerHTML = "카드포인트 회원제 종료 · <b>D-" + days + "</b>";
+      }else if(days === 0){
+        el.innerHTML = "<b>오늘 18시</b> 카드포인트 회원제 종료";
+      }else{
+        el.innerHTML = "카드포인트 회원제 종료 · <b>D-" + days + "</b>";
+      }
+    }catch(e){}
+  }
+
+  // init
+  renderChips();
+  render();
+  loadCk();
+  paintProgress();
+  setDday();
+
+  $("chips").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest(".chip") : null;
+    if(!btn) return;
+    var id = btn.getAttribute("data-id");
+    picked[id] = !picked[id];
+    btn.setAttribute("aria-pressed", picked[id] ? "true" : "false");
+    render();
+  });
+  $("resetChips").addEventListener("click", function(){
+    picked = {};
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(b){
+      b.setAttribute("aria-pressed", "false");
+    });
+    render();
+  });
+  $("ck").addEventListener("change", function(){ saveCk(); paintProgress(); });
+  $("clearCk").addEventListener("click", function(){
+    Array.prototype.forEach.call(document.querySelectorAll("#ck input"), function(el){ el.checked = false; });
+    saveCk(); paintProgress();
+  });
+  $("printBtn").addEventListener("click", function(){ window.print(); });
+})();
+</script>
+</body>
+</html>
