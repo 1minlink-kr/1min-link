@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전기·도시가스 캐시백 10초 계산기 · 12월 검침분 마지막 (2026)</title>
+<meta name="description" content="직전 사용량과 이번 사용량만 넣으면 한전 주택용 에너지캐시백과 도시가스 절약 캐시백 예상 금액이 바로 나옵니다. 공식 신청 사이트 바로가기 포함. 설치 없이, 입력한 값은 어디로도 전송되지 않습니다.">
+<meta property="og:title" content="우리 집 전기·도시가스 캐시백 10초 계산기">
+<meta property="og:description" content="12월 검침분까지 전기 캐시백 확대 단가 · 도시가스 캐시백 12월 시작. 내 예상 환급액 10초 계산.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1F38'/%3E%3Ctext x='32' y='42' font-size='26' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%23F3D98B'%3E1+1%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0F1B2D; --ink2:#2A3B52; --muted:#6E7C90; --line:#E4DFD5;
+  --paper:#F5F2EB; --card:#FFFFFF;
+  --navy:#0E1F38; --navy2:#16314F;
+  --blue:#2C5BE0; --blue-soft:#EAF0FE;
+  --gold:#B8892B; --gold-soft:#FBF3E0; --gold-line:#EFE4C6;
+  --teal:#0E7C6B; --teal-soft:#E6F4F0; --teal-line:#CBE7DF;
+  --green:#0B7A5A; --green-soft:#E6F4EF;
+  --red:#C8322C; --red-soft:#FBEAE7;
+  --r:16px;
+  --shadow:0 1px 2px rgba(15,27,45,.06), 0 10px 28px rgba(15,27,45,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+  background:var(--paper); color:var(--ink); font-size:15px; line-height:1.55;
+  letter-spacing:-.01em; word-break:keep-all;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+
+/* header */
+header{
+  background:
+    radial-gradient(700px 220px at 88% -40%, rgba(44,91,224,.45), transparent 62%),
+    radial-gradient(500px 200px at 6% -30%, rgba(201,162,39,.22), transparent 62%),
+    linear-gradient(180deg,#0B1A2F 0%, #0E1F38 100%);
+  color:#fff; padding:26px 0 24px; position:relative; overflow:hidden;
+}
+header:after{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.14;
+  background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 75%);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 75%);
+}
+.hd{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#A9BCD6;letter-spacing:.02em}
+.logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(145deg,#F3E2B4,#C9A227);color:#0E1F38;font-weight:900;display:grid;place-items:center;font-size:13px}
+h1{font-size:27px;font-weight:850;letter-spacing:-.03em;line-height:1.28;margin-top:14px}
+h1 em{font-style:normal;color:#F3D98B}
+.sub{color:#B8C8DD;font-size:13.5px;margin-top:8px;line-height:1.6}
+.dday{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 13px;font-size:12.5px;color:#E7EEF8}
+.dday b{color:#F3D98B;font-weight:800}
+
+main{padding:20px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.pad{padding:18px 18px 20px}
+.sec-title{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.sec-title .n{width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px;letter-spacing:0}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.hint b{color:var(--ink2)}
+
+/* calc block */
+.calc-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.calc-head h2{font-size:19px;font-weight:850;letter-spacing:-.03em}
+.calc-head .who{font-size:11.5px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;font-weight:700;color:var(--ink2)}
+.field .unitrow{position:relative;display:flex;align-items:center}
+.field input,.field select{
+  appearance:none;width:100%;font:inherit;font-size:16px;font-weight:800;color:var(--ink);
+  background:#FBFAF6;border:1.5px solid #E6E0D3;border-radius:11px;padding:11px 44px 11px 12px;
+  transition:border-color .15s ease, background .15s ease;
+}
+.field input:focus,.field select:focus{outline:none;border-color:var(--navy);background:#fff;box-shadow:0 0 0 3px rgba(14,31,56,.08)}
+.field .u{position:absolute;right:11px;font-size:12px;font-weight:800;color:var(--muted);pointer-events:none}
+.field select{padding-right:12px;background-image:none}
+
+/* result */
+.res{margin-top:12px;border-radius:13px;padding:14px 15px;border:1px solid var(--gold-line);background:linear-gradient(180deg,#FFFDF6,#FBF7EA)}
+.res .k{font-size:11.5px;font-weight:900;color:var(--gold);letter-spacing:.06em}
+.res .big{font-size:30px;font-weight:900;letter-spacing:-.03em;margin-top:3px;color:#2A2418;line-height:1.1}
+.res .big span{font-size:13px;font-weight:800;color:var(--muted);margin-left:6px;letter-spacing:0}
+.res .rows{list-style:none;margin-top:10px;display:grid;gap:5px}
+.res .rows li{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:#4A4335;padding-top:5px;border-top:1px dashed #E7DAB6}
+.res .rows li:first-child{border-top:none;padding-top:0}
+.res .rows li b{font-weight:800;white-space:nowrap}
+.res .msg{margin-top:9px;font-size:12px;color:#8A7B57;line-height:1.55}
+.res.gas{border-color:var(--teal-line);background:linear-gradient(180deg,#F9FEFC,#EEF8F5)}
+.res.gas .k{color:var(--teal)}
+.res.gas .rows li{border-top-color:#CDE7DF;color:#22453E}
+.res.gas .msg{color:#4F7A70}
+.res.zero .big{color:#9A3B33}
+
+/* meter row */
+.meter{margin-top:12px;background:#F7F5EF;border:1px solid #EAE4D7;border-radius:12px;padding:12px 13px}
+.meter .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.meter label{font-size:12px;font-weight:800;color:var(--ink2)}
+.meter select{appearance:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink2);background:#fff;border:1.5px solid #E0D9C9;border-radius:9px;padding:8px 10px}
+.meter .out{margin-top:8px;font-size:12.5px;color:#4A4335;line-height:1.6}
+.meter .out b{color:var(--ink);font-weight:800}
+.meter .out.warn b{color:var(--red)}
+
+/* total */
+.total{margin:14px 0;background:linear-gradient(160deg,#10233D,#0E1F38);color:#fff;border-radius:var(--r);padding:18px 18px 20px;box-shadow:0 12px 30px rgba(14,31,56,.22)}
+.total .k{font-size:11.5px;font-weight:900;color:#F3D98B;letter-spacing:.08em}
+.total .big{font-size:34px;font-weight:900;letter-spacing:-.03em;margin-top:4px;line-height:1.1}
+.total .big span{font-size:13px;font-weight:700;color:#A9BCD6;margin-left:7px;letter-spacing:0}
+.total ul{list-style:none;margin-top:12px;display:grid;gap:6px}
+.total li{display:flex;justify-content:space-between;font-size:12.5px;color:#C8D6E8;padding-top:6px;border-top:1px dashed rgba(255,255,255,.16)}
+.total li:first-child{border-top:none;padding-top:0}
+.total li b{color:#fff;font-weight:800}
+.total .msg{margin-top:10px;font-size:11.5px;color:#8FA6C2;line-height:1.6}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin-top:4px;font-size:12.5px}
+.tbl th,.tbl td{text-align:left;padding:8px 6px;border-top:1px solid #F0ECE2}
+.tbl th{font-size:11.5px;color:var(--muted);font-weight:800;border-top:none;padding-bottom:4px}
+.tbl td:first-child{font-weight:700;color:var(--ink2);white-space:nowrap}
+.tbl td.r{text-align:right;font-weight:800;color:var(--gold)}
+.tbl.gas td.r{color:var(--teal)}
+.tbl tr.now td{background:#FFFDF3}
+.tbl tr.now td:first-child:before{content:"▶ ";color:var(--gold);font-size:10px}
+.tbl.gas tr.now td:first-child:before{color:var(--teal)}
+
+/* links */
+.btns{display:grid;gap:9px;margin-top:12px}
+.btn{
+  appearance:none;font:inherit;font-size:14px;font-weight:850;cursor:pointer;border-radius:11px;
+  padding:13px 14px;border:1px solid var(--navy);background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  transition:background .15s ease;
+}
+.btn:hover{background:var(--navy2)}
+.btn.gas{background:var(--teal);border-color:var(--teal)}
+.btn.gas:hover{filter:brightness(1.08)}
+.btn small{font-weight:700;opacity:.75;font-size:11.5px}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn.ghost{background:#fff;color:var(--navy);border-color:#D8D2C4}
+.btn.ghost:hover{background:#F7F5EF}
+
+/* notes */
+.notes{display:grid;gap:10px;margin-top:14px}
+.note{display:flex;gap:10px;background:#FFFDF7;border:1px solid #EFE6CE;border-radius:12px;padding:13px 14px;font-size:12.5px;line-height:1.62;color:#4A4335}
+.note .k{flex:none;width:19px;height:19px;border-radius:50%;background:#F1E3BC;color:#8A6A15;font-size:11.5px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+.note b{color:#2A2418;font-weight:800}
+.note.red{background:#FFF8F6;border-color:#F3DCD7;color:#5A2E28}
+.note.red .k{background:#F8DAD4;color:#A23A2E}
+.note.red b{color:#7A2F26}
+
+footer{padding:22px 0 34px;font-size:11.5px;color:var(--muted);line-height:1.8}
+footer .disc{background:#F1EEE6;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+footer b{color:var(--ink2)}
+footer a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
+
+@media (max-width:420px){
+  h1{font-size:23px}
+  .wrap{padding:0 14px}
+  .pad{padding:16px 15px 18px}
+  .fields{gap:8px}
+  .field input,.field select{font-size:15px;padding:10px 38px 10px 10px}
+  .field .u{right:9px;font-size:11px}
+  .res .big{font-size:26px}
+  .total .big{font-size:29px}
+  .tbl{font-size:12px}
+}
+@media print{
+  header,.btns,.btnrow,.meter,footer .disc{display:none}
+  body{background:#fff}
+  .card{box-shadow:none;border-color:#ccc}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <div class="brand"><span class="logo">1+1</span> 1분 링크 · EP.04 전기·가스 캐시백 편</div>
+    <h1>우리 집 전기·가스<br>캐시백 <em>10초</em> 계산기</h1>
+    <p class="sub">작년에 쓴 양과 이번에 쓴 양만 넣으면<br>예상 환급액이 바로 나옵니다. 공식 신청처도 함께 있어요.</p>
+    <p class="sub" style="font-size:12px;color:#8FA6C2;margin-top:6px">※ 지금 칸에는 예시 숫자(400·320 / 400·340)가 들어 있어요. 고지서 숫자로 바꿔 보세요.</p>
+    <div class="dday" id="dday">12월 검침분 확대 단가 · 마지막 달</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 전기 -->
+  <section class="card pad" style="margin-bottom:14px" id="elec">
+    <div class="calc-head">
+      <h2>① 전기 · 한전 에너지캐시백</h2>
+      <span class="who">다음 달 전기요금에서 차감</span>
+    </div>
+    <p class="hint">전기요금 고지서나 <b>한전ON</b>에서 두 숫자만 찾으면 돼요. 비교 기준은 <b>직전 2개년 같은 달 평균</b>입니다.</p>
+    <div class="fields">
+      <div class="field">
+        <label for="eBase">직전 2년 같은 달 평균</label>
+        <div class="unitrow"><input id="eBase" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 400" value="400"><span class="u">kWh</span></div>
+      </div>
+      <div class="field">
+        <label for="eNow">이번 달 사용량</label>
+        <div class="unitrow"><input id="eNow" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 320" value="320"><span class="u">kWh</span></div>
+      </div>
+    </div>
+
+    <div class="res" id="eRes">
+      <div class="k">예상 캐시백 (다음 달 요금 차감)</div>
+      <div class="big num" id="eBig">9,600원</div>
+      <ul class="rows" id="eRows"></ul>
+      <div class="msg" id="eMsg"></div>
+    </div>
+
+    <div class="meter">
+      <div class="row">
+        <label for="meterDay">우리 집 검침일</label>
+        <select id="meterDay">
+          <option value="0">모르겠어요</option>
+        </select>
+      </div>
+      <div class="out" id="meterOut">검침일을 고르면 <b>12월 검침분 마지막 신청일</b>을 계산해 드려요.</div>
+    </div>
+
+    <table class="tbl" id="eTbl" aria-label="전기 캐시백 단가표">
+      <thead><tr><th>절감률</th><th style="text-align:right">1kWh당</th></tr></thead>
+      <tbody>
+        <tr><td>1% ~ 3% 미만</td><td class="r">30원</td></tr>
+        <tr><td>3% ~ 5% 미만</td><td class="r">60원</td></tr>
+        <tr><td>5% ~ 10% 미만</td><td class="r">80원</td></tr>
+        <tr><td>10% ~ 20% 미만</td><td class="r">100원</td></tr>
+        <tr><td>20% ~ 30% 이하</td><td class="r">120원</td></tr>
+      </tbody>
+    </table>
+    <p class="hint" style="margin:8px 0 0">2026년 7~12월 <b>검침분</b> 한시 확대 단가 · 인정 한도 절감률 30%</p>
+  </section>
+
+  <!-- 가스 -->
+  <section class="card pad" style="margin-bottom:14px" id="gas">
+    <div class="calc-head">
+      <h2>② 도시가스 · K-가스캐시백</h2>
+      <span class="who">내 계좌로 현금 입금</span>
+    </div>
+    <p class="hint">도시가스 고지서의 <b>사용량(㎥)</b>을 넣어 주세요. 이번 겨울(2026.12~2027.3)을 <b>지난겨울(2025.12~2026.3)</b>과 비교합니다. 취사용만 쓰는 집은 대상이 아니에요.</p>
+    <div class="fields">
+      <div class="field">
+        <label for="gBase">지난겨울 사용량</label>
+        <div class="unitrow"><input id="gBase" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 400" value="400"><span class="u">㎥</span></div>
+      </div>
+      <div class="field">
+        <label for="gNow">이번 겨울 사용량</label>
+        <div class="unitrow"><input id="gNow" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 340" value="340"><span class="u">㎥</span></div>
+      </div>
+    </div>
+
+    <div class="meter">
+      <div class="row">
+        <label for="gTemp">기온 보정 (선택)</label>
+        <select id="gTemp">
+          <option value="0">반영 안 함</option>
+          <option value="5">+5%p (1℃ 따뜻)</option>
+          <option value="8">+8%p</option>
+        </select>
+      </div>
+      <div class="out">따뜻한 겨울엔 <b>같은 양을 줄여도 기준이 올라갑니다.</b> 이번 겨울 지역별 확정 보정값은 아직 공지 전이라, 기본은 ‘반영 안 함’으로 계산해요.</div>
+    </div>
+
+    <div class="res gas" id="gRes">
+      <div class="k">예상 캐시백 (계좌 입금 · 기온 보정 전)</div>
+      <div class="big num" id="gBig">6,000원</div>
+      <ul class="rows" id="gRows"></ul>
+      <div class="msg" id="gMsg"></div>
+    </div>
+
+    <table class="tbl gas" id="gTbl" aria-label="도시가스 캐시백 단가표">
+      <thead><tr><th>절감률</th><th style="text-align:right">1㎥당</th></tr></thead>
+      <tbody>
+        <tr><td>3% ~ 10% 미만</td><td class="r">50원</td></tr>
+        <tr><td>10% ~ 20% 미만</td><td class="r">100원</td></tr>
+        <tr><td>20% ~ 30% 이하</td><td class="r">200원</td></tr>
+      </tbody>
+    </table>
+    <p class="hint" style="margin:8px 0 0">26년 동절기 사업 · 30% 한도 · <b>10원 단위 절사</b></p>
+  </section>
+
+  <!-- 합계 -->
+  <section class="total" id="total" aria-live="polite">
+    <div class="k">두 개를 다 챙기면</div>
+    <div class="big num" id="tBig">1만 5,600원</div>
+    <ul id="tRows"></ul>
+    <div class="msg">전기는 <b>12월 검침분 한 달</b>, 가스는 <b>겨울 전체(12~3월)</b> 기준이에요. 받는 방식도 달라요 — 전기는 요금에서 차감, 가스는 계좌로 입금.</div>
+  </section>
+
+  <!-- 신청 -->
+  <section class="card pad" style="margin-bottom:14px">
+    <div class="sec-title"><span class="n">→</span> 공식 신청 바로가기</div>
+    <div class="btns">
+      <a class="btn" href="https://en-ter.co.kr/ec/main/main.do" target="_blank" rel="noopener">한전 에너지캐시백 신청 <small>en-ter.co.kr</small></a>
+      <a class="btn gas" href="https://k-gascashback.or.kr/ko/" target="_blank" rel="noopener">도시가스 캐시백 가입 <small>k-gascashback.or.kr</small></a>
+    </div>
+    <div class="btnrow" style="margin-top:9px">
+      <a class="btn ghost" href="tel:123">한전 ☎ 123</a>
+      <a class="btn ghost" href="tel:15222011">가스 ☎ 1522-2011</a>
+    </div>
+    <p class="hint" style="margin:12px 0 0">앱으로 하려면 <b>한전ON</b>에서 ‘에너지캐시백’을 찾으면 됩니다. 온라인이 어려우면 신분증을 챙겨 가까운 한전 사업소에서도 신청할 수 있어요.</p>
+  </section>
+
+  <!-- 신청 전 확인 -->
+  <section class="card pad" style="margin-bottom:14px">
+    <div class="sec-title"><span class="n">✓</span> 신청 전 30초 확인</div>
+    <ul class="rows" style="list-style:none;display:grid;gap:9px;font-size:13px;color:var(--ink2)">
+      <li><b style="color:var(--ink)">전기</b> — 가입한 날이 포함된 검침 기간부터 계산돼요. 이미 가입했다면 12월 검침분 확대 단가는 <b>자동 적용</b>입니다.</li>
+      <li><b style="color:var(--ink)">전기</b> — 아파트도 세대별 사용량이 한전에 올라가 있으면 참여할 수 있어요. 고객번호 조회가 안 되면 관리사무소에 문의하세요.</li>
+      <li><b style="color:var(--ink)">가스</b> — 개별난방은 개인회원(1인 1고객식별번호), <b>중앙난방은 관리사무소·입주자대표회의 단체가입</b>이에요.</li>
+      <li><b style="color:var(--ink)">가스</b> — 가입자와 계약자 명의가 다르면 <b>계약자 정보제공 동의서</b>가 필요해요. 지급 계좌는 신청자 본인 명의여야 합니다.</li>
+    </ul>
+  </section>
+
+  <div class="notes">
+    <div class="note"><span class="k">!</span><div><b>‘12월 검침분’은 달력의 12월이 아니에요.</b> 검침일이 15일이면 11월 15일~12월 14일 사용량이 12월 검침분이고, 그 캐시백은 1월 요금에서 빠집니다. 검침일이 1~5일인 집은 이미 12월분이 지나, 지금 신청하면 다음 검침분부터 쌓여요.</div></div>
+    <div class="note"><span class="k">!</span><div><b>2027년 1월 검침분 기준은 아직 발표 전이에요.</b> 연장 공지가 없으면 3% 이상 · 30~100원으로 돌아갑니다. 제도가 없어지는 건 아니니 신청은 지금 해 두세요.</div></div>
+    <div class="note red"><span class="k">!</span><div><b>캐시백은 아껴도 신청 안 하면 0원이에요.</b> 한전·가스공사는 전화나 문자로 계좌 비밀번호·OTP를 묻지 않습니다. 링크는 누르지 말고 주소를 직접 입력하세요.</div></div>
+  </div>
+
+  <footer>
+    <div class="disc">
+      <b>이 페이지는 공식 안내를 정리한 참고용 계산기입니다.</b> 신청을 대신하지 않고, 실제 지급 여부·금액은 기관의 사용량 조회와 심사로 정해집니다. 제도·단가는 바뀔 수 있으니 신청 전에 각 기관 공식 안내를 다시 확인해 주세요.<br>
+      입력한 숫자는 어디로도 전송되지 않고, 이 브라우저에만 저장됩니다.
+    </div>
+    <div>
+      확인 기준일 <b>2026년 12월 6일</b> · 출처: 기후에너지환경부 보도자료·붙임 안내(2026.6.11, 주택용 에너지캐시백 한시 확대 적용기간·단가), 한국전력공사 에너지캐시백 안내(en-ter.co.kr, 검침일별 산정·신청 규칙, 한전 123), K-가스캐시백 26년 동절기 시행 공지(2026.12.1)·가입 안내·지급 안내(3~10/10~20/20~30% 단가, 온도 보정계수, 10원 절사), 서울도시가스 시행 안내(2026.11.30).
+    </div>
+    <div style="margin-top:10px">1분 링크 · @1min_link — 짧게 알려주고, 챙길 것은 남겨둡니다.</div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  function won(n){
+    n = Math.round(n);
+    if(n >= 100000000){
+      var eok = Math.floor(n / 100000000), man = Math.floor((n % 100000000) / 10000);
+      return eok + "억" + (man ? " " + man.toLocaleString("ko-KR") + "만원" : "원");
+    }
+    if(n >= 10000){
+      var m = Math.floor(n / 10000), r = n % 10000;
+      return m.toLocaleString("ko-KR") + "만" + (r ? " " + r.toLocaleString("ko-KR") + "원" : "원");
+    }
+    return n.toLocaleString("ko-KR") + "원";
+  }
+
+  // 전기: 2026.7~12월 검침분 한시 확대 단가
+  var E_BANDS = [[1,30],[3,60],[5,80],[10,100],[20,120]];   // [이상 %, 1kWh당 원]
+  // 가스: 3~10 50 / 10~20 100 / 20~30 200
+  var G_BANDS = [[3,50],[10,100],[20,200]];
+
+  function pickBand(bands, rate){
+    var pick = null;
+    for(var i=0;i<bands.length;i++){ if(rate >= bands[i][0]) pick = bands[i]; }
+    return pick;
+  }
+
+  var state = { e: null, g: null };
+
+  /* ---------- 전기 ---------- */
+  function calcElec(){
+    var base = parseFloat($("eBase").value) || 0;
+    var now  = parseFloat($("eNow").value) || 0;
+    var big = $("eBig"), rows = $("eRows"), msg = $("eMsg"), res = $("eRes");
+
+    if(base <= 0){
+      big.textContent = "—";
+      rows.innerHTML = "";
+      msg.textContent = "직전 2년 같은 달 평균 사용량을 넣어 주세요. 고지서 ‘사용량’ 칸에 있습니다.";
+      res.classList.remove("zero");
+      state.e = 0;
+      return;
+    }
+    var saved = base - now;
+    var rate = saved > 0 ? (saved / base * 100) : 0;
+    var band = pickBand(E_BANDS, rate);
+    var capQty = base * 0.30;
+    var qty = Math.min(saved, capQty);
+    var unit = band ? band[1] : 0;
+    var cash = Math.max(0, Math.floor(qty * unit));
+
+    if(saved <= 0){
+      big.textContent = "0원";
+      res.classList.add("zero");
+      rows.innerHTML = "<li><span>절감량</span><b>" + Math.round(saved).toLocaleString("ko-KR") + "kWh</b></li>" +
+                       "<li><span>절감률</span><b>0%</b></li>";
+      msg.textContent = "이번 달이 평균보다 " + Math.round(-saved).toLocaleString("ko-KR") + "kWh 더 썼어요. 다음 검침 기간에 한 번만 다시 해 보세요.";
+      state.e = 0;
+      return;
+    }
+    res.classList.remove("zero");
+
+    if(!band){
+      big.textContent = "0원";
+      res.classList.add("zero");
+      rows.innerHTML = "<li><span>절감량</span><b>" + Math.round(saved).toLocaleString("ko-KR") + "kWh</b></li>" +
+                       "<li><span>절감률</span><b>" + rate.toFixed(1) + "%</b></li>" +
+                       "<li><span>지급 기준</span><b>1% 이상</b></li>";
+      msg.textContent = "1%만 넘으면 지급 대상이에요. " + Math.ceil(base * 0.01) + "kWh만 더 아끼면 됩니다. (확대 기준은 12월 검침분까지)";
+      state.e = 0;
+      return;
+    }
+
+    big.textContent = won(cash);
+    var capped = saved > capQty;
+    rows.innerHTML =
+      "<li><span>절감량</span><b>" + Math.round(saved).toLocaleString("ko-KR") + "kWh" + (capped ? " → 인정 " + Math.round(capQty).toLocaleString("ko-KR") + "kWh" : "") + "</b></li>" +
+      "<li><span>절감률</span><b>" + rate.toFixed(1) + "%" + (capped ? " (30% 한도)" : "") + "</b></li>" +
+      "<li><span>적용 단가</span><b>1kWh당 " + unit + "원</b></li>";
+    msg.textContent = capped
+      ? "절감률이 30%를 넘어도 30%까지만 인정돼요. 다음 달 전기요금에서 차감됩니다."
+      : "다음 달 전기요금 청구서에서 " + won(cash) + "이 빠집니다. 현금으로 입금되지는 않아요.";
+    state.e = cash;
+    markRow("eTbl", unit);
+  }
+
+  function markRow(tableId, unit){
+    var tb = $(tableId).querySelector("tbody");
+    Array.prototype.forEach.call(tb.rows, function(tr){
+      tr.classList.remove("now");
+      var v = parseInt(tr.cells[1].textContent, 10);
+      if(v === unit) tr.classList.add("now");
+    });
+  }
+
+  /* ---------- 가스 ---------- */
+  function calcGas(){
+    var base = parseFloat($("gBase").value) || 0;
+    var now  = parseFloat($("gNow").value) || 0;
+    var shift = parseFloat($("gTemp").value) || 0;
+    var big = $("gBig"), rows = $("gRows"), msg = $("gMsg"), res = $("gRes");
+    var k = res.querySelector(".k");
+
+    var bands = G_BANDS.map(function(b){ return [b[0] + shift, b[1]]; });
+
+    if(base <= 0){
+      big.textContent = "\u2014";
+      rows.innerHTML = "";
+      msg.textContent = "\uc9c0\ub09c\uaca8\uc6b8 \ub3c4\uc2dc\uac00\uc2a4 \uc0ac\uc6a9\ub7c9(\u33a5)\uc744 \ub123\uc5b4 \uc8fc\uc138\uc694.";
+      state.g = 0;
+      return;
+    }
+    var saved = base - now;
+    var rate = saved > 0 ? (saved / base * 100) : 0;
+    // 기온 보정: 자연 감소분(shift %p)만큼 지급 기준이 올라간다 (3→8%, 10→15%, 20→25%)
+    var band = pickBand(bands, rate);
+    var capQty = base * 0.30;
+    var qty = Math.min(saved, capQty);
+    var unit = band ? band[1] : 0;
+    var cash = Math.max(0, Math.floor(qty * unit / 10) * 10);   // 10원 단위 절사
+
+    k.textContent = shift ? "예상 캐시백 (계좌 입금 · 기온 보정 +" + shift + "%p)" : "예상 캐시백 (계좌 입금 · 기온 보정 전)";
+
+    if(saved <= 0){
+      big.textContent = "0원";
+      res.classList.add("zero");
+      rows.innerHTML = "<li><span>절감량</span><b>" + Math.round(saved).toLocaleString("ko-KR") + "㎥</b></li>";
+      msg.textContent = "지난겨울보다 더 썼어요. 3월까지 남은 기간에 난방 온도를 1도만 낮춰 보세요.";
+      state.g = 0;
+      return;
+    }
+    res.classList.remove("zero");
+
+    if(!band){
+      big.textContent = "0원";
+      res.classList.add("zero");
+      rows.innerHTML = "<li><span>절감량</span><b>" + Math.round(saved).toLocaleString("ko-KR") + "㎥</b></li>" +
+                       "<li><span>절감률</span><b>" + rate.toFixed(1) + "%</b></li>" +
+                       "<li><span>지급 기준</span><b>" + (shift ? (shift + 3) + "% 이상" : "3% 이상") + "</b></li>";
+      msg.textContent = shift
+        ? "기온 보정을 반영하면 기준이 " + (shift + 3) + "%로 올라가요. 지금은 기준에 못 미칩니다."
+        : "기본 기준은 3% 이상이에요. 다만 이번 겨울 기온 보정이 붙으면 기준이 더 올라갈 수 있어요.";
+      state.g = 0;
+      return;
+    }
+
+    big.textContent = won(cash);
+    var capped = saved > capQty;
+    rows.innerHTML =
+      "<li><span>절감량</span><b>" + Math.round(saved).toLocaleString("ko-KR") + "㎥" + (capped ? " → 인정 " + Math.round(capQty).toLocaleString("ko-KR") + "㎥" : "") + "</b></li>" +
+      "<li><span>절감률</span><b>" + rate.toFixed(1) + "%" + (shift ? " (기준 +" + shift + "%p)" : "") + "</b></li>" +
+      "<li><span>적용 단가</span><b>1㎥당 " + unit + "원</b></li>";
+    msg.textContent = shift
+      ? "기온 보정 +" + shift + "%p를 가정한 값이에요. 확정 보정값은 사업 종료 후 공지됩니다. 지급은 겨울이 끝난 뒤 계좌로 들어와요."
+      : "겨울이 끝난 뒤 사용량 산정을 거쳐 신청자 계좌로 입금됩니다. 실제 금액은 기온 보정 후에 정해져요.";
+    state.g = cash;
+    markRow("gTbl", unit);
+  }
+
+  /* ---------- 합계 ---------- */
+  function calcTotal(){
+    var e = state.e || 0, g = state.g || 0, sum = e + g;
+    $("tBig").textContent = won(sum);
+    $("tRows").innerHTML =
+      "<li><span>① 전기 (요금 차감)</span><b>" + won(e) + "</b></li>" +
+      "<li><span>② 도시가스 (계좌 입금)</span><b>" + won(g) + "</b></li>";
+  }
+
+  /* ---------- 검침일 ---------- */
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+
+  function meterInfo(){
+    var d = parseInt($("meterDay").value, 10) || 0;
+    var out = $("meterOut");
+    out.classList.remove("warn");
+    if(!d){
+      out.innerHTML = "검침일은 <b>전기요금 고지서</b>나 <b>한전ON</b>에서 확인할 수 있어요. 모르면 123으로 물어보세요.";
+      return;
+    }
+    // 12월 검침분 = 11월 검침일 ~ 12월 검침일 전날
+    var startM = 11, startD = d, endM = 12, endD = d - 1;
+    var last = new Date(2026, 11, d - 1);          // 마지막 신청일 (D-1일)
+    var today = new Date();
+    var t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    var days = Math.round((last - t0) / 86400000);
+    var range = "11월 " + startD + "일 ~ 12월 " + endD + "일";
+    if(d === 1){
+      range = "11월 1일 ~ 11월 30일";
+      out.classList.add("warn");
+      out.innerHTML = "검침일이 1일이면 12월 검침분(" + range + ")은 이미 지났어요. 지금 신청하면 <b>1월 검침분</b>부터 쌓입니다.";
+      return;
+    }
+    var head = "12월 검침분 <b>" + range + "</b> · 마지막 신청일 <b>12월 " + endD + "일</b>";
+    if(days > 0){
+      out.innerHTML = head + " (<b>D-" + days + "</b>)";
+    }else if(days === 0){
+      out.innerHTML = head + " — <b>오늘이 마지막 날이에요.</b>";
+      out.classList.add("warn");
+    }else{
+      out.innerHTML = head + " — <b>이미 지났어요.</b> 지금 신청하면 다음 검침분부터 적용됩니다.";
+      out.classList.add("warn");
+    }
+  }
+
+  /* ---------- D-day 배지 ---------- */
+  function setDday(){
+    var el = $("dday");
+    try{
+      var now = new Date();
+      if(now.getFullYear() > 2026 || (now.getFullYear() === 2026 && now.getMonth() > 11)){
+        el.innerHTML = "2026\ub144 12\uc6d4 \uac80\uce68\ubd84 \ud655\ub300 \ub2e8\uac00 <b>\uc885\ub8cc</b> \u00b7 \uc0c8 \uae30\uc900 \uacf5\uc9c0 \ud655\uc778";
+        return;
+      }
+      if(now.getFullYear() === 2026 && now.getMonth() === 11){
+        el.innerHTML = "12\uc6d4 \uac80\uce68\ubd84 \ud655\ub300 \ub2e8\uac00 \ub9c8\uc9c0\ub9c9 \ub2ec \u00b7 <b>2026\ub144 12\uc6d4 " + now.getDate() + "\uc77c</b> \uae30\uc900";
+        return;
+      }
+      el.innerHTML = "12\uc6d4 \uac80\uce68\ubd84\uae4c\uc9c0 \ud655\ub300 \ub2e8\uac00 \uc801\uc6a9 \u00b7 <b>12\uc6d4 \ub9c8\uc9c0\ub9c9</b>";
+    }catch(e){}
+  }
+
+  /* ---------- 저장 ---------- */
+  var KEY = "onemin_ep04_inputs_v1";
+  function save(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify({
+        eBase: $("eBase").value, eNow: $("eNow").value,
+        gBase: $("gBase").value, gNow: $("gNow").value,
+        gTemp: $("gTemp").value, meterDay: $("meterDay").value
+      }));
+    }catch(e){}
+  }
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var o = JSON.parse(raw);
+      ["eBase","eNow","gBase","gNow","gTemp","meterDay"].forEach(function(k){
+        if(o[k] !== undefined && o[k] !== null && o[k] !== "") $(k).value = o[k];
+      });
+    }catch(e){}
+  }
+
+  /* ---------- init ---------- */
+  var sel = $("meterDay");
+  for(var d = 1; d <= 28; d++){
+    var op = document.createElement("option");
+    op.value = String(d); op.textContent = "매월 " + d + "일";
+    sel.appendChild(op);
+  }
+
+  load();
+  calcElec(); calcGas(); calcTotal(); meterInfo(); setDday();
+
+  function refresh(){ calcElec(); calcGas(); calcTotal(); save(); }
+
+  ["eBase","eNow"].forEach(function(id){ $(id).addEventListener("input", refresh); });
+  ["gBase","gNow"].forEach(function(id){ $(id).addEventListener("input", refresh); });
+  $("gTemp").addEventListener("change", function(){ calcGas(); calcTotal(); save(); });
+  sel.addEventListener("change", function(){ meterInfo(); save(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Enter" && e.target && e.target.tagName === "INPUT"){
+      e.target.blur();
+    }
+  });
+})();
+</script>
+</body>
+</html>
