@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>연금저축·IRP 12월 막차 세액공제 10초 계산기 · 2026년 귀속</title>
+<meta name="description" content="올해 연금저축·IRP에 넣은 금액만 입력하면 세액공제 대상 금액과 예상 환급액(최대 148만 5천 원), 12월 31일까지 더 넣을 수 있는 한도가 바로 나옵니다. 설치 없이, 입력한 값은 어디로도 전송되지 않습니다.">
+<meta property="og:title" content="연금저축·IRP 12월 막차 세액공제 10초 계산기">
+<meta property="og:description" content="900만 원 × 16.5% = 148만 5천 원. 내가 지금까지 넣은 금액으로 얼마 돌려받는지, 12월 31일까지 얼마를 더 넣어야 하는지 10초 만에.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1F38'/%3E%3Ctext x='32' y='42' font-size='26' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%23F3D98B'%3E1+1%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0F1B2D; --ink2:#2A3B52; --muted:#6E7C90; --line:#E4DFD5;
+  --paper:#F5F2EB; --card:#FFFFFF;
+  --navy:#0E1F38; --navy2:#16314F;
+  --blue:#2C5BE0; --blue-soft:#EAF0FE;
+  --gold:#B8892B; --gold-soft:#FBF3E0;
+  --green:#0B7A5A; --green-soft:#E6F4EF;
+  --red:#C8322C; --red-soft:#FBEAE7;
+  --r:16px;
+  --shadow:0 1px 2px rgba(15,27,45,.06), 0 10px 28px rgba(15,27,45,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+  background:var(--paper); color:var(--ink); font-size:15px; line-height:1.55;
+  letter-spacing:-.01em; word-break:keep-all;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* header */
+header{
+  background:
+    radial-gradient(700px 220px at 88% -40%, rgba(44,91,224,.45), transparent 62%),
+    radial-gradient(500px 200px at 6% -30%, rgba(201,162,39,.22), transparent 62%),
+    linear-gradient(180deg,#0B1A2F 0%, #0E1F38 100%);
+  color:#fff; padding:24px 0 22px; position:relative; overflow:hidden;
+}
+header:after{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.14;
+  background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 75%);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 75%);
+}
+.hd{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#A9BCD6;letter-spacing:.02em}
+.logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(145deg,#F3E2B4,#C9A227);color:#0E1F38;font-weight:900;display:grid;place-items:center;font-size:13px;flex:none}
+h1{font-size:clamp(22px,6.2vw,28px);font-weight:850;letter-spacing:-.03em;line-height:1.28;margin-top:12px}
+h1 em{font-style:normal;color:#F3D98B}
+.sub{color:#B8C8DD;font-size:13.5px;margin-top:8px;line-height:1.6}
+.dday{display:inline-flex;align-items:center;gap:8px;margin-top:13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 13px;font-size:12.5px;color:#E7EEF8;max-width:100%;flex-wrap:wrap}
+.dday b{color:#F3D98B;font-weight:800}
+
+/* layout */
+main{padding:18px 0 36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.pad{padding:16px 16px 18px}
+.sec-title{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.05em;margin-bottom:12px}
+.sec-title .n{width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px;letter-spacing:0;flex:none}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.6}
+.hint b{color:var(--ink2)}
+
+/* fields */
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.lab{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:8px}
+.lab .tag{font-size:11px;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 7px;flex:none}
+.amt-row{display:flex;align-items:center;gap:8px}
+.amt-row input{
+  flex:1;min-width:0;font:inherit;font-size:22px;font-weight:900;letter-spacing:-.03em;
+  color:var(--ink);background:#FBFAF6;border:1.5px solid #E7E1D3;border-radius:12px;
+  padding:11px 13px;text-align:right;font-variant-numeric:tabular-nums;
+}
+.amt-row input:focus{outline:none;border-color:var(--navy);background:#fff;box-shadow:0 0 0 3px rgba(14,31,56,.08)}
+.amt-row .unit{font-size:14px;font-weight:800;color:var(--muted);flex:none}
+input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;margin-top:4px}
+input[type="range"]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,#1C3B66 0%,#2C5BE0 var(--p,33%),#E4DED1 var(--p,33%),#E4DED1 100%)}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--navy);margin-top:-9px;box-shadow:0 2px 8px rgba(14,31,56,.25);cursor:pointer}
+input[type="range"]::-moz-range-track{height:8px;border-radius:99px;background:#E4DED1}
+input[type="range"]::-moz-range-progress{height:8px;border-radius:99px;background:#1C3B66}
+input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--navy);cursor:pointer}
+.range-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:-2px}
+
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  appearance:none;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);
+  background:#F7F5EF;border:1.5px solid #E7E1D3;border-radius:999px;padding:9px 12px;
+  cursor:pointer;transition:all .14s ease;line-height:1.25;flex:1 1 46%;
+}
+.chip:hover{border-color:#D6CFBE}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(14,31,56,.18)}
+.chip small{display:block;font-size:10.5px;font-weight:700;opacity:.7;margin-top:1px}
+.chip[aria-pressed="true"] small{opacity:.85}
+
+.switch{display:flex;align-items:flex-start;gap:11px;background:#FBFAF6;border:1.5px solid #E7E1D3;border-radius:12px;padding:12px 13px;cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;width:44px;height:26px;border-radius:99px;background:#DDD6C7;position:relative;flex:none;cursor:pointer;transition:background .16s ease;margin-top:1px}
+.switch input:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .16s ease}
+.switch input:checked{background:var(--blue)}
+.switch input:checked:after{left:21px}
+.switch .tx{font-size:12.5px;color:var(--ink2);line-height:1.5}
+.switch .tx b{font-weight:850}
+.switch .tx .d{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+
+details{border-top:1px dashed #E7E1D3;margin-top:12px;padding-top:10px}
+details summary{font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"▸ ";color:var(--gold)}
+details[open] summary:before{content:"▾ "}
+details .dc{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}
+details .dc b{color:var(--ink2)}
+
+/* result */
+.res{margin-top:14px;border-radius:var(--r);border:1px solid #EFE4C6;background:linear-gradient(180deg,#FFFDF6,#FBF7EA);padding:16px}
+.res .k{font-size:11.5px;font-weight:900;color:var(--gold);letter-spacing:.06em}
+.res .big{font-size:clamp(30px,10vw,40px);font-weight:900;letter-spacing:-.045em;line-height:1.1;margin-top:4px;color:#2A2418;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px}
+.res .big .u{font-size:15px;font-weight:800;color:#7A6C4C;letter-spacing:0}
+.res .big .who{font-size:12.5px;font-weight:800;color:var(--gold);background:#fff;border:1px solid #EFE4C6;border-radius:99px;padding:3px 9px;margin-left:2px}
+.res .year{font-size:12.5px;color:#8A7B57;margin-top:6px}
+.res .year b{color:#5C4E2F;font-weight:850}
+.rows{list-style:none;margin-top:12px;display:grid;gap:6px}
+.rows li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:#4A4335;padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.7);border:1px solid #F0E7CF}
+.rows li .nm{display:flex;align-items:center;gap:6px;min-width:0}
+.rows li .nm i{font-style:normal;font-size:10px;font-weight:900;color:#8A7B57;background:#F5EEDD;border-radius:5px;padding:2px 5px;flex:none}
+.rows li b{font-weight:900;color:#2A2418;white-space:nowrap}
+.rows li.win{background:#FFF7DD;border-color:#E9CE84;box-shadow:0 1px 0 #E9CE84 inset}
+.rows li.win b{color:var(--gold)}
+.rows li .w{font-size:10px;font-weight:900;color:#fff;background:var(--gold);border-radius:999px;padding:2px 7px;flex:none}
+.res .note{margin-top:10px;font-size:11.5px;color:#8A7B57;line-height:1.6}
+.res .note b{color:#6B5C38}
+
+.warnbox{margin-top:12px;border-radius:12px;background:var(--red-soft);border:1px solid #F1CFC9;padding:13px 14px;font-size:12.5px;color:#8A2E28;line-height:1.6}
+.warnbox b{font-weight:850}
+.warnbox .t{font-size:13px;font-weight:900;margin-bottom:4px;display:block}
+.okbox{margin-top:12px;border-radius:12px;background:var(--green-soft);border:1px solid #CBE7DC;padding:13px 14px;font-size:12.5px;color:#0B5E46;line-height:1.6}
+.okbox b{font-weight:850}
+
+/* plan */
+.plan{display:grid;gap:10px}
+@media(min-width:560px){.plan{grid-template-columns:1fr 1fr}}
+.step{border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:#FCFBF7}
+.step .h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:900;color:var(--gold);letter-spacing:.04em}
+.step .h .b{font-size:10px;font-weight:900;color:#fff;background:var(--navy);border-radius:5px;padding:2px 6px;letter-spacing:0}
+.step .v{font-size:19px;font-weight:900;letter-spacing:-.03em;margin-top:6px}
+.step p{font-size:12px;color:var(--muted);line-height:1.6;margin-top:6px}
+.step p b{color:var(--ink2)}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed}
+.tbl th,.tbl td{padding:7px 3px;border-bottom:1px solid #EDE8DE;text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left;white-space:normal;width:34%}
+.tbl thead th{font-size:10.5px;line-height:1.35;color:var(--muted);font-weight:800;border-bottom:1px solid #DCD5C7;white-space:normal}
+.tbl tbody td{color:var(--ink2)}
+.tbl tbody tr.on td{background:#FFF7DD;font-weight:850;color:var(--ink)}
+
+.btn{
+  appearance:none;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;border-radius:11px;
+  padding:12px 14px;border:1px solid var(--navy);background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;
+  transition:background .15s ease;width:100%;
+}
+.btn:hover{background:var(--navy2)}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.ghost:hover{background:#F7F5EF}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btns .btn{flex:1 1 160px;width:auto}
+
+/* guide cta */
+.guide{
+  margin-bottom:14px;border-radius:var(--r);overflow:hidden;border:1px solid #EBD9AF;
+  background:linear-gradient(135deg,#10243F 0%,#16314F 62%,#1B3A5E 100%);color:#fff;
+  box-shadow:var(--shadow);
+}
+.guide .in{padding:18px 16px 17px}
+.guide .k{font-size:11px;font-weight:900;letter-spacing:.09em;color:#F3D98B}
+.guide h3{font-size:17px;font-weight:850;letter-spacing:-.03em;line-height:1.4;margin-top:7px}
+.guide h3 em{font-style:normal;color:#F3D98B}
+.guide p{font-size:12.5px;color:#B8C8DD;line-height:1.65;margin-top:7px}
+.guide .btn{margin-top:12px;background:#F3D98B;border-color:#F3D98B;color:#2A2418;font-weight:900}
+.guide .btn:hover{background:#F8E7BB}
+.guide .fine{font-size:10.5px;color:#8FA6C2;margin-top:8px}
+
+.notes{display:grid;gap:9px;margin-top:14px}
+.note2{display:flex;gap:10px;font-size:12px;color:var(--muted);line-height:1.65;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+.note2 .k{flex:none;width:18px;height:18px;border-radius:50%;background:var(--gold-soft);color:var(--gold);font-size:11px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+.note2.red .k{background:var(--red-soft);color:var(--red)}
+.note2 b{color:var(--ink2)}
+
+footer{margin-top:18px;font-size:11.5px;color:var(--muted);line-height:1.7}
+footer b{color:var(--ink2)}
+.disc{background:#EFEBE1;border-radius:12px;padding:12px 13px;margin-bottom:10px}
+.fine{font-size:11px;color:#8A96A6}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <div class="brand"><span class="logo">1+1</span> 1분 링크 · 12월에 끝나는 돈</div>
+    <h1>연금저축·IRP<br><em>12월 막차 세액공제</em> 10초 계산기</h1>
+    <p class="sub">올해 넣은 금액만 입력하면, 돌려받을 세금과<br>12월 31일까지 더 넣을 수 있는 한도가 바로 나옵니다.</p>
+    <div class="dday" id="dday">2026년 귀속 납입 마감 <b>12월 31일(목)</b></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 계산기 -->
+  <section class="card pad" style="margin-bottom:14px">
+    <div class="sec-title"><span class="n">1</span> 내 숫자 넣기 <span style="margin-left:auto;font-weight:700;color:#B3AA98;letter-spacing:0;font-size:11px">서버 전송 0</span></div>
+
+    <div class="field">
+      <div class="lab"><span>내 총급여</span><span class="tag">연말정산 총급여 기준</span></div>
+      <div class="chips" id="bracket">
+        <button class="chip" type="button" data-bracket="low" aria-pressed="true">5,500만 원 이하<small>세액공제 16.5%</small></button>
+        <button class="chip" type="button" data-bracket="high" aria-pressed="false">5,500만 원 초과<small>세액공제 13.2%</small></button>
+      </div>
+      <p class="hint" style="margin-top:8px">급여명세서의 <b>과세 급여 합계</b>예요. 식대·차량보조처럼 비과세로 빠진 돈은 빼고 봅니다.</p>
+    </div>
+
+    <div class="field">
+      <div class="lab"><span>올해 연금저축에 넣은 금액</span><span class="tag">한도 600만</span></div>
+      <div class="amt-row">
+        <input type="text" id="ps" inputmode="numeric" autocomplete="off" value="0" aria-label="올해 연금저축에 넣은 금액">
+        <span class="unit">원</span>
+      </div>
+      <input type="range" id="psRange" min="0" max="6000000" step="100000" value="0" aria-label="연금저축 납입액 슬라이더">
+      <div class="range-scale"><span>0</span><span>300만</span><span>600만</span></div>
+    </div>
+
+    <div class="field">
+      <div class="lab"><span>올해 IRP에 넣은 금액</span><span class="tag">본인 추가납입만</span></div>
+      <div class="amt-row">
+        <input type="text" id="irp" inputmode="numeric" autocomplete="off" value="0" aria-label="올해 IRP에 넣은 금액">
+        <span class="unit">원</span>
+      </div>
+      <input type="range" id="irpRange" min="0" max="9000000" step="100000" value="0" aria-label="IRP 납입액 슬라이더">
+      <div class="range-scale"><span>0</span><span>450만</span><span>900만</span></div>
+      <p class="hint" style="margin-top:6px">DC형 퇴직연금에 <b>내가 따로 넣은 돈</b>도 여기 넣으세요. 회사가 넣어준 돈은 빼고요.</p>
+    </div>
+
+    <div class="field">
+      <label class="switch" for="isaOn">
+        <input type="checkbox" id="isaOn">
+        <span class="tx"><b>올해 ISA가 만기돼서 연금계좌로 옮겼어요</b>
+          <span class="d">옮긴 금액의 10%(최대 300만 원)만큼 세액공제 한도가 늘어나요</span>
+        </span>
+      </label>
+      <div id="isaWrap" style="display:none;margin-top:10px">
+        <div class="lab"><span>ISA에서 옮긴 금액</span><span class="tag">만기 잔액</span></div>
+        <div class="amt-row">
+          <input type="text" id="isa" inputmode="numeric" autocomplete="off" value="0" aria-label="ISA에서 연금계좌로 옮긴 금액">
+          <span class="unit">원</span>
+        </div>
+      </div>
+    </div>
+
+    <details>
+      <summary>올해 넣은 금액, 어디서 확인하나요</summary>
+      <div class="dc">
+        <b>금융사 앱</b>에서 연금저축·IRP 계좌의 <b>연간 납입액</b>을 봅니다. 여러 금융사에 계좌가 있으면
+        <b>전부 합쳐서</b> 계산해야 해요(한도는 사람마다 하나).<br>
+        내년 1월 중순에 열리는 <b>국세청 연말정산 간소화 서비스</b>에서도 납입증명서로 확인할 수 있습니다.
+      </div>
+    </details>
+  </section>
+
+  <!-- 결과 -->
+  <section class="card pad" id="resultCard" style="margin-bottom:14px">
+    <div class="sec-title"><span class="n">2</span> 내 예상 세액공제</div>
+
+    <div class="res" id="res">
+      <div class="k">돌려받는 세금 (지방소득세 포함)</div>
+      <div class="big num"><span id="save">0</span><span class="u">원</span><span class="who" id="rateWho">16.5%</span></div>
+      <div class="year">인정되는 납입액 <b class="num" id="base">0원</b> 기준</div>
+      <ul class="rows" id="rows"></ul>
+      <div class="note" id="resNote"></div>
+    </div>
+
+    <div id="gapBox"></div>
+  </section>
+
+  <!-- 남은 한도 채우기 -->
+  <section class="card pad" style="margin-bottom:14px">
+    <div class="sec-title"><span class="n">3</span> 12월 31일까지 이렇게 채우세요</div>
+    <div class="plan" id="plan"></div>
+    <p class="hint" style="margin-top:12px">
+      순서는 <b>연금저축 먼저, IRP 나중</b>이에요. IRP는 주택 구입·전세보증금·6개월 이상 요양 같은
+      법정 사유가 아니면 중간에 꺼낼 수 없어서, 묶여도 괜찮은 돈만 넣는 게 좋아요.
+    </p>
+  </section>
+
+  <!-- 기준표 -->
+  <section class="card pad" style="margin-bottom:14px">
+    <div class="sec-title"><span class="n">4</span> 2026년 귀속 기준표</div>
+    <p class="hint" style="margin-bottom:10px"><b>한도</b> — 연금저축은 600만 원까지, IRP와 합쳐서 900만 원까지 인정돼요.</p>
+    <table class="tbl">
+      <thead><tr><th>넣은 곳</th><th>인정 한도</th><th>예상 세액공제</th></tr></thead>
+      <tbody>
+        <tr><td>연금저축만</td><td>600만 원</td><td>99만 / 79만 2천</td></tr>
+        <tr><td>IRP만</td><td>900만 원</td><td>148만 5천 / 118만 8천</td></tr>
+        <tr><td>연금저축 + IRP</td><td>합쳐 900만 원</td><td>148만 5천 / 118만 8천</td></tr>
+        <tr><td>ISA 만기 전환</td><td>+최대 300만 원</td><td>한도가 늘어남</td></tr>
+      </tbody>
+    </table>
+    <p class="hint" style="margin-top:8px">ISA 만기자금을 연금계좌로 옮기면 <b>옮긴 금액의 10%(최대 300만 원)</b>만큼 한도가 늘어나요. 앞 숫자는 총급여 5,500만 원 이하(16.5%), 뒤 숫자는 초과(13.2%)일 때이고, 지방소득세를 포함한 금액입니다.</p>
+
+    <p class="hint" style="margin:16px 0 10px"><b>납입액별 예상 세액공제</b> — 지금 내 위치를 찾아보세요.</p>
+    <table class="tbl">
+      <thead><tr><th>인정 납입액</th><th>16.5%</th><th>13.2%</th></tr></thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+    <p class="hint" style="margin-top:8px">공제는 <b>내가 낸 세금 안에서만</b> 줄어요. 결정세액이 0원이면 더 넣어도 돌려받을 게 없습니다.</p>
+  </section>
+
+  <!-- 안 놓치게 -->
+  <section class="card pad" style="margin-bottom:14px">
+    <div class="sec-title"><span class="n">✓</span> 12월 막차, 이 셋만 확인</div>
+    <ul class="rows" style="margin-top:0">
+      <li><span class="nm"><i>1</i> 금융사 앱에서 <b>올해 납입액</b> 확인했나요</span><b style="font-size:11px;color:var(--ink2)">여러 곳 합산</b></li>
+      <li><span class="nm"><i>2</i> <b>12월 28~30일</b>까지 입금 끝냈나요</span><b style="font-size:11px;color:var(--red)">IRP는 오후 마감</b></li>
+      <li><span class="nm"><i>3</i> 입금 후 <b>납입일이 올해</b>로 찍혔나요</span><b style="font-size:11px;color:var(--ink2)">익년 이월 주의</b></li>
+    </ul>
+    <p class="hint" style="margin-top:10px">
+      세법에는 <b>시각</b> 규정이 없고 금융사 전산 마감이 기준이에요. 최근 2년 공개된 안내를 보면
+      연금저축은 밤 11시 무렵, IRP는 오후 3~4시에 접수가 끝났습니다. 2026년 시각은 금융사가 12월 중순에 올리는 공지를 확인하세요.
+    </p>
+  </section>
+
+  <!-- 리틀리 -->
+  <section class="guide">
+    <div class="in">
+      <div class="k">더 자세한 연말정산</div>
+      <h3>공제 항목 하나씩 점검하고,<br><em>내 환급액 시뮬레이터</em>로 계산해 보세요</h3>
+      <p>연금계좌 말고도 놓치기 쉬운 공제가 많아요. 의료비·월세·교육비·기부금까지 한 번에 정리한 가이드와 시뮬레이터를 리틀리에 모아 뒀습니다.</p>
+      <a class="btn" href="https://litt.ly/1minlink" target="_blank" rel="noopener">내 연말정산 환급 최적화 패키지 보기 →</a>
+      <div class="fine">1분 링크 리틀리 페이지로 이동합니다.</div>
+    </div>
+  </section>
+
+  <div class="notes">
+    <div class="note2 red"><span class="k">!</span><div><b>중간에 깨면 받은 만큼 돌려냅니다.</b> 세액공제 받은 금액과 운용수익을 연금 외 방법으로 인출하면 기타소득세 16.5%(지방소득세 포함)가 붙어요. 55세 이후 연금으로 받으면 3.3~5.5%로 낮아집니다.</div></div>
+    <div class="note2"><span class="k">!</span><div><b>안 쓴 한도는 다음 해로 넘어가지 않아요.</b> 한도는 해마다 새로 생기고, 그해에 못 채운 만큼은 사라집니다. 대신 다음 해에 새 한도로 다시 채울 수 있어요.</div></div>
+    <div class="note2"><span class="k">!</span><div><b>세액공제는 '낸 세금'을 깎는 제도예요.</b> 부양가족·의료비 공제를 다 받고 남은 결정세액보다 많이 깎이지는 않습니다. 계산된 금액은 최대치이고, 실제 환급액은 연말정산 결과에 따라 달라져요.</div></div>
+    <div class="note2"><span class="k">!</span><div><b>2027년 기준은 아직 확정 전이에요.</b> 청년 IRP 공제율을 올리는 개편안이 논의됐지만 2027년 납입분부터 적용되는 안이라, 2026년 귀속(12월 31일까지)은 지금 기준 그대로입니다.</div></div>
+  </div>
+
+  <footer>
+    <div class="disc">
+      <b>이 페이지는 공식 안내를 정리한 참고용 계산기입니다.</b> 세무 대리·자문이 아니며, 신청이나 신고를 대신하지 않습니다.
+      실제 공제·환급액은 소득·공제 항목·결정세액에 따라 달라지니, 중요한 결정 전에는 국세청 안내나 세무 전문가 상담을 함께 확인해 주세요.<br>
+      입력한 값은 어디로도 전송되지 않고, 이 브라우저에만 남습니다.
+    </div>
+    <div>
+      확인 기준일 <b>2026년 12월 6일</b> · 근거: 소득세법 제59조의3(연금계좌세액공제, 2026.1.1 시행) · 국세청 연말정산 종합 안내(연금계좌 세액공제) · 금융감독원 통합연금포털 · 국세청 상담 126.
+    </div>
+    <div style="margin-top:10px">1분 링크 · @1min_link — 짧게 알려주고, 챙길 것은 남겨둡니다.</div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---- 기준값 (2026-12-06 확인 · 소득세법 제59조의3) ----
+  var LIM_PS = 6000000;      // 연금저축 세액공제 한도
+  var LIM_SUM = 9000000;     // 연금저축(600만 이내) + IRP 합산 한도
+  var ISA_PCT = 0.10;        // ISA 만기 전환금액의 10%
+  var ISA_CAP = 3000000;     // 최대 300만 원
+  var RATE = {low:0.165, high:0.132};   // 지방소득세 포함
+  var RATE_PCT = {low:"16.5%", high:"13.2%"};
+  var RATE_NAME = {low:"총급여 5,500만 이하", high:"총급여 5,500만 초과"};
+
+  var S = {bracket:"low", ps:0, irp:0, isaOn:false, isa:0};
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function won(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function wonShort(n){
+    n = Math.round(n);
+    if (n === 0) return "0원";
+    var man = Math.floor(n / 10000), rest = n % 10000;
+    if (man === 0) return rest.toLocaleString("ko-KR") + "원";
+    return man.toLocaleString("ko-KR") + "만" + (rest ? " " + Math.floor(rest/1000) + "천" : "") + " 원";
+  }
+  function wonMan(n){
+    var man = Math.round(n / 10000);
+    if (man >= 10000) return (man/10000).toFixed(1).replace(/\.0$/,"") + "억";
+    return man.toLocaleString("ko-KR") + "만";
+  }
+  function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+  function digits(v){ return (v || "").replace(/[^0-9]/g, ""); }
+
+  // ---- 계산 ----
+  function calc(){
+    var ps = clamp(S.ps, 0, 18000000);
+    var irp = clamp(S.irp, 0, 18000000);
+    var isaExtra = S.isaOn ? Math.min(Math.floor(S.isa * ISA_PCT), ISA_CAP) : 0;
+    var cap = LIM_SUM + isaExtra;
+
+    var psCredit = Math.min(ps, LIM_PS);
+    var base = Math.min(psCredit + irp, cap);
+    var rate = RATE[S.bracket];
+    var save = Math.floor(base * rate);
+
+    var remain = Math.max(0, cap - base);
+    var saveMore = Math.floor(remain * rate);
+    var psRemain = Math.max(0, LIM_PS - psCredit);
+
+    return {
+      ps:ps, irp:irp, isaExtra:isaExtra, cap:cap, psCredit:psCredit,
+      base:base, rate:rate, save:save, remain:remain, saveMore:saveMore,
+      psRemain:psRemain, psLeftInCap: Math.min(remain, psRemain),
+      irpNeed: Math.max(0, remain - Math.min(remain, psRemain)),
+      maxSave: Math.floor(cap * rate)
+    };
+  }
+
+  // ---- 렌더 ----
+  function render(){
+    var r = calc();
+    var rate = RATE_PCT[S.bracket];
+
+    $("save").textContent = won(r.save);
+    $("rateWho").textContent = rate;
+    $("base").textContent = won(r.base) + "원";
+
+    var rows = [];
+    rows.push('<li><span class="nm"><i>연금</i> 연금저축 ' + won(r.ps) + '원 중 인정</span><b>' + won(r.psCredit) + '원</b></li>');
+    rows.push('<li><span class="nm"><i>IRP</i> IRP ' + won(r.irp) + '원 중 인정</span><b>' + won(Math.max(0, r.base - r.psCredit)) + '원</b></li>');
+    rows.push('<li class="win"><span class="nm"><i>합계</i> 세액공제 대상 납입액 <span class="w">' + rate + '</span></span><b>' + won(r.base) + '원</b></li>');
+    $("rows").innerHTML = rows.join("");
+
+    var note = "";
+    if (r.base === 0) {
+      note = "아직 넣은 금액이 없어요. 남은 한도 <b>" + won(r.remain) + "원</b>을 12월 31일까지 채우면 <b>" + won(r.maxSave) + "원</b>까지 돌려받을 수 있어요.";
+    } else if (r.remain === 0) {
+      note = "올해 한도를 <b>꽉 채웠어요</b>. 여기서 더 넣어도 세액공제는 늘지 않으니, 12월 31일은 신경 쓰지 않으셔도 됩니다.";
+    } else {
+      note = "한도가 <b>" + won(r.remain) + "원</b> 남았어요. 이만큼 더 넣으면 세금이 <b>" + won(r.saveMore) + "원</b> 더 줄어요.";
+    }
+    $("resNote").innerHTML = note;
+
+    var g = "";
+    if (r.remain > 0) {
+      g = '<div class="warnbox"><span class="t">12월 31일까지 ' + won(r.remain) + '원, 이게 마지막이에요</span>'
+        + '지금 넣으면 ' + won(r.save) + '원 → 최대 <b>' + won(r.maxSave) + '원</b>까지 돌려받아요. '
+        + '안 넣은 한도는 다음 해로 넘어가지 않습니다.</div>';
+    } else if (r.base > 0) {
+      g = '<div class="okbox"><b>한도 채우기 완료.</b> 올해 세액공제 최대치(' + won(r.maxSave) + '원)를 다 받았어요. 12월 31일을 넘겨도 이 금액은 그대로예요.</div>';
+    }
+    $("gapBox").innerHTML = g;
+
+    // 3번 계획
+    var plan = [];
+    if (r.remain === 0) {
+      plan.push('<div class="step"><div class="h"><span class="b">완료</span> 할 일 없음</div>'
+        + '<div class="v">한도 ' + wonMan(r.base) + '원 채움</div>'
+        + '<p>이미 세액공제 한도를 다 채웠어요. 납입 내역에서 <b>올해 날짜</b>로 찍혔는지만 확인하세요.</p></div>');
+      plan.push('<div class="step"><div class="h"><span class="b">확인</span> 내년 1월</div>'
+        + '<div class="v">납입증명서 확인</div>'
+        + '<p>1월 중순 <b>연말정산 간소화 서비스</b>에서 납입금액이 잡히는지 보세요. 회사 제출 전에 미리 확인하면 좋아요.</p></div>');
+    } else {
+      var psAdd = r.psLeftInCap;
+      var irpAdd = r.irpNeed;
+      plan.push('<div class="step"><div class="h"><span class="b">1순위</span> 연금저축</div>'
+        + '<div class="v">' + (psAdd > 0 ? wonMan(psAdd) + '원' : "이미 600만 채움") + '</div>'
+        + '<p>' + (psAdd > 0
+            ? '600만 원 한도까지 <b>' + won(psAdd) + '원</b> 남았어요. 중간 인출이 상대적으로 자유로운 쪽이에요.'
+            : '연금저축 600만 원은 다 채우셨으니 IRP로 넘어가면 돼요.') + '</p></div>');
+      plan.push('<div class="step"><div class="h"><span class="b">2순위</span> IRP</div>'
+        + '<div class="v">' + (irpAdd > 0 ? wonMan(irpAdd) + '원' : "추가 없음") + '</div>'
+        + '<p>' + (irpAdd > 0
+            ? '남은 <b>' + won(irpAdd) + '원</b>을 IRP로 채우면 세액공제가 끝까지 채워져요. 단, 법정 사유 전에는 인출이 제한됩니다.'
+            : '남은 한도가 연금저축만으로 채워져요. IRP는 굳이 넣지 않아도 됩니다.') + '</p></div>');
+    }
+    $("plan").innerHTML = plan.join("");
+
+    // 기준표 하이라이트
+    var trs = $("gridBody").querySelectorAll("tr");
+    for (var i = 0; i < trs.length; i++) {
+      var v = parseInt(trs[i].getAttribute("data-v"), 10);
+      trs[i].className = (v === r.base && r.base > 0) ? "on" : "";
+    }
+
+    save();
+  }
+
+  function buildGrid(){
+    var steps = [1000000, 2000000, 3000000, 4000000, 5000000, 6000000, 7000000, 8000000, 9000000];
+    var h = "";
+    for (var i = 0; i < steps.length; i++) {
+      var v = steps[i];
+      h += '<tr data-v="' + v + '"><td>' + wonMan(v) + ' 원</td><td>' + won(v * 0.165) + '</td><td>' + won(v * 0.132) + '</td></tr>';
+    }
+    $("gridBody").innerHTML = h;
+  }
+
+  // ---- 저장 ----
+  var KEY = "1minlink_ep06_v1";
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && typeof o === "object") {
+        S.bracket = (o.bracket === "high") ? "high" : "low";
+        S.ps = clamp(parseInt(o.ps, 10) || 0, 0, 18000000);
+        S.irp = clamp(parseInt(o.irp, 10) || 0, 0, 18000000);
+        S.isaOn = !!o.isaOn;
+        S.isa = clamp(parseInt(o.isa, 10) || 0, 0, 100000000);
+      }
+    } catch (e) {}
+  }
+
+  // ---- 입력 연결 ----
+  function paintRange(el){
+    var min = parseFloat(el.min), max = parseFloat(el.max);
+    var p = ((parseFloat(el.value) - min) / (max - min)) * 100;
+    el.style.setProperty("--p", p + "%");
+  }
+
+  function setBracket(b){
+    S.bracket = b;
+    var chips = $("bracket").querySelectorAll(".chip");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-bracket") === b ? "true" : "false");
+    }
+    render();
+  }
+
+  function bindAmount(inputId, rangeId, key, max){
+    var inp = $(inputId), rng = $(rangeId);
+    inp.addEventListener("input", function(){
+      var d = digits(inp.value);
+      var n = d ? parseInt(d, 10) : 0;
+      if (isNaN(n)) n = 0;
+      S[key] = clamp(n, 0, 100000000);
+      inp.value = (d === "" ? "" : won(S[key]));
+      rng.value = clamp(S[key], 0, max);
+      paintRange(rng);
+      render();
+    });
+    inp.addEventListener("blur", function(){
+      if (digits(inp.value) === "") { inp.value = "0"; S[key] = 0; render(); }
+    });
+    rng.addEventListener("input", function(){
+      S[key] = parseInt(rng.value, 10) || 0;
+      inp.value = won(S[key]);
+      paintRange(rng);
+      render();
+    });
+  }
+
+  // D-day
+  function paintDday(){
+    var el = $("dday");
+    var now = new Date();
+    var year = now.getFullYear();
+    var target = new Date(year, 11, 31, 23, 59, 59);
+    if (now > target) { year += 1; target = new Date(year, 11, 31, 23, 59, 59); }
+    var d = Math.ceil((new Date(target.getFullYear(), target.getMonth(), target.getDate()) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    var yo = target.getFullYear();
+    var cy = new Date(yo, 11, 31).getDay();
+    var wd = ["일","월","화","수","목","금","토"][cy];
+    var left = d === 0 ? "<b>오늘</b>이 마감일" : "<b>D-" + d + "</b> · " + yo + "년 12월 31일(" + wd + ")";
+    el.innerHTML = "납입 마감 " + left;
+  }
+
+  // ---- 시작 ----
+  buildGrid();
+  load();
+  setBracket(S.bracket);
+  $("ps").value = won(S.ps);
+  $("irp").value = won(S.irp);
+  $("psRange").value = clamp(S.ps, 0, 6000000);
+  $("irpRange").value = clamp(S.irp, 0, 9000000);
+  paintRange($("psRange")); paintRange($("irpRange"));
+  $("isaOn").checked = S.isaOn;
+  $("isa").value = won(S.isa);
+  $("isaWrap").style.display = S.isaOn ? "block" : "none";
+
+  bindAmount("ps", "psRange", "ps", 6000000);
+  bindAmount("irp", "irpRange", "irp", 9000000);
+
+  $("bracket").addEventListener("click", function(e){
+    var t = e.target.closest(".chip");
+    if (!t) return;
+    setBracket(t.getAttribute("data-bracket"));
+  });
+
+  $("isaOn").addEventListener("change", function(){
+    S.isaOn = $("isaOn").checked;
+    $("isaWrap").style.display = S.isaOn ? "block" : "none";
+    render();
+  });
+  $("isa").addEventListener("input", function(){
+    var d = digits($("isa").value);
+    S.isa = d ? parseInt(d, 10) : 0;
+    $("isa").value = (d === "" ? "" : won(S.isa));
+    render();
+  });
+  $("isa").addEventListener("blur", function(){
+    if (digits($("isa").value) === "") { $("isa").value = "0"; S.isa = 0; render(); }
+  });
+
+  paintDday();
+  render();
+
+  // 테스트용 (계산 결과를 외부에서 확인)
+  window.__ep06 = { calc: calc, set: function(o){ for (var k in o) { S[k] = o[k]; } render(); }, state: S };
+})();
+</script>
+</body>
+</html>
