@@ -468,14 +468,14 @@ footer b{color:var(--ink2)}
       var psAdd = r.psLeftInCap;
       var irpAdd = r.irpNeed;
       plan.push('<div class="step"><div class="h"><span class="b">1순위</span> 연금저축</div>'
-        + '<div class="v">' + (psAdd > 0 ? wonMan(psAdd) + '원' : "이미 600만 채움") + '</div>'
+        + '<div class="v">' + (psAdd > 0 ? wonMan(psAdd) + ' 원' : "이미 600만 채움") + '</div>'
         + '<p>' + (psAdd > 0
-            ? '600만 원 한도까지 <b>' + won(psAdd) + '원</b> 남았어요. 중간 인출이 상대적으로 자유로운 쪽이에요.'
+            ? '연금저축 600만 원 한도 중 <b>' + won(psAdd) + '원</b>이 비어 있어요. 중간 인출이 상대적으로 자유로운 쪽이라 먼저 채우면 좋아요.'
             : '연금저축 600만 원은 다 채우셨으니 IRP로 넘어가면 돼요.') + '</p></div>');
       plan.push('<div class="step"><div class="h"><span class="b">2순위</span> IRP</div>'
-        + '<div class="v">' + (irpAdd > 0 ? wonMan(irpAdd) + '원' : "추가 없음") + '</div>'
+        + '<div class="v">' + (irpAdd > 0 ? wonMan(irpAdd) + ' 원' : "추가 없음") + '</div>'
         + '<p>' + (irpAdd > 0
-            ? '남은 <b>' + won(irpAdd) + '원</b>을 IRP로 채우면 세액공제가 끝까지 채워져요. 단, 법정 사유 전에는 인출이 제한됩니다.'
+            ? '남은 <b>' + won(irpAdd) + '원</b>을 IRP로 채우면 세액공제 한도가 꽉 차요. 단, 법정 사유 전에는 인출이 제한됩니다.'
             : '남은 한도가 연금저축만으로 채워져요. IRP는 굳이 넣지 않아도 됩니다.') + '</p></div>');
     }
     $("plan").innerHTML = plan.join("");
