@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1220">
+<title>Meeting Time Zone &amp; Freelance Rate Converter — Free, No Sign-up</title>
+<meta name="description" content="Find the hour that works in New York, London and Seoul at once, then convert your hourly rate into USD, EUR, GBP, JPY and KRW. Free, no sign-up, works offline, nothing leaves your browser.">
+<meta property="og:title" content="Global Meeting Time & Rate Converter">
+<meta property="og:description" content="One screen for the two questions remote work always asks: what time is it for them, and what is that rate in my money? Free, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230B1220'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%2334D399' stroke-width='3.5'/%3E%3Cpath d='M32 23v10l7 4' stroke='%2334D399' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0B1220; --ink2:#2B3A4F; --muted:#5F7086; --line:#E3E9F1;
+  --bg:#F5F7FB; --card:#FFFFFF;
+  --brand:#4F46E5; --brand2:#7C3AED; --brand-soft:#EEF0FF;
+  --mint:#10B981; --mint-soft:#E7F8F1;
+  --sky:#0EA5E9; --sky-soft:#E6F5FE;
+  --amber:#F59E0B; --rose:#F43F5E;
+  --r:18px;
+  --shadow:0 1px 2px rgba(11,18,32,.04), 0 12px 32px rgba(11,18,32,.07);
+  --shadow-sm:0 1px 2px rgba(11,18,32,.05), 0 4px 12px rgba(11,18,32,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Inter","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  background:var(--bg); color:var(--ink); font-size:15px; line-height:1.55;
+  -webkit-font-smoothing:antialiased; letter-spacing:-.005em;
+}
+.num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1}
+.wrap{max-width:1240px; margin:0 auto; padding:0 24px; width:100%}
+h1,h2,h3{letter-spacing:-.028em; line-height:1.18}
+button{font:inherit}
+input,select{font:inherit; color:inherit}
+a{color:var(--brand)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; overflow:hidden; color:#fff;
+  padding:26px 0 44px;
+  background:
+    radial-gradient(900px 340px at 84% -10%, rgba(124,58,237,.5), transparent 60%),
+    radial-gradient(760px 320px at 4% -4%, rgba(14,165,233,.32), transparent 62%),
+    linear-gradient(160deg,#0B1220 0%, #101B31 58%, #0B1220 100%);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.hero:after{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.15;
+  background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(620px 300px at 72% 8%, #000 0%, transparent 78%);
+  -webkit-mask-image:radial-gradient(620px 300px at 72% 8%, #000 0%, transparent 78%);
+}
+.hero .wrap{position:relative; z-index:1}
+.brand{display:inline-flex; align-items:center; gap:10px; font-size:13px; color:#9FB0C8; font-weight:600}
+.brand-mark{
+  width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+  background:linear-gradient(145deg,#34D399,#0EA5A4); color:#06251F; font-weight:900; font-size:12px;
+  letter-spacing:-.04em;
+}
+.brand em{font-style:normal; color:#6F819C; font-weight:500}
+.hero h1{font-size:42px; font-weight:820; margin-top:20px; max-width:840px}
+.hero h1 .grad{
+  background:linear-gradient(92deg,#6EE7B7 0%, #7DD3FC 52%, #A78BFA 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.lede{color:#B9C7DA; margin-top:15px; max-width:680px; font-size:16px; line-height:1.62}
+.facts{list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin-top:20px}
+.facts li{
+  font-size:12.5px; font-weight:600; color:#CBD8E8;
+  border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05);
+  border-radius:999px; padding:7px 13px; display:flex; align-items:center; gap:6px;
+}
+.facts li b{color:#6EE7B7}
+
+/* ---------- now strip ---------- */
+.nowbar{
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  background:#fff; border:1px solid var(--line); border-radius:14px;
+  box-shadow:var(--shadow-sm); padding:11px 14px; margin-top:-26px; position:relative; z-index:2;
+}
+.nowbar-label{
+  font-size:10.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#8B9AB0;
+  display:flex; align-items:center; gap:7px; flex:none;
+}
+.nowbar-label:before{content:""; width:7px; height:7px; border-radius:50%; background:var(--mint); box-shadow:0 0 0 4px rgba(16,185,129,.15)}
+.nowchips{display:flex; flex-wrap:wrap; gap:6px; min-width:0}
+.chip{
+  display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--ink2);
+  background:#F7F9FC; border:1px solid #E9EEF6; border-radius:9px; padding:5px 9px; white-space:nowrap;
+}
+.chip b{font-weight:800; color:var(--ink)}
+.chip.base{background:var(--brand-soft); border-color:#DCDDFB; color:#3B37B8}
+.chip.base b{color:#312C9E}
+
+/* ---------- layout ---------- */
+main{padding-bottom:8px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); margin-top:20px}
+.card-head{display:flex; gap:12px; padding:20px 22px 0; align-items:flex-start}
+.step{
+  flex:none; width:28px; height:28px; border-radius:9px; display:grid; place-items:center;
+  font-size:13.5px; font-weight:800; color:#fff;
+  background:linear-gradient(145deg,var(--brand),var(--brand2));
+  box-shadow:0 6px 16px rgba(79,70,229,.28);
+}
+.card-head h2{font-size:19px; font-weight:800}
+.card-head p{font-size:12.8px; color:var(--muted); margin-top:3px; max-width:640px}
+.head-btn{margin-left:auto; flex:none}
+.pad{padding:18px 22px 22px}
+
+/* ---------- form bits ---------- */
+.field{display:flex; flex-direction:column; gap:5px; min-width:0}
+.field > span{font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.04em; text-transform:uppercase}
+.field > span i{font-style:normal; text-transform:none; letter-spacing:0; font-weight:500; color:#8B9AB0}
+input[type=text],input[type=number],input[type=date],input[type=time],select{
+  width:100%; min-width:0; border:1.5px solid var(--line); border-radius:11px; background:#FBFCFE;
+  padding:10px 11px; font-size:14px; color:var(--ink); outline:none;
+  transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+input::placeholder{color:#A6B3C4}
+input:focus,select:focus{border-color:#8E8BF2; background:#fff; box-shadow:0 0 0 4px rgba(79,70,229,.12)}
+select{
+  appearance:none; cursor:pointer; text-overflow:ellipsis; padding-right:30px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%235F7086' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 11px center;
+}
+.ctrl-grid{display:grid; grid-template-columns:1fr 1fr 1.25fr auto; gap:10px; align-items:end}
+.ctrl-grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:end; margin-top:10px}
+.workhours{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:6px}
+.workhours .dash{color:#94A3B8; font-weight:700; font-size:13px}
+.switch{display:flex; align-items:center; gap:9px; font-size:13px; color:var(--ink2); cursor:pointer; user-select:none; min-height:44px}
+.switch input{position:absolute; opacity:0; width:0; height:0}
+.switch .track{flex:none; width:38px; height:22px; border-radius:999px; background:#D7DFEA; position:relative; transition:background .18s ease}
+.switch .track:after{content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.2); transition:transform .18s ease}
+.switch input:checked + .track{background:linear-gradient(145deg,#4F46E5,#7C3AED)}
+.switch input:checked + .track:after{transform:translateX(16px)}
+.switch input:focus-visible + .track{box-shadow:0 0 0 4px rgba(79,70,229,.18)}
+
+.btn{
+  appearance:none; border:none; cursor:pointer; border-radius:11px; font-weight:700; font-size:13.5px;
+  padding:11px 16px; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  transition:transform .12s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+  white-space:nowrap;
+}
+.btn.primary{background:linear-gradient(145deg,#5B54F0,#7C3AED); color:#fff; box-shadow:0 8px 20px rgba(79,70,229,.28)}
+.btn.primary:hover{transform:translateY(-1px); box-shadow:0 12px 24px rgba(79,70,229,.34)}
+.btn.ghost{background:#fff; border:1.5px solid var(--line); color:var(--ink2)}
+.btn.ghost:hover{border-color:#C3CDDE; background:#FBFCFE}
+.btn.sm{padding:8px 12px; font-size:12.5px; border-radius:9px}
+.btn svg{width:15px; height:15px; flex:none}
+.textlink{background:none; border:none; color:var(--muted); font-size:12.5px; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:4px 0}
+.textlink:hover{color:var(--ink)}
+
+/* ---------- city cards ---------- */
+.cities{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:16px}
+.crow{
+  border:1.5px solid var(--line); border-radius:14px; background:#fff; padding:12px 13px 13px; min-width:0;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.crow.base{background:linear-gradient(180deg,#FBFCFF,#F7F8FF); border-color:#D9DBFB}
+.crow-head{display:flex; align-items:center; gap:8px; min-width:0}
+.crow-name{display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:800; min-width:0}
+.crow-name .flag{font-size:15px; line-height:1}
+.crow-name .cname{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tag{font-size:9.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#4F46E5; background:#EEF0FF; border-radius:5px; padding:2px 5px; flex:none}
+.crow-head select{font-size:13px; font-weight:700; padding:8px 28px 8px 10px; border-radius:9px; background-color:#FBFCFE}
+.rowdel{
+  flex:none; margin-left:auto; width:26px; height:26px; border-radius:8px; border:1.5px solid var(--line);
+  background:#fff; color:#9AA8BC; cursor:pointer; font-size:15px; line-height:1; display:grid; place-items:center;
+}
+.rowdel:hover{color:var(--rose); border-color:#F8C4CD; background:#FFF5F7}
+.crow-main{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-top:10px}
+.tt{display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 8px; min-width:0}
+.t-big{font-size:27px; font-weight:820; letter-spacing:-.035em; line-height:1}
+.t-day{font-size:11.5px; font-weight:600; color:var(--muted); white-space:nowrap}
+.side{display:flex; flex-direction:column; align-items:flex-end; gap:4px; min-width:0}
+.pill{font-size:10.5px; font-weight:800; border-radius:999px; padding:3px 8px; white-space:nowrap; flex:none}
+.pill.ok{background:var(--mint-soft); color:#047857}
+.pill.early{background:#FEF6E7; color:#B45309}
+.pill.late{background:#FFF1F2; color:#BE123C}
+.pill.night{background:#F3E8FF; color:#6D28D9}
+.pill.weekend{background:#F1F4F9; color:#64748B}
+.off{font-size:10.5px; color:#8B9AB0; font-weight:600; white-space:nowrap}
+.daybar{display:flex; gap:2px; margin-top:11px}
+.daybar i{flex:1 1 0; min-width:0; height:8px; border-radius:2px; background:#E8EDF5; display:block}
+.daybar i.biz{background:#9BE7C9}
+.daybar i.sel{background:#4F46E5; box-shadow:0 0 0 1.5px #fff inset}
+.daybar i.we{opacity:.5}
+.bar-legend{display:flex; align-items:center; gap:14px; margin-top:10px; font-size:10.5px; color:#8B9AB0; flex-wrap:wrap}
+.bar-legend span{display:flex; align-items:center; gap:5px}
+.bar-legend b{width:14px; height:6px; border-radius:2px; display:inline-block}
+.cities-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; flex-wrap:wrap}
+.hint{font-size:11.5px; color:#8B9AB0; line-height:1.5}
+
+/* ---------- overlap ---------- */
+.overlap{margin-top:16px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#FBFCFE}
+.ov-head{display:flex; align-items:center; gap:8px; padding:11px 14px; background:#fff; border-bottom:1px solid var(--line); flex-wrap:wrap}
+.ov-head h3{font-size:13.5px; font-weight:800}
+.ov-head span{font-size:11.5px; color:var(--muted)}
+.ov-head .sp{flex:1}
+.ov-list{padding:6px 8px 8px}
+.ov-item{display:flex; align-items:center; gap:10px; padding:8px 6px; flex-wrap:wrap; border-bottom:1px dashed #E7ECF4}
+.ov-item:last-child{border-bottom:none}
+.ov-when{font-size:13px; font-weight:800; min-width:0}
+.ov-when .tz{font-size:10.5px; font-weight:800; color:#4F46E5; margin-left:4px}
+.ov-when .dur{font-size:11px; font-weight:600; color:var(--muted); margin-left:6px}
+.ov-chips{display:flex; flex-wrap:wrap; gap:5px; min-width:0; flex:1}
+.ov-chip{font-size:11px; font-weight:600; color:#334155; background:#fff; border:1px solid #E7ECF4; border-radius:7px; padding:2px 7px; white-space:nowrap}
+.ov-chip.bad{background:#FFF1F2; border-color:#FBD5DA; color:#BE123C}
+.ov-note{font-size:11.5px; color:#8B9AB0; padding:8px 8px 2px; line-height:1.55}
+.ov-empty{font-size:12.5px; color:var(--ink2); padding:14px 10px; line-height:1.6}
+.ov-empty b{color:#BE123C}
+
+/* ---------- rates ---------- */
+.rate-grid{display:grid; grid-template-columns:1.1fr .9fr 1fr; gap:10px; align-items:end}
+.workpattern{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px}
+.workpattern label{display:inline-flex; align-items:center; gap:6px; border:1.5px solid var(--line); border-radius:11px; background:#FBFCFE; padding:6px 10px; min-width:0}
+.workpattern label:focus-within{border-color:#8E8BF2; background:#fff; box-shadow:0 0 0 4px rgba(79,70,229,.12)}
+.workpattern input{border:none !important; background:transparent !important; box-shadow:none !important; padding:3px 2px !important; width:52px; text-align:right; font-weight:800; font-size:14px}
+.workpattern label span{font-size:12px; color:var(--muted); font-weight:600; white-space:nowrap}
+.workpattern .x{color:#94A3B8; font-size:12px; font-weight:800}
+.workpattern .wp-total{font-size:11.5px; color:#8B9AB0; font-weight:600; white-space:nowrap}
+.fx-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(178px,1fr)); gap:10px; margin-top:16px}
+.fx-card{border:1.5px solid var(--line); border-radius:14px; background:#fff; padding:12px 13px; min-width:0; position:relative}
+.fx-card.src{border-color:#C7CCFA; background:linear-gradient(180deg,#FBFCFF,#F7F8FF); box-shadow:0 6px 18px rgba(79,70,229,.08)}
+.fx-top{display:flex; align-items:center; gap:6px; font-size:11px; min-width:0}
+.fx-code{font-weight:900; letter-spacing:.04em; color:var(--ink2)}
+.fx-name{color:#8B9AB0; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.fx-src{margin-left:auto; font-size:9px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:#4F46E5; background:#EEF0FF; border-radius:5px; padding:2px 5px; flex:none}
+.fx-big{font-size:clamp(17px,2.6vw,24px); font-weight:830; letter-spacing:-.035em; margin-top:6px; line-height:1.15; overflow-wrap:anywhere}
+.fx-lines{display:flex; flex-wrap:wrap; gap:3px 10px; margin-top:7px; font-size:10.5px; color:var(--muted)}
+.fx-lines b{font-weight:700; color:var(--ink2)}
+.rate-tools{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; flex-wrap:wrap}
+
+.fxedit{margin-top:14px; border:1px solid var(--line); border-radius:13px; background:#fff; overflow:hidden}
+.fxedit summary{cursor:pointer; padding:12px 14px; font-size:13px; font-weight:700; color:var(--ink2); list-style:none; display:flex; align-items:center; gap:9px}
+.fxedit summary::-webkit-details-marker{display:none}
+.fxedit summary:before{content:"⇄"; width:22px; height:22px; border-radius:50%; background:var(--sky-soft); color:#0369A1; font-size:12px; display:grid; place-items:center; flex:none}
+.fxedit summary:after{content:"+"; margin-left:auto; color:var(--muted); font-size:17px; font-weight:600}
+.fxedit[open] summary:after{content:"–"}
+.fxedit .body{padding:0 14px 14px}
+.fxrows{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:8px}
+.fxrow{display:grid; grid-template-columns:auto 1fr auto; gap:7px; align-items:center; border:1px solid #EDF1F7; border-radius:10px; padding:8px 10px; background:#FBFCFE}
+.fxrow > span:first-child{font-size:11px; font-weight:700; color:#8B9AB0; white-space:nowrap}
+.fxrow > span:nth-of-type(2){font-size:11px; font-weight:800; color:var(--ink2)}
+.fxrow input{padding:7px 9px; font-size:13px; border-radius:8px; text-align:right}
+.fxinv{grid-column:1 / -1; font-size:10.5px; color:#8B9AB0}
+
+.project{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+.proj-block{border:1px solid var(--line); border-radius:14px; background:#FBFCFE; padding:13px 14px; min-width:0}
+.proj-l{font-size:10.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#8B9AB0}
+.proj-row{display:flex; align-items:center; gap:7px; margin-top:8px; flex-wrap:wrap}
+.proj-row input{width:88px; padding:8px 9px; font-size:13.5px; text-align:right}
+.proj-row span{font-size:12px; color:var(--muted)}
+.proj-out{font-size:22px; font-weight:830; letter-spacing:-.03em; margin-top:9px; overflow-wrap:anywhere}
+.proj-out small{font-size:11.5px; font-weight:600; color:var(--muted); letter-spacing:0}
+.proj-sub{font-size:11px; color:var(--muted); margin-top:5px; line-height:1.5; overflow-wrap:anywhere}
+
+/* ---------- next ---------- */
+.nextcard{
+  display:flex; align-items:center; gap:14px; margin-top:20px; padding:18px 20px;
+  border-radius:var(--r); text-decoration:none; color:#fff;
+  background:linear-gradient(120deg,#0E1A2E 0%,#14213A 60%,#0B1220 100%);
+  border:1px solid rgba(255,255,255,.08); box-shadow:var(--shadow);
+}
+.nextcard:hover{box-shadow:0 14px 34px rgba(11,18,32,.18)}
+.nextcard .nc-ico{
+  width:40px; height:40px; border-radius:11px; flex:none; display:grid; place-items:center;
+  background:rgba(52,211,153,.13); border:1px solid rgba(52,211,153,.28); color:#6EE7B7; font-weight:900; font-size:13px;
+}
+.nextcard .nc-t{min-width:0}
+.nextcard b{display:block; font-size:14.5px; font-weight:800}
+.nextcard span{display:block; font-size:12px; color:#A9BCD3; margin-top:2px}
+.nextcard .nc-go{margin-left:auto; font-size:12.5px; font-weight:800; color:#6EE7B7; white-space:nowrap}
+
+/* ---------- explain ---------- */
+.explain{margin-top:20px; background:#fff; border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow-sm)}
+.explain summary{cursor:pointer; padding:16px 22px; font-size:14px; font-weight:700; color:var(--ink2); list-style:none; display:flex; align-items:center; gap:10px}
+.explain summary::-webkit-details-marker{display:none}
+.explain summary:before{content:"?"; width:22px; height:22px; border-radius:50%; background:var(--brand-soft); color:var(--brand); font-size:12px; font-weight:900; display:grid; place-items:center; flex:none}
+.explain summary:after{content:"+"; margin-left:auto; color:var(--muted); font-size:18px; font-weight:600}
+.explain[open] summary:after{content:"–"}
+.explain .body{padding:0 22px 20px; font-size:13px; color:var(--ink2); line-height:1.7}
+.explain ol{margin:8px 0 0 18px; display:grid; gap:5px}
+.explain .fine{margin-top:12px; font-size:11.5px; color:var(--muted); line-height:1.65}
+
+footer{padding:24px 0 40px; color:var(--muted); font-size:12px; line-height:1.8}
+footer .wrap{display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:flex-start}
+footer b{color:var(--ink2)}
+footer .disc{max-width:640px}
+footer a{color:var(--ink2); text-decoration:underline; text-underline-offset:2px}
+
+.toast{
+  position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); opacity:0; pointer-events:none;
+  background:#0B1220; color:#fff; font-size:13px; font-weight:600; padding:11px 16px; border-radius:10px;
+  box-shadow:0 12px 30px rgba(11,18,32,.35); transition:all .22s ease; z-index:50; max-width:calc(100% - 32px);
+  text-align:center;
+}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+:focus-visible{outline:3px solid rgba(79,70,229,.4); outline-offset:2px; border-radius:8px}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .hero h1{font-size:34px}
+  .ctrl-grid{grid-template-columns:1fr 1fr}
+  .ctrl-grid > .field:nth-child(3){grid-column:1 / -1}
+  .head-btn{margin-left:0; order:3; width:100%}
+  .card-head{flex-wrap:wrap}
+  .rate-grid{grid-template-columns:1fr 1fr}
+  .rate-grid > .field:nth-child(3){grid-column:1 / -1}
+}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .hero{padding:20px 0 34px}
+  .hero h1{font-size:27px; margin-top:15px}
+  .lede{font-size:14.5px}
+  .facts li{font-size:11.5px; padding:6px 10px}
+  .nowbar{margin-top:-22px; padding:10px 12px}
+  .card{margin-top:16px}
+  .card-head{padding:16px 16px 0}
+  .pad{padding:15px 16px 18px}
+  .cities{grid-template-columns:1fr}
+  .t-big{font-size:25px}
+  .ctrl-grid,.ctrl-grid2,.rate-grid,.project{grid-template-columns:1fr}
+  .ctrl-grid > .field:nth-child(3),.rate-grid > .field:nth-child(3){grid-column:auto}
+  .workpattern{gap:6px}
+  .workpattern input{width:44px}
+  .workpattern .wp-total{flex-basis:100%}
+  .fx-cards{grid-template-columns:1fr 1fr; gap:8px}
+  .fx-big{font-size:19px}
+  .fxrows{grid-template-columns:1fr}
+  .ov-item{align-items:flex-start}
+  .ov-when{width:100%}
+  .fxedit .body{padding:0 12px 12px}
+  .explain summary{padding:14px 16px}
+  .explain .body{padding:0 16px 16px}
+  .nextcard{padding:16px}
+  .nextcard .nc-go{display:none}
+}
+@media (max-width:400px){
+  .hero h1{font-size:24px}
+  .t-big{font-size:23px}
+  .fx-cards{grid-template-columns:1fr}
+  .fx-big{font-size:22px}
+  .proj-out{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark">1+1</span> <span>1min link <em>· free tools</em></span></div>
+    <h1>What time is it for them?<br><span class="grad">And what is that rate in my money?</span></h1>
+    <p class="lede">Two questions remote work asks every week. Find the hour that works in Seoul, New York and London at once — then turn one rate into five currencies, hourly to monthly.</p>
+    <ul class="facts">
+      <li><b>✓</b> No sign-up</li>
+      <li><b>✓</b> 100% in your browser</li>
+      <li><b>✓</b> Daylight saving handled</li>
+      <li><b>✓</b> USD · EUR · GBP · JPY · KRW</li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="nowbar" aria-label="Current time in each city">
+    <span class="nowbar-label">Right now</span>
+    <div class="nowchips" id="nowChips"></div>
+  </section>
+</div>
+
+<main class="wrap">
+
+  <!-- 1. meeting planner -->
+  <section class="card" aria-labelledby="h-plan">
+    <div class="card-head">
+      <span class="step" aria-hidden="true">1</span>
+      <div>
+        <h2 id="h-plan">Meeting time planner</h2>
+        <p>Set the time in your city. Every city updates, and the workable overlap is found for you.</p>
+      </div>
+      <button type="button" class="btn primary sm head-btn" id="copyMain">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy times
+      </button>
+    </div>
+    <div class="pad">
+
+      <div class="ctrl-grid">
+        <label class="field"><span>Date <i>— in your city</i></span>
+          <input type="date" id="baseDate">
+        </label>
+        <label class="field"><span>Time</span>
+          <input type="time" id="baseTime" step="900">
+        </label>
+        <label class="field"><span>Your city <i>— the base</i></span>
+          <select id="baseCity" aria-label="Your base city"></select>
+        </label>
+        <button type="button" class="btn ghost" id="nowBtn">Now</button>
+      </div>
+
+      <div class="ctrl-grid2">
+        <label class="field"><span>Working hours <i>— the golden time</i></span>
+          <div class="workhours">
+            <select id="ws" aria-label="Work day start"></select>
+            <span class="dash">–</span>
+            <select id="we" aria-label="Work day end"></select>
+          </div>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="wdOnly">
+          <span class="track"></span>
+          <span>Weekdays only (Mon–Fri)</span>
+        </label>
+      </div>
+
+      <div class="cities" id="cityList"></div>
+
+      <div class="cities-foot">
+        <div class="bar-legend">
+          <span><b style="background:#9BE7C9"></b> Working hours</span>
+          <span><b style="background:#4F46E5"></b> Selected hour</span>
+          <span>Bar = that city's local day (0–24 h)</span>
+        </div>
+        <button type="button" class="btn ghost sm" id="addCity">+ Add a city</button>
+      </div>
+
+      <div class="overlap">
+        <div class="ov-head">
+          <h3>Best overlap</h3>
+          <span id="ovSub">Everyone inside work hours · next 7 days</span>
+          <span class="sp"></span>
+        </div>
+        <div class="ov-list" id="ovList" aria-live="polite"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 2. rates -->
+  <section class="card" aria-labelledby="h-rate">
+    <div class="card-head">
+      <span class="step" aria-hidden="true">2</span>
+      <div>
+        <h2 id="h-rate">Rate &amp; currency converter</h2>
+        <p>Type what you charge once. See it as hourly, daily (8 h), monthly (160 h) and in five currencies.</p>
+      </div>
+    </div>
+    <div class="pad">
+
+      <div class="rate-grid">
+        <label class="field"><span>Your rate</span>
+          <input type="number" id="amount" min="0" step="any" inputmode="decimal" placeholder="e.g. 50">
+        </label>
+        <label class="field"><span>Currency</span>
+          <select id="curSel" aria-label="Currency of your rate"></select>
+        </label>
+        <label class="field"><span>Per</span>
+          <select id="period" aria-label="Rate period">
+            <option value="hour">Hour</option>
+            <option value="day">Day</option>
+            <option value="month">Month</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="workpattern">
+        <label><input type="number" id="hpd" min="1" max="16" step="0.5" inputmode="decimal" aria-label="Hours per day"><span>h / day</span></label>
+        <span class="x">×</span>
+        <label><input type="number" id="dpm" min="1" max="31" step="0.5" inputmode="decimal" aria-label="Days per month"><span>days / month</span></label>
+        <span class="wp-total" id="monthHours">= 160 h / month</span>
+      </div>
+
+      <div class="fx-cards" id="fxCards" aria-live="polite"></div>
+
+      <div class="rate-tools">
+        <span class="hint" id="rateNote">Converted with the reference rates below — edit them to your bank's rate.</span>
+        <button type="button" class="btn ghost sm" id="copyRates">Copy rate sheet</button>
+      </div>
+
+      <details class="fxedit">
+        <summary>Exchange rates — reference values, editable</summary>
+        <div class="body">
+          <p class="hint">Rates move daily. Type the rate you actually get paid at, and every number above updates instantly. Nothing is sent anywhere.</p>
+          <div class="fxrows" id="fxRows"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap">
+            <span class="hint" id="fxStamp"></span>
+            <button type="button" class="textlink" id="fxReset">Reset to defaults</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="project">
+        <div class="proj-block">
+          <div class="proj-l">Project quote</div>
+          <div class="proj-row">
+            <input type="number" id="projHours" min="0" step="any" inputmode="decimal" aria-label="Project hours">
+            <span>hours at this hourly rate</span>
+          </div>
+          <div class="proj-out" id="projOut">—</div>
+          <div class="proj-sub" id="projSub"></div>
+        </div>
+        <div class="proj-block">
+          <div class="proj-l">Work backwards</div>
+          <div class="proj-row">
+            <input type="number" id="targetTotal" min="0" step="any" inputmode="decimal" aria-label="Target project total">
+            <span id="targetCur">USD budget for the same hours</span>
+          </div>
+          <div class="proj-out" id="revOut">—</div>
+          <div class="proj-sub" id="revSub"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <a class="nextcard" href="https://1minlink-kr.github.io/1min-link/global-invoice/">
+    <span class="nc-ico" aria-hidden="true">2+</span>
+    <span class="nc-t">
+      <b>Next: invoice your client &amp; see what you keep</b>
+      <span>The free invoice builder with platform fees, VAT, withholding tax and your real take-home pay.</span>
+    </span>
+    <span class="nc-go">Open the invoice tool →</span>
+  </a>
+
+  <details class="explain">
+    <summary>How the times and the numbers are calculated</summary>
+    <div class="body">
+      <ol>
+        <li><b>Times</b> use your browser's built-in time-zone database, so daylight saving is applied automatically for every city — including the weeks when only some countries have changed their clocks.</li>
+        <li><b>Working hours</b> (default 09:00–18:00) mark the golden time on each city's day bar. Weekends are excluded while “Weekdays only” is on.</li>
+        <li><b>Best overlap</b> scans the next 7 days in 30-minute steps and lists the windows where every selected city is inside its own working hours. If no such window exists, it shows the closest ones and marks who is outside.</li>
+        <li><b>Rate conversion</b> uses the reference rates in the panel above: amount ÷ rate of your currency × rate of the other currency. Hourly, daily and monthly are the same rate expressed over 1 h, your hours per day, and hours per day × days per month.</li>
+        <li><b>Project</b> = hourly rate × hours. “Work backwards” divides a budget by those hours to give the hourly rate it implies.</li>
+      </ol>
+      <p class="fine">Default exchange rates are approximate reference values for illustration, not a quote from any bank — always enter the rate you are actually paid at. This tool is not financial, tax or legal advice. Everything you type stays on this device; nothing is uploaded.</p>
+    </div>
+  </details>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disc">
+      <b>Meeting time zone &amp; rate converter</b> · part of the <a href="https://1minlink-kr.github.io/1min-link/">1min link</a> free tools.
+      Free, no sign-up, and your entries never leave this browser.
+    </div>
+    <div>© 2026 1min link</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= data ================= */
+  var CITIES = [
+    { id:'seoul',         name:'Seoul',          country:'South Korea',  tz:'Asia/Seoul',                 flag:'🇰🇷', group:'apac', abbr:{'540':'KST'} },
+    { id:'tokyo',         name:'Tokyo',          country:'Japan',        tz:'Asia/Tokyo',                 flag:'🇯🇵', group:'apac', abbr:{'540':'JST'} },
+    { id:'beijing',       name:'Beijing',        country:'China',        tz:'Asia/Shanghai',              flag:'🇨🇳', group:'apac', abbr:{'480':'CST'} },
+    { id:'hongkong',      name:'Hong Kong',      country:'Hong Kong',    tz:'Asia/Hong_Kong',             flag:'🇭🇰', group:'apac', abbr:{'480':'HKT'} },
+    { id:'singapore',     name:'Singapore',      country:'Singapore',    tz:'Asia/Singapore',             flag:'🇸🇬', group:'apac', abbr:{'480':'SGT'} },
+    { id:'bangkok',       name:'Bangkok',        country:'Thailand',     tz:'Asia/Bangkok',               flag:'🇹🇭', group:'apac', abbr:{'420':'ICT'} },
+    { id:'jakarta',       name:'Jakarta',        country:'Indonesia',    tz:'Asia/Jakarta',               flag:'🇮🇩', group:'apac', abbr:{'420':'WIB'} },
+    { id:'mumbai',        name:'Mumbai',         country:'India',        tz:'Asia/Kolkata',               flag:'🇮🇳', group:'apac', abbr:{'330':'IST'} },
+    { id:'sydney',        name:'Sydney',         country:'Australia',    tz:'Australia/Sydney',           flag:'🇦🇺', group:'apac', abbr:{'600':'AEST','660':'AEDT'} },
+    { id:'melbourne',     name:'Melbourne',      country:'Australia',    tz:'Australia/Melbourne',        flag:'🇦🇺', group:'apac', abbr:{'600':'AEST','660':'AEDT'} },
+    { id:'auckland',      name:'Auckland',       country:'New Zealand',  tz:'Pacific/Auckland',           flag:'🇳🇿', group:'apac', abbr:{'720':'NZST','780':'NZDT'} },
+
+    { id:'london',        name:'London',         country:'United Kingdom', tz:'Europe/London',            flag:'🇬🇧', group:'emea', abbr:{'0':'GMT','60':'BST'} },
+    { id:'dublin',        name:'Dublin',         country:'Ireland',      tz:'Europe/Dublin',              flag:'🇮🇪', group:'emea', abbr:{'0':'GMT','60':'IST'} },
+    { id:'lisbon',        name:'Lisbon',         country:'Portugal',     tz:'Europe/Lisbon',              flag:'🇵🇹', group:'emea', abbr:{'0':'WET','60':'WEST'} },
+    { id:'paris',         name:'Paris',          country:'France',       tz:'Europe/Paris',               flag:'🇫🇷', group:'emea', abbr:{'60':'CET','120':'CEST'} },
+    { id:'berlin',        name:'Berlin',         country:'Germany',      tz:'Europe/Berlin',              flag:'🇩🇪', group:'emea', abbr:{'60':'CET','120':'CEST'} },
+    { id:'amsterdam',     name:'Amsterdam',      country:'Netherlands',  tz:'Europe/Amsterdam',           flag:'🇳🇱', group:'emea', abbr:{'60':'CET','120':'CEST'} },
+    { id:'madrid',        name:'Madrid',         country:'Spain',        tz:'Europe/Madrid',              flag:'🇪🇸', group:'emea', abbr:{'60':'CET','120':'CEST'} },
+    { id:'stockholm',     name:'Stockholm',      country:'Sweden',       tz:'Europe/Stockholm',           flag:'🇸🇪', group:'emea', abbr:{'60':'CET','120':'CEST'} },
+    { id:'warsaw',        name:'Warsaw',         country:'Poland',       tz:'Europe/Warsaw',              flag:'🇵🇱', group:'emea', abbr:{'60':'CET','120':'CEST'} },
+    { id:'istanbul',      name:'Istanbul',       country:'Türkiye',      tz:'Europe/Istanbul',            flag:'🇹🇷', group:'emea', abbr:{'180':'TRT'} },
+    { id:'moscow',        name:'Moscow',         country:'Russia',       tz:'Europe/Moscow',              flag:'🇷🇺', group:'emea', abbr:{'180':'MSK'} },
+    { id:'dubai',         name:'Dubai',          country:'UAE',          tz:'Asia/Dubai',                 flag:'🇦🇪', group:'emea', abbr:{'240':'GST'} },
+    { id:'telaviv',       name:'Tel Aviv',       country:'Israel',       tz:'Asia/Jerusalem',             flag:'🇮🇱', group:'emea', abbr:{'120':'IST','180':'IDT'} },
+    { id:'cairo',         name:'Cairo',          country:'Egypt',        tz:'Africa/Cairo',               flag:'🇪🇬', group:'emea', abbr:{'120':'EET','180':'EEST'} },
+    { id:'nairobi',       name:'Nairobi',        country:'Kenya',        tz:'Africa/Nairobi',             flag:'🇰🇪', group:'emea', abbr:{'180':'EAT'} },
+    { id:'lagos',         name:'Lagos',          country:'Nigeria',      tz:'Africa/Lagos',               flag:'🇳🇬', group:'emea', abbr:{'60':'WAT'} },
+    { id:'johannesburg',  name:'Johannesburg',   country:'South Africa', tz:'Africa/Johannesburg',        flag:'🇿🇦', group:'emea', abbr:{'120':'SAST'} },
+
+    { id:'newyork',       name:'New York',       country:'United States', tz:'America/New_York',          flag:'🇺🇸', group:'amer', abbr:{'-300':'EST','-240':'EDT'} },
+    { id:'toronto',       name:'Toronto',        country:'Canada',       tz:'America/Toronto',            flag:'🇨🇦', group:'amer', abbr:{'-300':'EST','-240':'EDT'} },
+    { id:'chicago',       name:'Chicago',        country:'United States', tz:'America/Chicago',           flag:'🇺🇸', group:'amer', abbr:{'-360':'CST','-300':'CDT'} },
+    { id:'denver',        name:'Denver',         country:'United States', tz:'America/Denver',            flag:'🇺🇸', group:'amer', abbr:{'-420':'MST','-360':'MDT'} },
+    { id:'losangeles',    name:'Los Angeles',    country:'United States', tz:'America/Los_Angeles',       flag:'🇺🇸', group:'amer', abbr:{'-480':'PST','-420':'PDT'} },
+    { id:'sanfrancisco',  name:'San Francisco',  country:'United States', tz:'America/Los_Angeles',       flag:'🇺🇸', group:'amer', abbr:{'-480':'PST','-420':'PDT'} },
+    { id:'vancouver',     name:'Vancouver',      country:'Canada',       tz:'America/Vancouver',          flag:'🇨🇦', group:'amer', abbr:{'-480':'PST','-420':'PDT'} },
+    { id:'mexicocity',    name:'Mexico City',    country:'Mexico',       tz:'America/Mexico_City',        flag:'🇲🇽', group:'amer', abbr:{'-360':'CST'} },
+    { id:'bogota',        name:'Bogotá',         country:'Colombia',     tz:'America/Bogota',             flag:'🇨🇴', group:'amer', abbr:{'-300':'COT'} },
+    { id:'saopaulo',      name:'São Paulo',      country:'Brazil',       tz:'America/Sao_Paulo',          flag:'🇧🇷', group:'amer', abbr:{'-180':'BRT'} },
+    { id:'buenosaires',   name:'Buenos Aires',   country:'Argentina',    tz:'America/Argentina/Buenos_Aires', flag:'🇦🇷', group:'amer', abbr:{'-180':'ART'} },
+    { id:'honolulu',      name:'Honolulu',       country:'United States', tz:'Pacific/Honolulu',          flag:'🇺🇸', group:'amer', abbr:{'-600':'HST'} }
+  ];
+
+  var GROUPS = [
+    { id:'apac', label:'Asia · Pacific' },
+    { id:'emea', label:'Europe · Middle East · Africa' },
+    { id:'amer', label:'Americas' }
+  ];
+
+  var CURS = [
+    { code:'USD', name:'US Dollar',       dec:2 },
+    { code:'EUR', name:'Euro',            dec:2 },
+    { code:'GBP', name:'British Pound',   dec:2 },
+    { code:'JPY', name:'Japanese Yen',    dec:0 },
+    { code:'KRW', name:'Korean Won',      dec:0 }
+  ];
+  var RATE_CURS = ['USD','EUR','GBP','JPY','KRW'];
+  var DEFAULT_RATES = { USD:1, EUR:0.86, GBP:0.75, JPY:155, KRW:1420 };
+  var RATES_STAMP = 'Defaults ≈ late-2025 reference values';
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var LS_KEY = 'oneminlink.timezoneRate.v1';
+
+  /* ================= helpers ================= */
+  var $ = function (s) { return document.querySelector(s); };
+  var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+    });
+  };
+  function num(v) { var n = typeof v === 'number' ? v : parseFloat(v); return isFinite(n) ? n : 0; }
+  function cityById(id) {
+    for (var i = 0; i < CITIES.length; i++) if (CITIES[i].id === id) return CITIES[i];
+    return null;
+  }
+
+  var dtfCache = {};
+  function partsFmt(tz) {
+    if (!dtfCache[tz]) {
+      dtfCache[tz] = new Intl.DateTimeFormat('en-US', {
+        timeZone: tz, hourCycle: 'h23',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', weekday: 'short'
+      });
+    }
+    return dtfCache[tz];
+  }
+  function zparts(date, tz) {
+    var parts = partsFmt(tz).formatToParts(date), o = {}, i;
+    for (i = 0; i < parts.length; i++) {
+      if (parts[i].type !== 'literal') o[parts[i].type] = parts[i].value;
+    }
+    o.year = parseInt(o.year, 10);
+    o.month = parseInt(o.month, 10);
+    o.day = parseInt(o.day, 10);
+    o.hour = parseInt(o.hour, 10) % 24;
+    o.minute = parseInt(o.minute, 10);
+    o.second = parseInt(o.second, 10);
+    return o;
+  }
+  function offsetMin(date, tz) {
+    var p = zparts(date, tz);
+    var asUTC = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+    return Math.round((asUTC - date.getTime()) / 60000);
+  }
+  function dateFromZoned(y, mo, d, h, mi, tz) {
+    var utc = Date.UTC(y, mo - 1, d, h, mi, 0);
+    var off = offsetMin(new Date(utc), tz);
+    var t = utc - off * 60000;
+    var off2 = offsetMin(new Date(t), tz);
+    if (off2 !== off) t = utc - off2 * 60000;
+    return new Date(t);
+  }
+  function offsetLabel(min) {
+    var sign = min < 0 ? '-' : '+';
+    var a = Math.abs(min), h = Math.floor(a / 60), m = a % 60;
+    return 'UTC' + sign + h + (m ? ':' + pad2(m) : '');
+  }
+  function cityAbbr(city, off) {
+    return (city.abbr && city.abbr[off]) || offsetLabel(off);
+  }
+  function durLabel(ms) {
+    var mins = Math.round(ms / 60000);
+    var h = Math.floor(mins / 60), m = mins % 60;
+    if (h && m) return h + 'h ' + m + 'm';
+    if (h) return h + 'h';
+    return m + 'm';
+  }
+  function isoAddDays(iso, days) {
+    var p = iso.split('-');
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    d.setUTCDate(d.getUTCDate() + days);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+
+  /* ================= state ================= */
+  function defaults() {
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { tz = ''; }
+    var base = 'seoul', i;
+    for (i = 0; i < CITIES.length; i++) { if (CITIES[i].tz === tz) { base = CITIES[i].id; break; } }
+    var prefer = ['newyork', 'london', 'tokyo', 'sydney', 'berlin', 'singapore', 'sanfrancisco'];
+    var picks = [];
+    for (i = 0; i < prefer.length && picks.length < 3; i++) {
+      if (prefer[i] !== base) picks.push(prefer[i]);
+    }
+    return {
+      base: base, cities: picks,
+      workStart: 9, workEnd: 18, weekdaysOnly: true,
+      amount: 50, cur: 'USD', period: 'hour',
+      hoursPerDay: 8, daysPerMonth: 20,
+      rates: { USD:1, EUR:DEFAULT_RATES.EUR, GBP:DEFAULT_RATES.GBP, JPY:DEFAULT_RATES.JPY, KRW:DEFAULT_RATES.KRW },
+      projectHours: 40, targetTotal: 3000,
+      date: '', time: ''
+    };
+  }
+
+  function loadState() {
+    var s = defaults();
+    var raw = null;
+    try { raw = localStorage.getItem(LS_KEY); } catch (e) { raw = null; }
+    if (!raw) return s;
+    var o;
+    try { o = JSON.parse(raw); } catch (e) { return s; }
+    if (!o || typeof o !== 'object') return s;
+
+    if (cityById(o.base)) s.base = o.base;
+    if (Array.isArray(o.cities)) {
+      var seen = [s.base], list = [];
+      for (var i = 0; i < o.cities.length && list.length < 4; i++) {
+        var id = o.cities[i];
+        if (cityById(id) && seen.indexOf(id) < 0) { list.push(id); seen.push(id); }
+      }
+      s.cities = list;
+    }
+    function pickNum(key, min, max) {
+      var v = num(o[key]);
+      if (o[key] !== undefined && o[key] !== null && isFinite(v) && v >= min && v <= max) s[key] = v;
+    }
+    pickNum('workStart', 0, 23);
+    pickNum('workEnd', 1, 24);
+    pickNum('amount', 0, 1e9);
+    pickNum('hoursPerDay', 1, 24);
+    pickNum('daysPerMonth', 1, 31);
+    pickNum('projectHours', 0, 1e7);
+    pickNum('targetTotal', 0, 1e12);
+    if (typeof o.weekdaysOnly === 'boolean') s.weekdaysOnly = o.weekdaysOnly;
+    if (o.cur && RATE_CURS.indexOf(o.cur) >= 0) s.cur = o.cur;
+    if (o.period === 'hour' || o.period === 'day' || o.period === 'month') s.period = o.period;
+    if (o.rates && typeof o.rates === 'object') {
+      for (var k = 0; k < RATE_CURS.length; k++) {
+        var code = RATE_CURS[k], r = num(o.rates[code]);
+        if (isFinite(r) && r > 0) s.rates[code] = r;
+      }
+    }
+    s.rates.USD = 1;
+    return s;
+  }
+
+  var state = loadState();
+
+  function saveState() {
+    try {
+      var copy = {};
+      for (var k in state) if (Object.prototype.hasOwnProperty.call(state, k)) copy[k] = state[k];
+      localStorage.setItem(LS_KEY, JSON.stringify(copy));
+    } catch (e) { /* private mode */ }
+  }
+
+  function initDateTime() {
+    var base = cityById(state.base);
+    var zp = zparts(new Date(), base.tz);
+    var total = zp.hour * 60 + zp.minute;
+    var rounded = Math.ceil(total / 30) * 30;
+    var iso = zp.year + '-' + pad2(zp.month) + '-' + pad2(zp.day);
+    if (rounded >= 1440) { rounded -= 1440; iso = isoAddDays(iso, 1); }
+    state.date = iso;
+    state.time = pad2(Math.floor(rounded / 60)) + ':' + pad2(rounded % 60);
+  }
+  if (!state.date || !/^\d{4}-\d{2}-\d{2}$/.test(state.date)) initDateTime();
+
+  /* ================= time core ================= */
+  function baseCity() { return cityById(state.base) || CITIES[0]; }
+  function compareCities() {
+    var out = [], base = baseCity();
+    out.push(base);
+    for (var i = 0; i < state.cities.length; i++) {
+      var c = cityById(state.cities[i]);
+      if (c && c.id !== base.id) out.push(c);
+    }
+    return out;
+  }
+  function baseInstant() {
+    var p = String(state.date).split('-'), t = String(state.time).split(':');
+    var y = parseInt(p[0], 10), mo = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    var h = parseInt(t[0], 10), mi = parseInt(t[1], 10);
+    if (!isFinite(y) || !isFinite(mo) || !isFinite(d) || !isFinite(h) || !isFinite(mi)) return new Date();
+    return dateFromZoned(y, mo, d, h, mi, baseCity().tz);
+  }
+  function inBiz(date, city) {
+    var zp = zparts(date, city.tz);
+    if (state.weekdaysOnly && (zp.weekday === 'Sat' || zp.weekday === 'Sun')) return false;
+    var mins = zp.hour * 60 + zp.minute;
+    return mins >= state.workStart * 60 && mins < state.workEnd * 60;
+  }
+  function statusOf(zp) {
+    var weekend = (zp.weekday === 'Sat' || zp.weekday === 'Sun');
+    var mins = zp.hour * 60 + zp.minute;
+    var s = state.workStart * 60, e = state.workEnd * 60;
+    if (state.weekdaysOnly && weekend) return { cls:'weekend', label:'Weekend' };
+    if (mins >= s && mins < e) return { cls:'ok', label:'Working hours' };
+    if (mins < s) {
+      var d = s - mins;
+      return { cls: d >= 180 ? 'night' : 'early', label: durLabel(d * 60000) + ' before work' };
+    }
+    var d2 = mins - e;
+    return { cls: d2 >= 300 ? 'night' : 'late', label: durLabel(d2 * 60000) + ' after work' };
+  }
+
+  function scan() {
+    var cities = compareCities();
+    var step = 30 * 60000;
+    var t0 = Math.floor(baseInstant().getTime() / step) * step;
+    var horizon = 7 * 24 * 60 * 60000;
+    var runs = [], cur = null, t, i;
+    for (t = t0; t < t0 + horizon; t += step) {
+      var d = new Date(t), bad = [];
+      for (i = 0; i < cities.length; i++) {
+        if (!inBiz(d, cities[i])) bad.push(cities[i].id);
+      }
+      var key = bad.join(',');
+      if (cur && cur.key === key && cur.end === t) {
+        cur.end = t + step;
+      } else {
+        if (cur) runs.push(cur);
+        cur = { start:t, end:t + step, key:key, bad:bad.slice() };
+      }
+    }
+    if (cur) runs.push(cur);
+    return runs;
+  }
+
+  /* ================= money ================= */
+  function money(v, code) {
+    var c = null;
+    for (var i = 0; i < CURS.length; i++) if (CURS[i].code === code) c = CURS[i];
+    if (!c) c = CURS[0];
+    var n = num(v);
+    try {
+      return new Intl.NumberFormat('en-US', {
+        style:'currency', currency:code, currencyDisplay:'narrowSymbol',
+        minimumFractionDigits:c.dec, maximumFractionDigits:c.dec
+      }).format(n);
+    } catch (e) {
+      return code + ' ' + n.toFixed(c.dec);
+    }
+  }
+  function rateOf(code) {
+    var r = num(state.rates[code]);
+    return r > 0 ? r : 1;
+  }
+  function periodHours() {
+    var hpd = state.hoursPerDay > 0 ? state.hoursPerDay : 8;
+    var dpm = state.daysPerMonth > 0 ? state.daysPerMonth : 20;
+    if (state.period === 'hour') return 1;
+    if (state.period === 'day') return hpd;
+    return hpd * dpm;
+  }
+
+  /* ================= elements ================= */
+  var el = {
+    baseDate: $('#baseDate'), baseTime: $('#baseTime'), baseCity: $('#baseCity'),
+    ws: $('#ws'), we: $('#we'), wdOnly: $('#wdOnly'),
+    cityList: $('#cityList'), addCity: $('#addCity'), ovList: $('#ovList'), ovSub: $('#ovSub'),
+    nowChips: $('#nowChips'),
+    amount: $('#amount'), curSel: $('#curSel'), period: $('#period'),
+    hpd: $('#hpd'), dpm: $('#dpm'), monthHours: $('#monthHours'),
+    fxCards: $('#fxCards'), fxRows: $('#fxRows'), fxStamp: $('#fxStamp'), rateNote: $('#rateNote'),
+    projHours: $('#projHours'), projOut: $('#projOut'), projSub: $('#projSub'),
+    targetTotal: $('#targetTotal'), targetCur: $('#targetCur'), revOut: $('#revOut'), revSub: $('#revSub'),
+    copyMain: $('#copyMain'), copyRates: $('#copyRates'), nowBtn: $('#nowBtn')
+  };
+
+  var lastWindows = [];
+
+  /* ================= build selects ================= */
+  function cityOptionsHTML(selectedId, usedIds) {
+    var html = '';
+    for (var g = 0; g < GROUPS.length; g++) {
+      var inner = '';
+      for (var i = 0; i < CITIES.length; i++) {
+        var c = CITIES[i];
+        if (c.group !== GROUPS[g].id) continue;
+        if (usedIds.indexOf(c.id) >= 0 && c.id !== selectedId) continue;
+        inner += '<option value="' + c.id + '"' + (c.id === selectedId ? ' selected' : '') + '>' +
+                 c.flag + ' ' + esc(c.name) + ' · ' + esc(c.country) + '</option>';
+      }
+      if (inner) html += '<optgroup label="' + esc(GROUPS[g].label) + '">' + inner + '</optgroup>';
+    }
+    return html;
+  }
+  function buildBaseCitySelect() {
+    el.baseCity.innerHTML = cityOptionsHTML(state.base, []);
+    el.baseCity.value = state.base;
+  }
+  function buildHourSelects() {
+    var opts = '', i;
+    for (i = 0; i <= 23; i++) opts += '<option value="' + i + '">' + pad2(i) + ':00</option>';
+    el.ws.innerHTML = opts;
+    el.we.innerHTML = opts + '<option value="24">24:00</option>';
+    el.ws.value = String(state.workStart);
+    el.we.value = String(state.workEnd);
+  }
+  function buildCurrencySelects() {
+    var html = '';
+    for (var i = 0; i < CURS.length; i++) {
+      html += '<option value="' + CURS[i].code + '">' + CURS[i].code + ' · ' + esc(CURS[i].name) + '</option>';
+    }
+    el.curSel.innerHTML = html;
+    el.curSel.value = state.cur;
+  }
+  function buildFxRows() {
+    var html = '';
+    for (var i = 0; i < RATE_CURS.length; i++) {
+      var code = RATE_CURS[i];
+      if (code === 'USD') continue;
+      html += '<label class="fxrow">' +
+        '<span>1 USD =</span>' +
+        '<input type="number" data-cur="' + code + '" min="0" step="any" inputmode="decimal" aria-label="1 USD in ' + code + '">' +
+        '<span>' + code + '</span>' +
+        '<span class="fxinv" id="inv-' + code + '"></span>' +
+        '</label>';
+    }
+    el.fxRows.innerHTML = html;
+    var inputs = el.fxRows.querySelectorAll('input[data-cur]');
+    for (var j = 0; j < inputs.length; j++) {
+      (function (inp) {
+        inp.addEventListener('input', function () {
+          var code = inp.getAttribute('data-cur');
+          var v = num(inp.value);
+          if (v > 0) { state.rates[code] = v; renderRates(); saveState(); }
+          updateInverse(code);
+        });
+        inp.addEventListener('blur', function () {
+          var code = inp.getAttribute('data-cur');
+          inp.value = roundRate(state.rates[code]);
+          updateInverse(code);
+        });
+      })(inputs[j]);
+    }
+    syncFxInputs();
+    el.fxStamp.textContent = RATES_STAMP;
+  }
+  function roundRate(v) {
+    v = num(v);
+    if (v >= 100) return String(Math.round(v * 100) / 100);
+    if (v >= 1) return String(Math.round(v * 10000) / 10000);
+    return String(Math.round(v * 100000) / 100000);
+  }
+  function syncFxInputs() {
+    var inputs = el.fxRows.querySelectorAll('input[data-cur]');
+    for (var i = 0; i < inputs.length; i++) {
+      var code = inputs[i].getAttribute('data-cur');
+      inputs[i].value = roundRate(state.rates[code]);
+      updateInverse(code);
+    }
+  }
+  function updateInverse(code) {
+    var node = document.getElementById('inv-' + code);
+    if (!node) return;
+    var r = rateOf(code);
+    node.textContent = '1 ' + code + ' = ' + (Math.round((1 / r) * 10000) / 10000) + ' USD';
+  }
+
+  /* ================= render: now strip ================= */
+  function renderNow() {
+    var now = new Date(), cities = compareCities(), html = '';
+    for (var i = 0; i < cities.length; i++) {
+      var c = cities[i], zp = zparts(now, c.tz);
+      html += '<span class="chip' + (i === 0 ? ' base' : '') + '">' +
+        '<span aria-hidden="true">' + c.flag + '</span>' + esc(c.name) +
+        ' <b class="num">' + pad2(zp.hour) + ':' + pad2(zp.minute) + '</b>' +
+        '<span style="color:#9AA8BC">' + zp.weekday + '</span></span>';
+    }
+    el.nowChips.innerHTML = html;
+  }
+
+  /* ================= render: city cards ================= */
+  function dayBarHTML(zp, weekend) {
+    var html = '';
+    for (var h = 0; h < 24; h++) {
+      var cls = 'dcell';
+      if (h >= state.workStart && h < state.workEnd) cls += ' biz';
+      if (h === zp.hour) cls += ' sel';
+      if (weekend) cls += ' we';
+      html += '<i class="' + cls + '" title="' + pad2(h) + ':00 local"></i>';
+    }
+    return html;
+  }
+  function renderCities() {
+    var instant = baseInstant();
+    var all = compareCities();
+    var used = [state.base].concat(state.cities);
+    var html = '', i;
+
+    for (i = 0; i < all.length; i++) {
+      var c = all[i];
+      var zp = zparts(instant, c.tz);
+      var off = offsetMin(instant, c.tz);
+      var st = statusOf(zp);
+      var isBase = (i === 0);
+      var slot = i - 1;
+      var weekend = (zp.weekday === 'Sat' || zp.weekday === 'Sun');
+
+      html += '<div class="crow' + (isBase ? ' base' : '') + '" data-slot="' + (isBase ? 'base' : slot) + '">';
+      html += '<div class="crow-head">';
+      if (isBase) {
+        html += '<div class="crow-name"><span class="flag" aria-hidden="true">' + c.flag + '</span>' +
+                '<span class="cname">' + esc(c.name) + '</span><span class="tag">base</span></div>';
+      } else {
+        html += '<select class="city-select" data-slot="' + slot + '" aria-label="Compare with city ' + (slot + 1) + '">' +
+                cityOptionsHTML(c.id, used) + '</select>' +
+                '<button type="button" class="rowdel" data-slot="' + slot + '" aria-label="Remove ' + esc(c.name) + '">×</button>';
+      }
+      html += '</div>';
+      html += '<div class="crow-main">';
+      html += '<div class="tt"><span class="t-big num">' + pad2(zp.hour) + ':' + pad2(zp.minute) + '</span>' +
+              '<span class="t-day">' + zp.weekday + ', ' + MONTHS[zp.month - 1] + ' ' + zp.day + '</span>' +
+              '<span class="off">' + offsetLabel(off) + ' · ' + cityAbbr(c, off) + '</span></div>';
+      html += '<span class="pill ' + st.cls + '">' + esc(st.label) + '</span>';
+      html += '</div>';
+      html += '<div class="daybar" aria-hidden="true">' + dayBarHTML(zp, weekend) + '</div>';
+      html += '</div>';
+    }
+    el.cityList.innerHTML = html;
+    el.addCity.disabled = (state.cities.length >= 4 || state.cities.length + 1 >= CITIES.length);
+    el.addCity.style.opacity = el.addCity.disabled ? '.45' : '';
+    el.addCity.style.cursor = el.addCity.disabled ? 'not-allowed' : 'pointer';
+  }
+
+  /* ================= render: overlap ================= */
+  function timeAt(instantMs, city) {
+    var d = new Date(instantMs), zp = zparts(d, city.tz), off = offsetMin(d, city.tz);
+    return { zp:zp, off:off, t: pad2(zp.hour) + ':' + pad2(zp.minute), abbr: cityAbbr(city, off) };
+  }
+  function chipsHTML(startMs, cities, badIds) {
+    var html = '';
+    for (var i = 0; i < cities.length; i++) {
+      var c = cities[i], a = timeAt(startMs, c);
+      var bad = badIds.indexOf(c.id) >= 0;
+      html += '<span class="ov-chip' + (bad ? ' bad' : '') + '">' + a.t + ' ' + esc(c.name) +
+              (bad ? ' ✕' : '') + '</span>';
+    }
+    return html;
+  }
+  function renderOverlap() {
+    var cities = compareCities();
+    var runs = scan();
+    var full = [], near = [], i;
+    for (i = 0; i < runs.length; i++) {
+      var d = runs[i].end - runs[i].start;
+      if (d < 60 * 60000) continue;
+      if (runs[i].bad.length === 0) full.push(runs[i]);
+      else if (d >= 90 * 60000) near.push(runs[i]);
+    }
+    lastWindows = [];
+
+    if (full.length) {
+      el.ovSub.textContent = 'Everyone inside work hours · next 7 days';
+      var html = '';
+      for (i = 0; i < full.length && i < 3; i++) {
+        html += windowItemHTML(full[i], cities, false);
+        lastWindows.push({ ms: full[i].start, cities: cities });
+      }
+      el.ovList.innerHTML = html;
+      return;
+    }
+
+    // no full overlap: show the closest achievable windows (fewest people outside work hours,
+    // and prefer windows that at least work for the base city)
+    near.sort(function (a, b) {
+      return (a.bad.length - b.bad.length) ||
+             ((a.bad.indexOf(state.base) >= 0 ? 1 : 0) - (b.bad.indexOf(state.base) >= 0 ? 1 : 0)) ||
+             (a.start - b.start);
+    });
+    var best = near.length ? near[0].bad.length : 99;
+
+    if (best <= 2) {
+      var chosen = near.slice(0, 6).filter(function (r) {
+        return r.bad.length === best && r.bad.indexOf(state.base) < 0;
+      }).slice(0, 2);
+      if (!chosen.length) {
+        chosen = near.filter(function (r) { return r.bad.length === best; }).slice(0, 2);
+      }
+      el.ovSub.textContent = 'No full overlap — closest options';
+      var html2 = '';
+      for (i = 0; i < chosen.length; i++) {
+        html2 += windowItemHTML(chosen[i], cities, true);
+        lastWindows.push({ ms: chosen[i].start, cities: cities });
+      }
+      html2 += '<div class="ov-note">These cities never share working hours inside the next 7 days. ' +
+               'The options above are the closest — whoever is outside work hours is marked ✕. ' +
+               'Consider a shorter call, an async update, or rotating who joins early.</div>';
+      el.ovList.innerHTML = html2;
+      return;
+    }
+
+    el.ovSub.textContent = 'No overlap found';
+    el.ovList.innerHTML = '<div class="ov-empty"><b>No window</b> in the next 7 days gets most of these cities into working hours at once. ' +
+      'Widen the working hours above, remove a city, or plan an async hand-off instead of a live call.</div>';
+  }
+  function windowItemHTML(run, cities, isNear) {
+    var base = cities[0];
+    var s = timeAt(run.start, base), e = timeAt(run.end, base);
+    var label = s.zp.weekday + ', ' + MONTHS[s.zp.month - 1] + ' ' + s.zp.day;
+    return '<div class="ov-item">' +
+      '<div class="ov-when">' + esc(label) + ' · <span class="num">' + s.t + '–' + e.t + '</span> ' +
+      '<span class="tz">' + s.abbr + '</span> ' +
+      '<span class="dur">' + durLabel(run.end - run.start) +
+      (isNear ? ' · ' + run.bad.length + ' outside work hours' : '') + '</span></div>' +
+      '<div class="ov-chips">' + chipsHTML(run.start, cities, run.bad) + '</div>' +
+      '<button type="button" class="btn ghost sm ov-copy" data-idx="' + (lastWindows.length) + '">Copy</button>' +
+      '</div>';
+  }
+
+  /* ================= render: rates ================= */
+  function renderRates() {
+    var amt = num(state.amount);
+    var usd = amt / rateOf(state.cur);
+    var usdHour = usd / Math.max(periodHours(), 0.001);
+    var hpd = state.hoursPerDay > 0 ? state.hoursPerDay : 8;
+    var dpm = state.daysPerMonth > 0 ? state.daysPerMonth : 20;
+    var html = '', i;
+
+    for (i = 0; i < CURS.length; i++) {
+      var c = CURS[i];
+      var hourly = usdHour * rateOf(c.code);
+      var big = usd * rateOf(c.code);
+      html += '<div class="fx-card' + (c.code === state.cur ? ' src' : '') + '">' +
+        '<div class="fx-top"><span class="fx-code">' + c.code + '</span>' +
+        '<span class="fx-name">' + esc(c.name) + '</span>' +
+        (c.code === state.cur ? '<span class="fx-src">yours</span>' : '') + '</div>' +
+        '<div class="fx-big num">' + money(big, c.code) + '</div>' +
+        '<div class="fx-lines">' +
+          '<span>Hour <b>' + money(hourly, c.code) + '</b></span>' +
+          '<span>Day <b>' + money(hourly * hpd, c.code) + '</b></span>' +
+          '<span>Month <b>' + money(hourly * hpd * dpm, c.code) + '</b></span>' +
+        '</div>' +
+        '</div>';
+    }
+    el.fxCards.innerHTML = html;
+
+    var labelMap = { hour:'Hour', day:'Day', month:'Month' };
+    // option labels reflect the work pattern
+    var opts = el.period.options;
+    for (i = 0; i < opts.length; i++) {
+      if (opts[i].value === 'day') opts[i].textContent = 'Day (' + hpd + ' h)';
+      if (opts[i].value === 'month') opts[i].textContent = 'Month (' + (hpd * dpm) + ' h)';
+      if (opts[i].value === 'hour') opts[i].textContent = 'Hour';
+    }
+    el.monthHours.innerHTML = '= ' + (Math.round(hpd * dpm * 100) / 100) + ' h / month';
+
+    var hourlyCur = usdHour * rateOf(state.cur);
+    var ph = num(state.projectHours);
+    var total = hourlyCur * ph;
+    el.projOut.innerHTML = money(total, state.cur) + ' <small>total</small>';
+    el.projSub.textContent = ph > 0
+      ? (Math.round(ph * 100) / 100) + ' h × ' + money(hourlyCur, state.cur) + ' / hour · day rate ' +
+        money(hourlyCur * hpd, state.cur) + ' · ' + labelMap[state.period] + ' rate shown above'
+      : 'Enter the hours this project will take.';
+
+    var target = num(state.targetTotal), th = ph > 0 ? ph : 0;
+    if (target > 0 && th > 0) {
+      var needHourly = target / th;
+      var needUsd = needHourly / rateOf(state.cur);
+      el.revOut.innerHTML = money(needHourly, state.cur) + ' <small>/ hour</small>';
+      el.revSub.textContent = money(target, state.cur) + ' ÷ ' + (Math.round(th * 100) / 100) + ' h' +
+        (state.cur !== 'USD' ? ' ≈ ' + money(needUsd, 'USD') + ' per hour' : '') +
+        ' · at this rate the same hours pay ' + money(total, state.cur) + '.';
+    } else {
+      el.revOut.innerHTML = '&mdash;';
+      el.revSub.textContent = 'Enter a budget and the project hours to see the hourly rate it implies.';
+    }
+    el.targetCur.textContent = state.cur + ' budget for the same hours';
+    el.rateNote.textContent = 'Converted with the reference rates below — edit them to your bank’s rate.';
+  }
+
+  /* ================= copy ================= */
+  function meetingLine(ms, cities) {
+    var base = cities[0], s = timeAt(ms, base);
+    var head = s.zp.weekday + ' ' + MONTHS[s.zp.month - 1] + ' ' + s.zp.day;
+    var parts = [];
+    for (var i = 0; i < cities.length; i++) {
+      var a = timeAt(ms, cities[i]);
+      parts.push(a.t + ' ' + a.abbr + ' (' + cities[i].name + ')');
+    }
+    return head + ', ' + parts.join(' / ');
+  }
+  function rateSheetText() {
+    var amt = num(state.amount);
+    var usd = amt / rateOf(state.cur);
+    var usdHour = usd / Math.max(periodHours(), 0.001);
+    var hpd = state.hoursPerDay > 0 ? state.hoursPerDay : 8;
+    var dpm = state.daysPerMonth > 0 ? state.daysPerMonth : 20;
+    var lines = [];
+    lines.push('Rate: ' + money(amt, state.cur) + ' / ' + state.period + ' (' + hpd + ' h/day, ' + (hpd * dpm) + ' h/month)');
+    for (var i = 0; i < CURS.length; i++) {
+      var c = CURS[i];
+      var hourly = usdHour * rateOf(c.code);
+      lines.push(c.code + ' — hour ' + money(hourly, c.code) + ' · day ' + money(hourly * hpd, c.code) +
+                 ' · month ' + money(hourly * hpd * dpm, c.code) + ' · year ' + money(hourly * hpd * dpm * 12, c.code));
+    }
+    var ph = num(state.projectHours);
+    if (ph > 0) lines.push('Project (' + ph + ' h): ' + money(usdHour * rateOf(state.cur) * ph, state.cur));
+    lines.push('Converted with reference rates — check your bank’s rate.');
+    return lines.join('\\n');
+  }
+  function copyText(text, okMsg) {
+    function done() { toast(okMsg); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) done(); else toast('Copy not available — select the text instead');
+      } catch (e) { toast('Copy not available — select the text instead'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else fallback();
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2400);
+  }
+
+  /* ================= render all ================= */
+  function renderTimes() {
+    renderNow();
+    renderCities();
+    renderOverlap();
+  }
+  function render() {
+    renderTimes();
+    renderRates();
+  }
+
+  /* ================= events ================= */
+  function bind() {
+    el.baseDate.value = state.date;
+    el.baseTime.value = state.time;
+
+    el.baseDate.addEventListener('input', function () {
+      if (el.baseDate.value) { state.date = el.baseDate.value; renderTimes(); saveState(); }
+    });
+    el.baseTime.addEventListener('input', function () {
+      if (el.baseTime.value) { state.time = el.baseTime.value; renderTimes(); saveState(); }
+    });
+    el.baseCity.addEventListener('change', function () {
+      var old = state.base;
+      var next = el.baseCity.value;
+      state.base = next;
+      state.cities = state.cities.filter(function (id) { return id !== next; });
+      if (state.cities.length < 3) {
+        // keep the previous base as a comparison city when there is room
+        if (old !== next && state.cities.indexOf(old) < 0 && state.cities.length < 4) state.cities.unshift(old);
+      }
+      buildBaseCitySelect();
+      renderTimes(); saveState();
+    });
+
+    el.ws.addEventListener('change', function () {
+      state.workStart = parseInt(el.ws.value, 10) || 0;
+      if (state.workEnd <= state.workStart) {
+        state.workEnd = Math.min(24, state.workStart + 1);
+        el.we.value = String(state.workEnd);
+      }
+      renderTimes(); saveState();
+    });
+    el.we.addEventListener('change', function () {
+      state.workEnd = parseInt(el.we.value, 10) || 1;
+      if (state.workEnd <= state.workStart) {
+        state.workStart = Math.max(0, state.workEnd - 1);
+        el.ws.value = String(state.workStart);
+      }
+      renderTimes(); saveState();
+    });
+    el.wdOnly.addEventListener('change', function () {
+      state.weekdaysOnly = el.wdOnly.checked;
+      renderTimes(); saveState();
+    });
+
+    el.nowBtn.addEventListener('click', function () {
+      initDateTime();
+      el.baseDate.value = state.date;
+      el.baseTime.value = state.time;
+      renderTimes();
+      toast('Jumped to now');
+    });
+
+    el.cityList.addEventListener('change', function (e) {
+      var sel = e.target.closest ? e.target.closest('select.city-select') : null;
+      if (!sel) return;
+      var slot = parseInt(sel.getAttribute('data-slot'), 10);
+      var v = sel.value;
+      if (state.cities.indexOf(v) >= 0) { renderCities(); return; }
+      state.cities[slot] = v;
+      renderTimes(); saveState();
+    });
+    el.cityList.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.rowdel') : null;
+      if (!btn) return;
+      var slot = parseInt(btn.getAttribute('data-slot'), 10);
+      state.cities.splice(slot, 1);
+      renderTimes(); saveState();
+    });
+    el.addCity.addEventListener('click', function () {
+      if (state.cities.length >= 4) return;
+      var used = [state.base].concat(state.cities);
+      for (var i = 0; i < CITIES.length; i++) {
+        if (used.indexOf(CITIES[i].id) < 0) {
+          state.cities.push(CITIES[i].id);
+          renderTimes(); saveState();
+          return;
+        }
+      }
+    });
+
+    el.ovList.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.ov-copy') : null;
+      if (!btn) return;
+      var idx = parseInt(btn.getAttribute('data-idx'), 10);
+      var w = lastWindows[idx];
+      if (!w) return;
+      copyText(meetingLine(w.ms, w.cities), 'Copied — paste it anywhere');
+    });
+
+    el.copyMain.addEventListener('click', function () {
+      copyText(meetingLine(baseInstant().getTime(), compareCities()), 'Copied — paste it anywhere');
+    });
+    el.copyRates.addEventListener('click', function () {
+      copyText(rateSheetText(), 'Rate sheet copied');
+    });
+
+    el.amount.addEventListener('input', function () {
+      state.amount = num(el.amount.value);
+      renderRates(); saveState();
+    });
+    el.curSel.addEventListener('change', function () {
+      state.cur = el.curSel.value;
+      renderRates(); saveState();
+    });
+    el.period.addEventListener('change', function () {
+      state.period = el.period.value;
+      renderRates(); saveState();
+    });
+    el.hpd.addEventListener('input', function () {
+      var v = num(el.hpd.value);
+      if (v > 0) { state.hoursPerDay = v; renderRates(); saveState(); }
+    });
+    el.dpm.addEventListener('input', function () {
+      var v = num(el.dpm.value);
+      if (v > 0) { state.daysPerMonth = v; renderRates(); saveState(); }
+    });
+    el.projHours.addEventListener('input', function () {
+      state.projectHours = num(el.projHours.value);
+      renderRates(); saveState();
+    });
+    el.targetTotal.addEventListener('input', function () {
+      state.targetTotal = num(el.targetTotal.value);
+      renderRates(); saveState();
+    });
+    $('#fxReset').addEventListener('click', function () {
+      state.rates = { USD:1, EUR:DEFAULT_RATES.EUR, GBP:DEFAULT_RATES.GBP, JPY:DEFAULT_RATES.JPY, KRW:DEFAULT_RATES.KRW };
+      syncFxInputs();
+      renderRates();
+      saveState();
+      toast('Rates reset to defaults');
+    });
+  }
+
+  /* ================= init ================= */
+  function fillInputs() {
+    el.baseDate.value = state.date;
+    el.baseTime.value = state.time;
+    el.amount.value = state.amount;
+    el.hpd.value = state.hoursPerDay;
+    el.dpm.value = state.daysPerMonth;
+    el.projHours.value = state.projectHours;
+    el.targetTotal.value = state.targetTotal;
+    el.wdOnly.checked = !!state.weekdaysOnly;
+    el.period.value = state.period;
+  }
+
+  buildBaseCitySelect();
+  buildHourSelects();
+  buildCurrencySelects();
+  buildFxRows();
+  fillInputs();
+  bind();
+  render();
+
+  setInterval(renderNow, 20000);
+})();
+</script>
+</body>
+</html>
