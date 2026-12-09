@@ -1,3 +1,4 @@
+<style>#HTML1,#HTML2,.widget.HTML{display:none !important;height:0 !important;margin:0 !important;padding:0 !important;overflow:hidden !important}</style>
 <style>
 .yg-bgm{margin:0 0 22px;font-size:14px;line-height:1.5;-webkit-tap-highlight-color:transparent}
 .yg-box{display:flex;align-items:center;gap:12px;background:#141619;border:1px solid #2b3036;border-left:3px solid #8e2020;border-radius:3px;padding:12px 14px;flex-wrap:wrap}
