@@ -27,13 +27,13 @@
 </style>
 <script>
 (function(){
-  var ST_PAUSE='일시정지 · 기록 현장음', ST_PLAY='재생 중 · 기록 현장음', ST_ERR='현장음 없음 · 연결 확인 필요';
+  var ST_PAUSE='일시정지 \u00b7 기록 현장음', ST_PLAY='재생 중 \u00b7 기록 현장음', ST_ERR='현장음 없음 \u00b7 연결 확인 필요';
   var cur=null;
   function audio(){ if(!cur){ cur=new Audio(); cur.loop=true; cur.preload='none'; cur.volume=0.35; } return cur; }
   function paint(el,playing,err){
     var lab=el.querySelector('.yg-lab'), btn=el.querySelector('.yg-btn');
     var note=el.getAttribute('data-note')||'';
-    if(err){ if(lab)lab.textContent=ST_ERR; } else if(lab){ lab.textContent=(playing?ST_PLAY:ST_PAUSE)+(note?' · '+note:''); }
+    if(err){ if(lab)lab.textContent=ST_ERR; } else if(lab){ lab.textContent=(playing?ST_PLAY:ST_PAUSE)+(note?' \u00b7 '+note:''); }
     if(btn)btn.textContent=playing?'\u275A\u275A':'\u25B6';
     el.className=el.className.replace(/\s*yg-playing/,'')+(playing?' yg-playing':'');
   }
