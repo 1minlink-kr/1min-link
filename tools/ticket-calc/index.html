@@ -107,7 +107,7 @@
           <div class="s" id="expireDday">D-104</div>
         </div>
         <div class="rbox">
-          <div class="k">주 2회 기준 마지막 회차</div>
+          <div class="k" id="paceLabel">주 2회 기준 마지막 회차</div>
           <div class="v num" id="paceDate">2026.01.26</div>
           <div class="s" id="paceMeta">6회 ÷ 주 2회 = 4주</div>
         </div>
@@ -236,6 +236,7 @@
     var weeksNeeded = left > 0 ? Math.floor((left-1)/s.perWeek) : 0;
     var lastDate = new Date(today.getTime()); lastDate.setDate(lastDate.getDate() + weeksNeeded*7);
     var weeks = left > 0 ? Math.ceil(left/s.perWeek) : 0;
+    $('paceLabel').textContent = '주 ' + s.perWeek + '회 기준 마지막 회차';
     $('paceDate').textContent = left>0 ? fmt(lastDate) : '—';
     $('paceMeta').textContent = left>0 ? (left + '회 ÷ 주 ' + s.perWeek + '회 = ' + weeks + '주') : '남은 회차 없음';
 
