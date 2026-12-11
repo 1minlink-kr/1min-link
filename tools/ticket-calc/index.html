@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수강권 잔여회차·만료일 계산기 | 필라테스·요가·학원 회원권 (무료)</title>
+<meta name="description" content="총회차와 등록일, 출석한 횟수만 넣으면 잔여 회차·만료일·예상 소진일이 바로 나옵니다. 필라테스·요가·학원·공방 수강권 회원 안내 문자까지 한 번에. 설치 없이 브라우저에서 무료로.">
+<link rel="canonical" href="https://1minlink-kr.github.io/1min-link/tools/ticket-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="수강권 잔여회차·만료일 계산기 (필라테스·요가·학원)">
+<meta property="og:description" content="출석한 횟수만 넣으면 잔여 회차, 만료일, 만료 전 소진 가능 여부까지 바로 계산됩니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2A4A'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%23fff'%3E C %3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/tools.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"수강권 잔여회차·만료일 계산기","applicationCategory":"BusinessApplication","operatingSystem":"웹 브라우저","url":"https://1minlink-kr.github.io/1min-link/tools/ticket-calc/","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"필라테스·요가·학원·공방 수강권의 잔여 회차, 만료일, 만료 전 소진 가능 여부를 계산하는 무료 도구."}
+</script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="mark">C</span> 클래스웍스 업무 도구</a>
+    <nav>
+      <a href="./" class="on">수강권</a>
+      <a href="../quote-calc/">견적서</a>
+      <a href="../booking-calc/">잔금</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="kicker">무료 · 설치 없음 · 회원 1명 10초</span>
+    <h1>수강권 <em>잔여 회차·만료일</em> 계산기</h1>
+    <p class="lede">총회차와 등록일, 지금까지 나온 횟수만 넣으면 <b>남은 회차</b>와 <b>만료일</b>, <b>이대로면 만료로 사라지는 회차</b>까지 한 화면에 나옵니다. 필라테스·요가·보습학원·공방 수강권 모두 같은 방식으로 계산됩니다.</p>
+  </div>
+
+  <!-- 입력 -->
+  <section class="card pad sec" aria-label="수강권 정보 입력">
+    <div class="grid">
+      <div class="field full">
+        <label for="name">회원 이름 <span class="hint">안내 문자에 그대로 들어갑니다 · 선택</span></label>
+        <div class="inp"><input id="name" type="text" maxlength="20" placeholder="예) 김민지" autocomplete="off"></div>
+      </div>
+
+      <div class="field">
+        <label for="total">총 회차</label>
+        <div class="inp stepper">
+          <button type="button" data-step="total" data-dir="-1" aria-label="총 회차 줄이기">−</button>
+          <input id="total" type="number" inputmode="numeric" min="1" max="500" step="1" value="10">
+          <button type="button" data-step="total" data-dir="1" aria-label="총 회차 늘리기">+</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="used">지금까지 나온 횟수</label>
+        <div class="inp stepper">
+          <button type="button" data-step="used" data-dir="-1" aria-label="출석 횟수 줄이기">−</button>
+          <input id="used" type="number" inputmode="numeric" min="0" max="500" step="1" value="4">
+          <button type="button" data-step="used" data-dir="1" aria-label="출석 횟수 늘리기">+</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="start">등록일 <span class="hint">수강 시작일</span></label>
+        <div class="inp"><input id="start" type="date"></div>
+      </div>
+
+      <div class="field">
+        <label for="months">유효기간</label>
+        <div class="inp">
+          <input id="months" type="number" inputmode="numeric" min="1" max="36" step="1" value="3">
+          <span class="unit">개월</span>
+        </div>
+      </div>
+
+      <div class="field full">
+        <label for="perWeek">주당 수업 횟수 <span class="hint">만료 전에 소진할 수 있는지 판단합니다</span></label>
+        <div class="inp">
+          <select id="perWeek">
+            <option value="1">주 1회</option>
+            <option value="2" selected>주 2회</option>
+            <option value="3">주 3회</option>
+            <option value="4">주 4회</option>
+            <option value="5">주 5회</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 결과 -->
+  <section class="sec" aria-live="polite">
+    <div class="result">
+      <div class="rlabel" id="whoLabel">잔여 회차</div>
+      <div class="rbig"><strong class="num" id="remainNum">6</strong><small id="remainOf">/ 총 10회</small></div>
+      <div class="bar"><i id="barFill" style="width:40%"></i></div>
+      <div class="barmeta"><span id="barLeft">사용 4회</span><span id="barRight">남은 6회</span></div>
+
+      <div class="rgrid">
+        <div class="rbox">
+          <div class="k">만료일</div>
+          <div class="v num" id="expireDate">2026.03.15</div>
+          <div class="s" id="expireDday">D-104</div>
+        </div>
+        <div class="rbox">
+          <div class="k">주 2회 기준 마지막 회차</div>
+          <div class="v num" id="paceDate">2026.01.26</div>
+          <div class="s" id="paceMeta">6회 ÷ 주 2회 = 4주</div>
+        </div>
+      </div>
+
+      <div class="verdict ok" id="verdict">
+        <span class="ico" id="vIco">✓</span>
+        <span id="vText">만료 전에 모두 소진할 수 있습니다.</span>
+      </div>
+
+      <div class="rowbtns">
+        <button class="btn solid" id="copyBtn" type="button">안내 문자 복사</button>
+        <a class="btn" href="../quote-calc/">견적서 계산기 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 계산 근거 -->
+  <section class="sec">
+    <div class="note">
+      <h3>어떻게 계산했나요</h3>
+      <ul>
+        <li><b>잔여 회차</b> = 총 회차 − 나온 횟수</li>
+        <li><b>만료일</b> = 등록일 + 유효기간 개월 (마지막 날이 없는 달은 그 달 말일)</li>
+        <li><b>마지막 회차</b> = 오늘부터 주당 횟수대로 나갈 때 몇 번째 주에 끝나는지</li>
+        <li><b>만료 위험</b> = 남은 주 × 주당 수업 횟수 &lt; 잔여 회차일 때. 이 경우 계산기가 <b>주 몇 회로 늘려야 하는지</b>까지 알려드립니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 크몽 CTA -->
+  <section class="cta">
+    <div class="label">회원이 100명일 때</div>
+    <h2>전체 회원 출석·미납 자동화는 크몽 클래스웍스에서</h2>
+    <p>이 계산기는 한 명씩 확인하는 도구입니다. 회원 명단 전체의 출석·잔여 회차·미납·만료 임박을 구글시트 한 장에서 매일 아침 자동으로 바뀌게 세팅해 드립니다.</p>
+    <a class="go" href="https://kmong.com/gig/890118" target="_blank" rel="noopener">크몽에서 자동화 보기 <span class="arw">→</span></a>
+    <div class="meta">수강권 회차·미납 자동화 (필라테스·요가·학원) · 크몽 클래스웍스</div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec">
+    <div class="sec-h"><h2>자주 묻는 것</h2><span>3개</span></div>
+    <details>
+      <summary>3개월 10회 수강권인데 2월에 등록하면 만료일이 5월 31일인가요?</summary>
+      <div class="body">등록일 + 3개월로 계산하고, 그 달에 같은 날짜가 없으면 말일로 맞춥니다. 예를 들어 11월 30일 등록 + 3개월은 2월 28일(윤년 29일)입니다. 학원에서 '3개월권'을 다른 방식(주 단위·일수 기준)으로 운영하시면 유효기간 개월 수를 조정해 보세요.</div>
+    </details>
+    <details>
+      <summary>보강이나 결석으로 회차를 옮긴 경우도 되나요?</summary>
+      <div class="body">이 계산기는 '나온 횟수'만 셉니다. 보강을 나중에 받기로 해서 회차를 아껴 둔 경우에는 지금까지 나온 횟수를 실제로 소화한 만큼만 넣으면 잔여 회차가 맞습니다.</div>
+    </details>
+    <details>
+      <summary>회원이 30명, 100명이면 이걸로 다 계산해야 하나요?</summary>
+      <div class="body">이 도구는 한 명씩 보는 확인용입니다. 명단 전체를 관리하시려면 크몽 클래스웍스의 '수강권 회차·미납 자동화'에서 구글시트 한 장에 출석만 입력하면 잔여 회차·미납·만료 임박이 자동으로 바뀌고, 매일 아침 알림까지 가도록 세팅합니다.</div>
+    </details>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>다른 무료 도구</h2></div>
+    <div class="tgrid">
+      <a class="tool" href="../quote-calc/"><span class="arr">→</span><div class="t"><span class="no">2</span> 견적서 부가세·합계 계산 + A4 미리보기</div><p>품명·수량·단가만 넣으면 공급가액·부가세·총액과 인쇄 가능한 견적서가 나옵니다.</p></a>
+      <a class="tool" href="../booking-calc/"><span class="arr">→</span><div class="t"><span class="no">3</span> 촬영·메이크업 잔금 스케줄 계산기</div><p>계약금·촬영일·잔금일을 넣으면 잔금액과 D-day, 안내 문자가 바로 나옵니다.</p></a>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fl"><a href="../">도구 3종</a><a href="../quote-calc/">견적서 계산기</a><a href="../booking-calc/">잔금 계산기</a></div>
+    <div class="dis"><b>입력한 값은 서버로 전송되지 않습니다.</b> 모든 계산은 이 브라우저 안에서만 이루어지고, 새로고침하면 사라집니다. 계산 결과는 참고용이며 학원·스튜디오의 실제 약관과 다를 수 있습니다.<br>© 2026 클래스웍스</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var today = new Date(); today.setHours(0,0,0,0);
+
+  function pad(n){ return (n<10?'0':'')+n; }
+  function iso(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function parseDate(v){ if(!v) return null; var p=v.split('-'); if(p.length!==3) return null; var d=new Date(+p[0], +p[1]-1, +p[2]); if(isNaN(d.getTime())) return null; d.setHours(0,0,0,0); return d; }
+  function fmt(d){ return d? d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate()) : '—'; }
+  function addMonths(d, m){ var day=d.getDate(); var x=new Date(d.getFullYear(), d.getMonth()+m, 1); var last=new Date(x.getFullYear(), x.getMonth()+1, 0).getDate(); x.setDate(Math.min(day, last)); return x; }
+  function days(a,b){ return Math.round((a-b)/86400000); }
+  function clampInt(v, min, max, fb){ var n=parseInt(v,10); if(isNaN(n)) return fb; return Math.min(max, Math.max(min, n)); }
+
+  $('start').value = iso(today);
+
+  var toast = $('toast'), toastT;
+  function say(msg){ toast.textContent=msg; toast.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){ toast.classList.remove('on'); }, 2000); }
+
+  function readState(){
+    var total = clampInt($('total').value, 1, 500, 10);
+    var used  = clampInt($('used').value, 0, 500, 0);
+    var months= clampInt($('months').value, 1, 36, 3);
+    var perWeek = clampInt($('perWeek').value, 1, 5, 2);
+    var start = parseDate($('start').value);
+    return { total: total, used: used, months: months, perWeek: perWeek, start: start, name: ($('name').value||'').trim() };
+  }
+
+  function render(){
+    var s = readState();
+    var remaining = s.total - s.used;
+    var left = Math.max(0, remaining), over = Math.max(0, -remaining);
+    var start = s.start || today;
+    var expire = addMonths(start, s.months);
+    var dLeft = days(expire, today);
+
+    // 잔여 회차
+    $('remainNum').textContent = left;
+    $('remainOf').textContent = '/ 총 ' + s.total + '회';
+    $('whoLabel').textContent = s.name ? s.name + '님 잔여 회차' : '잔여 회차';
+    var pct = s.total>0 ? Math.min(100, Math.max(0, (left/s.total)*100)) : 0;
+    $('barFill').style.width = pct.toFixed(1)+'%';
+    $('barLeft').textContent = '사용 ' + s.used + '회' + (over? ' (+초과 '+over+'회)' : '');
+    $('barRight').textContent = '남은 ' + left + '회';
+
+    // 만료일
+    $('expireDate').textContent = fmt(expire);
+    $('expireDday').textContent = dLeft > 0 ? 'D-' + dLeft : (dLeft === 0 ? '오늘이 만료일' : 'D+' + (-dLeft) + ' 지남');
+
+    // 페이스: 오늘부터 주당 횟수대로 나갈 때 마지막 회차
+    var weeksNeeded = left > 0 ? Math.floor((left-1)/s.perWeek) : 0;
+    var lastDate = new Date(today.getTime()); lastDate.setDate(lastDate.getDate() + weeksNeeded*7);
+    var weeks = left > 0 ? Math.ceil(left/s.perWeek) : 0;
+    $('paceDate').textContent = left>0 ? fmt(lastDate) : '—';
+    $('paceMeta').textContent = left>0 ? (left + '회 ÷ 주 ' + s.perWeek + '회 = ' + weeks + '주') : '남은 회차 없음';
+
+    // 판정
+    var v = $('verdict'), ico = $('vIco'), txt = $('vText');
+    v.className = 'verdict';
+    if(remaining <= 0){
+      v.classList.add('ok'); ico.textContent='✓';
+      txt.innerHTML = '<b>수강권을 모두 사용했습니다.</b> 남은 회차가 없습니다.' + (over? ' 기록이 총회차보다 '+over+'회 많습니다. 출석 기록을 확인해 보세요.' : '');
+    } else if(dLeft < 0){
+      v.classList.add('bad'); ico.textContent='!';
+      txt.innerHTML = '<b>만료일이 ' + (-dLeft) + '일 지났습니다.</b> 남은 ' + left + '회가 만료 처리될 수 있습니다.' +
+        '<span class="fix">재등록 전에 잔여 회차 이월 규정을 먼저 확인하고, 회원에게 남은 회차를 안내하세요.</span>';
+    } else if(dLeft === 0){
+      v.classList.add('bad'); ico.textContent='!';
+      txt.innerHTML = '<b>오늘이 만료일입니다.</b> 남은 ' + left + '회를 오늘 처리해야 합니다.';
+    } else {
+      var capacity = Math.floor((dLeft/7) * s.perWeek);
+      if(capacity < left){
+        var need = Math.ceil(left / Math.max(1, dLeft/7));
+        var tip = need <= 5
+          ? '주 ' + need + '회로 늘리거나, 만료일 연장·회차 이월을 회원과 정하세요.'
+          : '남은 ' + dLeft + '일로는 주 5회로도 다 나갈 수 없습니다. 만료일 연장이나 회차 이월을 회원과 정하세요.';
+        v.classList.add('warn'); ico.textContent='!';
+        txt.innerHTML = '<b>이대로면 ' + (left - capacity) + '회가 만료로 사라집니다.</b> 남은 ' + dLeft + '일 동안 주 ' + s.perWeek + '회로는 ' + capacity + '회만 나갈 수 있습니다.' +
+          '<span class="fix">' + tip + '</span>';
+      } else {
+        v.classList.add('ok'); ico.textContent='✓';
+        txt.innerHTML = '<b>만료 전에 모두 소진할 수 있습니다.</b> 주 ' + s.perWeek + '회 페이스면 ' + fmt(lastDate) + '에 마지막 회차이고, 만료일까지 ' + (dLeft - weeksNeeded*7) + '일이 남습니다.';
+      }
+    }
+  }
+
+  function bind(){
+    ['name','total','used','months','perWeek','start'].forEach(function(id){
+      var el = $(id);
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+    document.querySelectorAll('[data-step]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var id = b.getAttribute('data-step');
+        var dir = parseInt(b.getAttribute('data-dir'),10);
+        var el = $(id);
+        var cur = clampInt(el.value, id==='used'?0:1, 500, 0);
+        var min = id==='used'?0:1;
+        el.value = Math.min(500, Math.max(min, cur+dir));
+        render();
+      });
+    });
+
+    $('copyBtn').addEventListener('click', function(){
+      var s = readState();
+      var remaining = Math.max(0, s.total - s.used);
+      var start = s.start || today;
+      var expire = addMonths(start, s.months);
+      var dLeft = days(expire, today);
+      var weeksNeeded = remaining>0 ? Math.floor((remaining-1)/s.perWeek) : 0;
+      var lastDate = new Date(today.getTime()); lastDate.setDate(lastDate.getDate()+weeksNeeded*7);
+      var who = s.name ? s.name + '님' : '회원님';
+      var msg = '[' + who + ' 수강권 안내]\n' +
+        '· 잔여 ' + remaining + '회 / 총 ' + s.total + '회\n' +
+        '· 만료일 ' + fmt(expire) + (dLeft>=0 ? ' (D-' + dLeft + ')' : ' (만료)') + '\n' +
+        (remaining>0 ? '· 주 ' + s.perWeek + '회 기준 마지막 회차 ' + fmt(lastDate) + '\n' : '') +
+        (dLeft>=0 && remaining>0 ? '· 만료 전 ' + Math.floor((dLeft/7)*s.perWeek) + '회까지 나가실 수 있습니다.' : '');
+      var done = function(ok){ say(ok ? '안내 문자를 복사했습니다' : '복사가 안 되면 아래 내용을 직접 선택해 주세요'); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(msg).then(function(){ done(true); }, function(){ fallback(msg); done(false); });
+      } else { fallback(msg); done(false); }
+      function fallback(t){
+        var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta);
+      }
+    });
+  }
+
+  bind(); render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://1minlink-kr.github.io/1min-link/sitemap.xml

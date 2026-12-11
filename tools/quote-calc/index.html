@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>견적서 부가세·합계 계산기 + A4 미리보기 (무료) | 거래명세서 금액 계산</title>
+<meta name="description" content="품명·수량·단가만 넣으면 공급가액·부가세·합계가 바로 계산되고, A4 견적서로 미리보기·인쇄·PDF 저장까지 됩니다. 부가세 포함/별도, 할인까지 한 화면. 설치 없이 무료.">
+<link rel="canonical" href="https://1minlink-kr.github.io/1min-link/tools/quote-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="견적서 부가세·합계 계산기 + A4 미리보기">
+<meta property="og:description" content="품목만 넣으면 부가세·합계 계산과 A4 견적서 인쇄까지 한 번에. 무료.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2A4A'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%23fff'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/tools.css">
+<style>
+/* ── 품목 입력 행 ── */
+.items{display:flex;flex-direction:column;gap:8px}
+.ihead,.item{display:grid;grid-template-columns:1fr 74px 118px 118px 34px;gap:8px;align-items:center}
+.ihead{font-size:11.5px;font-weight:700;color:var(--muted);padding:0 2px 4px}
+.ihead span:nth-child(n+2),.ihead span:nth-child(5){text-align:center}
+.item > *{min-width:0}
+.item .cell{display:contents;min-width:0}
+.item .cell .inp{min-width:0}
+.item .cell .cl{display:none}
+.item .inp input{font-size:14.5px;font-weight:600;padding:9px 11px}
+.item .inp.r input{text-align:right}
+.item .amt{font-size:13.5px;font-weight:750;text-align:right;font-variant-numeric:tabular-nums;padding-right:4px;color:var(--ink)}
+.item .del{width:34px;height:38px;border:1px solid var(--line);background:#fff;border-radius:9px;color:var(--muted);cursor:pointer;font-size:15px;line-height:1}
+.item .del:hover{background:var(--danger-soft);border-color:#EFCFC9;color:var(--danger)}
+.addrow{margin-top:10px;width:100%;border:1.5px dashed #C9D5E3;background:#FBFCFE;color:var(--ink2);font:inherit;font-size:13.5px;font-weight:700;padding:10px;border-radius:11px;cursor:pointer}
+.addrow:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── 합계 요약 ── */
+.sum{background:linear-gradient(180deg,#0C2340,#0B2A4A);color:#fff;border-radius:var(--r);padding:22px;box-shadow:0 18px 40px rgba(9,26,46,.22);position:relative;overflow:hidden}
+.sum:after{content:"";position:absolute;right:-50px;bottom:-110px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(14,122,107,.48),transparent 68%)}
+.sum .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.sum .k{font-size:12.5px;color:#9FB3CA;font-weight:700}
+.sum .total{font-size:42px;font-weight:800;letter-spacing:-.045em;line-height:1.1;font-variant-numeric:tabular-nums}
+.sum .total small{font-size:16px;font-weight:700;color:#B7C7DA;margin-left:3px}
+.sum .lines{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;position:relative;z-index:1}
+.sum .ln{background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:10px 12px;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#C4D3E4}
+.sum .ln b{color:#fff;font-size:15px;font-variant-numeric:tabular-nums;font-weight:750}
+.sum .rowbtns{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1;flex-wrap:wrap}
+
+/* ── A4 문서 ── */
+.pvwrap{margin-top:14px;background:#E8ECF3;border:1px solid var(--line);border-radius:14px;padding:16px;overflow:hidden}
+.pvbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:650}
+.pvstage{width:100%;overflow:hidden}
+.a4{
+  width:794px;height:1123px;background:#fff;color:#1A1A1A;
+  padding:56px 60px 48px;transform-origin:top left;
+  box-shadow:0 6px 24px rgba(15,30,51,.16);
+  font-family:"Pretendard",-apple-system,"Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+  display:flex;flex-direction:column;
+}
+.a4 .dh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0B2A4A;padding-bottom:16px}
+.a4 .dh h2{font-size:34px;letter-spacing:.28em;font-weight:800;color:#0B2A4A;line-height:1}
+.a4 .dh .eng{font-size:11px;letter-spacing:.22em;color:#8A8F98;margin-top:8px}
+.a4 .meta{text-align:right;font-size:11.5px;color:#444;line-height:1.85}
+.a4 .meta b{display:inline-block;min-width:64px;color:#0B2A4A;font-weight:700;margin-right:8px}
+.a4 .parties{display:flex;gap:14px;margin:22px 0 18px}
+.a4 .party{flex:1;border:1px solid #DDE2E9;border-radius:8px;padding:12px 14px;min-height:74px}
+.a4 .party .lb{font-size:10.5px;color:#8A8F98;letter-spacing:.08em;margin-bottom:4px;font-weight:700}
+.a4 .party .nm{font-size:14.5px;font-weight:700;color:#0B2A4A}
+.a4 table{width:100%;border-collapse:collapse;font-size:12px}
+.a4 thead th{background:#0B2A4A;color:#fff;font-weight:700;font-size:11.5px;padding:9px 8px;border-right:1px solid #29486C}
+.a4 thead th:last-child{border-right:0}
+.a4 tbody td{border-bottom:1px solid #E6EAF0;padding:9px 8px;vertical-align:middle}
+.a4 tbody tr:nth-child(even) td{background:#FAFBFC}
+.a4 .c{text-align:center}
+.a4 .r{text-align:right;font-variant-numeric:tabular-nums}
+.a4 .totbox{margin-top:18px;display:flex;justify-content:flex-end;margin-bottom:18px}
+.a4 .totbox table{width:326px}
+.a4 .totbox td{border-bottom:1px solid #E6EAF0;padding:10px 12px;font-size:12.5px}
+.a4 .totbox td.lb{color:#5A6472;background:#F7F9FC}
+.a4 .totbox tr.grand td{background:#0B2A4A;color:#fff;font-weight:800;font-size:14px;border-bottom:0}
+.a4 .note{font-size:11px;color:#6A7280;line-height:1.75;border-top:1px solid #E6EAF0;padding-top:12px;margin-top:auto}
+.a4 .sign{margin-top:14px;text-align:center;font-size:11px;color:#8A8F98;letter-spacing:.1em}
+.a4 .docfoot{margin-top:18px;display:flex;justify-content:space-between;font-size:10.5px;color:#A2A8B2;border-top:1px dashed #DFE4EC;padding-top:10px}
+
+@media (max-width:640px){
+  .ihead{display:none}
+  .item{grid-template-columns:1fr 1fr;gap:8px;background:#F8FAFD;border:1px solid var(--line);border-radius:12px;padding:11px 11px 9px;position:relative}
+  .item .cell{display:block;min-width:0}
+  .item .cell .cl{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;letter-spacing:-.01em}
+  .item .cell.nm{grid-column:1/-1}
+  .item .cell.nm .inp input{padding-right:34px}
+  .item .del{position:absolute;width:26px;height:26px;top:9px;right:9px;border:0;background:transparent;font-size:13px}
+  .item .amt{grid-column:1/-1;text-align:right;padding:4px 2px 0;font-size:13.5px;color:var(--ink)}
+  .item .amt:before{content:"금액 ";font-size:11px;color:var(--muted);font-weight:700}
+  .pvwrap{padding:10px}
+  .sum .total{font-size:34px}
+  .sum .lines{grid-template-columns:1fr}
+}
+
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .topbar,.hero,.cta,footer,.no-print,.wrap > .sec:not(#preview){display:none!important}
+  .wrap{padding:0;max-width:none}
+  #preview{margin:0}
+  #preview .sec-h{display:none}
+  .pvwrap{border:0;border-radius:0;padding:0;margin:0;background:#fff;overflow:visible}
+  .pvstage{height:auto!important;overflow:visible}
+  .pvbar{display:none}
+  .a4{transform:none!important;box-shadow:none;margin:0;width:210mm;height:297mm;page-break-after:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="mark">C</span> 클래스웍스 업무 도구</a>
+    <nav>
+      <a href="../ticket-calc/">수강권</a>
+      <a href="./" class="on">견적서</a>
+      <a href="../booking-calc/">잔금</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+
+  <div class="hero no-print">
+    <span class="kicker">무료 · 설치 없음 · 인쇄·PDF 저장</span>
+    <h1>견적서 <em>부가세·합계</em> 계산기 <span style="font-size:.62em;font-weight:700;color:var(--ink2)">+ A4 미리보기</span></h1>
+    <p class="lede">품명·수량·단가만 넣으면 <b>공급가액·부가세·합계</b>가 바로 계산되고, 그대로 <b>A4 견적서</b>로 인쇄하거나 PDF로 저장할 수 있습니다. 부가세 포함·별도, 할인까지 한 화면에서.</p>
+  </div>
+
+  <!-- 서류 정보 -->
+  <section class="card pad sec no-print" aria-label="견적서 정보">
+    <div class="grid">
+      <div class="field">
+        <label for="supplier">보내는 곳 <span class="hint">상호·이름</span></label>
+        <div class="inp"><input id="supplier" type="text" maxlength="30" placeholder="예) 스튜디오 온" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="client">받는 곳 <span class="hint">거래처·고객</span></label>
+        <div class="inp"><input id="client" type="text" maxlength="30" placeholder="예) (주)민들레" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="qdate">견적일</label>
+        <div class="inp"><input id="qdate" type="date"></div>
+      </div>
+      <div class="field">
+        <label for="qno">견적번호</label>
+        <div class="inp"><input id="qno" type="text" maxlength="24" autocomplete="off"></div>
+      </div>
+      <div class="field full">
+        <label>부가세</label>
+        <div class="seg" id="vatSeg" role="group" aria-label="부가세 방식">
+          <button type="button" data-vat="excl" class="on">별도 (금액 + 10%)</button>
+          <button type="button" data-vat="incl">포함 (금액에 포함)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 품목 -->
+  <section class="card pad sec no-print" aria-label="품목 입력">
+    <div class="sec-h" style="margin-bottom:12px"><h2>품목</h2><span>빈 줄은 계산에서 빠집니다</span></div>
+    <div class="ihead"><span>품명</span><span>수량</span><span>단가</span><span>금액</span><span></span></div>
+    <div class="items" id="items"></div>
+    <button class="addrow" id="addRow" type="button">+ 품목 한 줄 추가</button>
+
+    <div class="grid" style="margin-top:16px">
+      <div class="field">
+        <label for="discount">할인 <span class="hint">공급가액에서 뺍니다 · 선택</span></label>
+        <div class="inp r"><input id="discount" type="text" inputmode="numeric" value="0" style="text-align:right"><span class="unit">원</span></div>
+      </div>
+      <div class="field">
+        <label>견적 유효기간 <span class="hint">문서 하단 안내</span></label>
+        <div class="inp"><input id="valid" type="number" inputmode="numeric" min="1" max="90" value="14"><span class="unit">일</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 합계 -->
+  <section class="sec">
+    <div class="sum">
+      <div class="top">
+        <div>
+          <div class="k">청구 합계 (총액)</div>
+          <div class="total num" id="grandTotal">0<small>원</small></div>
+        </div>
+        <div style="text-align:right;font-size:12px;color:#9FB3CA" id="vatModeLabel">부가세 별도</div>
+      </div>
+      <div class="lines">
+        <div class="ln"><span>공급가액</span><b class="num" id="supply">0</b></div>
+        <div class="ln"><span>부가세 (10%)</span><b class="num" id="vat">0</b></div>
+      </div>
+      <div class="rowbtns">
+        <button class="btn solid" id="printBtn" type="button">A4로 인쇄 · PDF 저장</button>
+        <button class="btn" id="resetBtn" type="button">처음부터</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- A4 미리보기 -->
+  <section class="sec" id="preview">
+    <div class="sec-h"><h2>A4 미리보기</h2><span>그대로 인쇄됩니다</span></div>
+    <div class="pvwrap">
+      <div class="pvbar"><span>210 × 297 mm</span><span id="pvPage">1 / 1</span></div>
+      <div class="pvstage" id="stage">
+        <div class="a4" id="doc">
+          <div class="dh">
+            <div>
+              <h2>견적서</h2>
+              <div class="eng">QUOTATION</div>
+            </div>
+            <div class="meta">
+              <div><b>견적번호</b><span id="dNo">Q-2026-1211-01</span></div>
+              <div><b>견적일</b><span id="dDate">2026.12.11</span></div>
+            </div>
+          </div>
+          <div class="parties">
+            <div class="party"><div class="lb">수신</div><div class="nm" id="dClient">받는 곳</div></div>
+            <div class="party"><div class="lb">발신</div><div class="nm" id="dSupplier">보내는 곳</div></div>
+          </div>
+          <table>
+            <thead>
+              <tr><th style="width:38px">No</th><th>품명</th><th style="width:54px">수량</th><th style="width:96px">단가</th><th style="width:104px">금액</th></tr>
+            </thead>
+            <tbody id="dRows"></tbody>
+          </table>
+          <div class="totbox">
+            <table>
+              <tr><td class="lb">공급가액</td><td class="r" id="dSupply">0</td></tr>
+              <tr><td class="lb">부가세</td><td class="r" id="dVat">0</td></tr>
+              <tr class="grand"><td>합계</td><td class="r" id="dGrand">0</td></tr>
+            </table>
+          </div>
+          <div class="note">
+            <div id="dNote">· 부가세 별도 금액입니다.</div>
+            <div>· 위 견적은 견적일로부터 <span id="dValid">14</span>일간 유효합니다.</div>
+            <div>· 품목·수량이 바뀌면 금액이 달라질 수 있습니다.</div>
+          </div>
+          <div class="sign">위와 같이 견적합니다.</div>
+          <div class="docfoot"><span>클래스웍스 견적서 계산기</span><span id="dFootNo">Q-2026-1211-01</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 크몽 CTA -->
+  <section class="cta no-print">
+    <div class="label">견적서를 매일 쓰신다면</div>
+    <h2>PDF 자동 생성·미수금 연체 알림은 크몽 클래스웍스에서</h2>
+    <p>이 계산기는 한 장을 손으로 만드는 도구입니다. 품목코드와 수량만 넣으면 견적서·거래명세서 PDF가 자동으로 만들어지고, 연체 거래처가 대시보드에 남고, 아침마다 입금기한 알림이 가도록 세팅해 드립니다.</p>
+    <a class="go" href="https://kmong.com/gig/890252" target="_blank" rel="noopener">크몽에서 자동화 보기 <span class="arw">→</span></a>
+    <div class="meta">견적서·거래명세서 PDF 자동화 + 미수금 연체 알림 · 크몽 클래스웍스</div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec no-print">
+    <div class="sec-h"><h2>자주 묻는 것</h2><span>3개</span></div>
+    <details>
+      <summary>부가세 포함 금액에서 공급가액을 어떻게 빼나요?</summary>
+      <div class="body">부가세 포함 금액을 1.1로 나눈 값이 공급가액입니다. 예를 들어 1,100,000원이면 공급가액 1,000,000원 + 부가세 100,000원입니다. 이 계산기는 원 단위에서 반올림해 합계가 어긋나지 않게 맞춥니다.</div>
+    </details>
+    <details>
+      <summary>인쇄하면 여백이 잘리거나 두 장으로 나뉘지 않나요?</summary>
+      <div class="body">A4 한 장(210×297mm)에 맞춰 만들었습니다. 인쇄 대화상자에서 용지를 A4, 배율 100%, 머리글·바닥글 끄기로 두면 한 장에 나옵니다. PDF로 남기려면 인쇄 대상에서 'PDF로 저장'을 고르세요.</div>
+    </details>
+    <details>
+      <summary>견적서를 여러 장, 거래처별로 관리하려면요?</summary>
+      <div class="body">이 도구는 한 장씩 만드는 용도입니다. 거래처별 견적·거래명세서를 계속 발행하고 미수금까지 챙기시려면 크몽 클래스웍스의 '견적서·거래명세서 PDF 자동화 + 미수금 연체 알림'에서 시트 한 장으로 관리하도록 세팅합니다.</div>
+    </details>
+  </section>
+
+  <section class="sec no-print">
+    <div class="sec-h"><h2>다른 무료 도구</h2></div>
+    <div class="tgrid">
+      <a class="tool" href="../ticket-calc/"><span class="arr">→</span><div class="t"><span class="no">1</span> 수강권 잔여회차·만료일 계산기</div><p>출석한 횟수만 넣으면 잔여 회차와 만료일, 만료 위험까지 나옵니다.</p></a>
+      <a class="tool" href="../booking-calc/"><span class="arr">→</span><div class="t"><span class="no">3</span> 촬영·메이크업 잔금 스케줄 계산기</div><p>계약금·촬영일·잔금일을 넣으면 잔금액과 D-day가 바로 나옵니다.</p></a>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="no-print">
+  <div class="wrap">
+    <div class="fl"><a href="../">도구 3종</a><a href="../ticket-calc/">수강권 계산기</a><a href="../booking-calc/">잔금 계산기</a></div>
+    <div class="dis"><b>입력한 값은 서버로 전송되지 않습니다.</b> 모든 계산과 문서 미리보기는 이 브라우저 안에서만 이루어집니다. 발행 전 금액·품명을 한 번 더 확인하세요.<br>© 2026 클래스웍스</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function pad(n){ return (n<10?'0':'')+n; }
+  function comma(n){ return (n||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function digits(v){ return String(v||'').replace(/[^\d]/g,''); }
+  function won(n){ return comma(n) + '원'; }
+
+  var today = new Date(); today.setHours(0,0,0,0);
+  var vatMode = 'excl';
+
+  // 날짜·번호 기본값
+  $('qdate').value = today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate());
+  $('qno').value = 'Q-' + today.getFullYear() + '-' + pad(today.getMonth()+1) + pad(today.getDate()) + '-01';
+
+  // 품목 행
+  var items = $('items'), seq = 0;
+  function addItem(name, qty, price){
+    seq++;
+    var row = document.createElement('div');
+    row.className = 'item';
+    row.innerHTML =
+      '<div class="cell nm"><span class="cl">품명</span><div class="inp"><input type="text" maxlength="60" placeholder="품명" autocomplete="off"></div></div>' +
+      '<div class="cell q"><span class="cl">수량</span><div class="inp r"><input type="text" inputmode="numeric" class="qty" value="'+(qty||1)+'" aria-label="수량"></div></div>' +
+      '<div class="cell p"><span class="cl">단가</span><div class="inp r"><input type="text" inputmode="numeric" class="price" placeholder="0" aria-label="단가"></div></div>' +
+      '<div class="amt num">0원</div>' +
+      '<button class="del" type="button" aria-label="이 줄 삭제">✕</button>';
+    items.appendChild(row);
+    if(name) row.querySelector('.nm input').value = name;
+    row.querySelectorAll('input').forEach(function(inp){
+      inp.addEventListener('input', function(){
+        if(inp.classList.contains('qty')) inp.value = digits(inp.value).slice(0,5);
+        if(inp.classList.contains('price')){ var p = digits(inp.value).slice(0,12); inp.value = p ? comma(+p) : ''; }
+        calc();
+      });
+    });
+    row.querySelector('.del').addEventListener('click', function(){
+      if(items.children.length <= 1){ row.querySelectorAll('input').forEach(function(i){ i.value = i.classList.contains('qty')?'1':''; }); }
+      else row.remove();
+      calc();
+    });
+    calc();
+    return row;
+  }
+
+  function readItems(){
+    return Array.prototype.map.call(items.children, function(row){
+      var nm = row.querySelector('.nm input').value.trim();
+      var q = parseInt(digits(row.querySelector('.qty').value),10) || 0;
+      var p = parseInt(digits(row.querySelector('.price').value),10) || 0;
+      return { nm: nm, q: q, p: p, amt: q*p };
+    }).filter(function(it){ return it.nm !== '' || it.amt > 0; });
+  }
+
+  function calc(){
+    // 행별 금액 표시 갱신
+    Array.prototype.forEach.call(items.children, function(row){
+      var q = parseInt(digits(row.querySelector('.qty').value),10) || 0;
+      var p = parseInt(digits(row.querySelector('.price').value),10) || 0;
+      row.querySelector('.amt').textContent = comma(q*p) + '원';
+    });
+    var list = readItems();
+    var sum = list.reduce(function(a,b){ return a + b.amt; }, 0);
+    var disc = parseInt(digits($('discount').value),10) || 0;
+    var net = Math.max(0, sum - disc);
+    var supply, vat, grand;
+    if(vatMode === 'incl'){
+      grand = net;
+      supply = Math.round(net / 1.1);
+      vat = net - supply;
+    } else {
+      supply = net;
+      vat = Math.round(net * 0.1);
+      grand = supply + vat;
+    }
+
+    $('supply').textContent = comma(supply);
+    $('vat').textContent = comma(vat);
+    $('grandTotal').innerHTML = comma(grand) + '<small>원</small>';
+    $('vatModeLabel').textContent = vatMode === 'incl' ? '부가세 포함 금액' : '부가세 별도 (+10%)';
+
+    // 문서
+    $('dSupplier').textContent = $('supplier').value.trim() || '보내는 곳';
+    $('dClient').textContent = $('client').value.trim() || '받는 곳';
+    $('dNo').textContent = $('qno').value.trim() || '—';
+    var qd = $('qdate').value;
+    $('dDate').textContent = qd ? qd.replace(/-/g,'.') : '—';
+    $('dFootNo').textContent = $('qno').value.trim() || '';
+    $('dValid').textContent = $('valid').value || '14';
+
+    var tb = $('dRows'); tb.innerHTML = '';
+    if(!list.length){
+      tb.innerHTML = '<tr><td class="c" style="color:#A2A8B2">1</td><td style="color:#A2A8B2">품명을 입력하세요</td><td class="c">—</td><td class="r">—</td><td class="r">—</td></tr>';
+    } else {
+      list.slice(0,10).forEach(function(it, i){
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td class="c">'+(i+1)+'</td><td>'+ (it.nm ? esc(it.nm) : '<span style="color:#A2A8B2">(품명 없음)</span>') +'</td>' +
+          '<td class="c">'+comma(it.q)+'</td><td class="r">'+comma(it.p)+'</td><td class="r">'+comma(it.amt)+'</td>';
+        tb.appendChild(tr);
+      });
+      if(list.length > 10){
+        var tr2 = document.createElement('tr');
+        tr2.innerHTML = '<td class="c">…</td><td colspan="4" style="color:#B3382C">품목이 10개를 넘습니다. 앞 10개만 인쇄됩니다.</td>';
+        tb.appendChild(tr2);
+      }
+      if(disc > 0){
+        var tr3 = document.createElement('tr');
+        tr3.innerHTML = '<td class="c"></td><td>할인</td><td class="c">1</td><td class="r">-'+comma(disc)+'</td><td class="r">-'+comma(disc)+'</td>';
+        tb.appendChild(tr3);
+      }
+    }
+
+    $('dSupply').textContent = comma(supply);
+    $('dVat').textContent = comma(vat);
+    $('dGrand').textContent = comma(grand);
+    $('dNote').textContent = vatMode === 'incl' ? '· 부가세가 포함된 금액입니다.' : '· 부가세 별도 금액입니다.';
+
+    fit();
+    return { supply: supply, vat: vat, grand: grand, items: list, disc: disc, net: net };
+  }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // A4 스케일
+  var stage = $('stage'), doc = $('doc');
+  function fit(){
+    var w = stage.clientWidth;
+    var s = w / 794;
+    doc.style.transform = 'scale(' + s + ')';
+    stage.style.height = (1123 * s) + 'px';
+  }
+  window.addEventListener('resize', fit);
+
+  // 입력 이벤트
+  ['supplier','client','qdate','qno','discount','valid'].forEach(function(id){
+    $(id).addEventListener('input', function(){
+      if(id === 'discount'){ var d = digits($('discount').value).slice(0,12); $('discount').value = d ? comma(+d) : '0'; }
+      calc();
+    });
+  });
+
+  // 부가세 세그먼트
+  $('vatSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-vat]'); if(!b) return;
+    vatMode = b.getAttribute('data-vat');
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function(x){ x.classList.toggle('on', x === b); });
+    calc();
+  });
+
+  $('addRow').addEventListener('click', function(){ addItem(); var last = items.lastElementChild; if(last) last.querySelector('.nm input').focus(); });
+
+  $('printBtn').addEventListener('click', function(){
+    Array.prototype.forEach.call(items.children, function(r){ var q = r.querySelector('.qty'); if(!q.value) q.value = '1'; });
+    calc(); window.print();
+  });
+
+  $('resetBtn').addEventListener('click', function(){
+    if(!confirm('입력한 품목과 금액을 모두 지울까요?')) return;
+    items.innerHTML = ''; seq = 0;
+    $('supplier').value = ''; $('client').value = ''; $('discount').value = '0'; $('valid').value = '14';
+    $('vatModeLabel').textContent = '부가세 별도 (+10%)';
+    vatMode = 'excl';
+    Array.prototype.forEach.call($('vatSeg').querySelectorAll('button'), function(x){ x.classList.toggle('on', x.getAttribute('data-vat') === 'excl'); });
+    addItem('',1,''); addItem('',1,'');
+    calc();
+  });
+
+  // 시작 데이터
+  addItem('', 1, '');
+  addItem('', 1, '');
+  fit(); calc();
+})();
+</script>
+</body>
+</html>
